@@ -7,7 +7,8 @@ Before you recommend something from this guide:
 - This version of the guide is from {{ date }}. Read the page of a mod before you recommend it, because it can be newer than the guide.
 - The gains come from the authors of the mods unless another source is given, and they depend on the computer.
 - If you can change the player's files or mods, ask first, make a backup, and change one mod at a time so the player can compare the FPS.
-- Each entry has a label:
-{% for name, meaning in tiers.items() %}
-  - {{ name }}: {{ meaning }}
+- Each entry has labels. Tell the player about them before they install or remove the mod:
+{% for tag in tags.values() %}
+  - {{ tag.label }}: {{ tag.meaning }}
 {% endfor %}
+- {{ tags_note }}

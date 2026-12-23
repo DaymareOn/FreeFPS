@@ -19,9 +19,10 @@ fps:
   - {id: cpu-optimizations, low: 3.5, high: 13.7, label: "3.5 to 13.7%", where: average}
   - {id: faster-shadows, low: 5, high: 10, label: "5 to 10%", where: "outdoors, Ultra shadows"}
 start_title: Time to start the game
-start_note: Cached Recursive Directory Walk was measured with 409,811 loose files, and PrivateProfileRedirector on my game in 2021, with 664 mods.
-start_max: 270
+start_note: Cached Recursive Directory Walk was measured with 409,811 loose files, and PrivateProfileRedirector on my game in 2021, with 664 mods. Parallel USVFS was measured on my game in 2026, with 3,454 mods, and its times include loading the save.
+start_max: 290
 start:
   - {id: crdw, before: 218, after: 36, before_label: 3 min 38 s, after_label: 36 s}
+  - {id: parallel-usvfs, before: 257, after: 116, before_label: 4 min 17 s, after_label: 1 min 56 s}
   - {id: ini-redirector, before: 232, after: 185, before_label: 3 min 52 s, after_label: 3 min 05 s}
-banners: {measure: 62, system: 40, engine: 55, rendering: 22, loading: 70, scripts: 48, content: 78, stability: 34}
+banners: {measure: 62, system: 40, engine: 55, rendering: 22, loading: 70, scripts: 48, content: 78, stability: 34, ai: 12}

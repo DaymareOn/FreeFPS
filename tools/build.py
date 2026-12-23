@@ -1,6 +1,7 @@
 """Builds the guide from its data: the texts of the Nexus page, the wiki, the files for AI agents, HTML and PDF, and the archive."""
 
 import argparse
+import calendar
 import os
 import re
 import shutil
@@ -19,10 +20,10 @@ import guide_data
 BOLD = re.compile(r"\*\*(.+?)\*\*")
 PDF_TIMEOUT_SECONDS = 60
 SUMMARY_LIMIT = 350
-FACTS = ("Gain", "Cost", "Versions")
+FACTS = ("Gain", "Cost", "Backup", "Versions")
 # The texts where a mod name gets a link. Titles of entries and lists are left out: the templates link them.
-LINKED_KEYS = ("intro", "tiers", "conflicts", "files", "assistant", "assistant_example", "modders", "retired", "method", "fps_note", "start_note")
-LINKED_ENTRY_KEYS = ("text", "gain", "cost", "versions")
+LINKED_KEYS = ("intro", "tags", "tags_note", "conflicts", "files", "assistant", "assistant_example", "modders", "retired", "method", "fps_note", "start_note")
+LINKED_ENTRY_KEYS = ("text", "gain", "cost", "backup", "versions")
 
 
 def to_html(text):
@@ -37,10 +38,55 @@ def facts(entry):
     return [(label, entry[label.lower()]) for label in FACTS if label.lower() in entry]
 
 
+def labels(entry, tags):
+    """Returns the (tag id, text) pairs to show for an entry, then its month under the id "month" and its endorsements under the id "endorsed"."""
+    shown = [(tag, tags[tag]["label"]) for tag in entry["tags"]]
+    if "released" in entry:
+        year, month = entry["released"].split("-")
+        shown.append(("month", f"{calendar.month_name[int(month)]} {year}"))
+    if "endorsed" in entry:
+        shown.append(("endorsed", f"{entry['endorsed']:.1f}% endorsed"))
+    return shown
+
+
+def published_data(version, file):
+    """Returns the data of a guide file as it was in a published version, read from the git tag of that version."""
+    shown = subprocess.run(["git", "show", f"{version}:guide/{file}"], cwd=guide_data.ROOT, capture_output=True)
+    if shown.returncode != 0:
+        raise guide_data.GuideError(f"guide/{file} of version {version} cannot be read: {shown.stderr.decode(errors='replace').strip()}")
+    return yaml.safe_load(shown.stdout.decode("utf-8"))
+
+
+def add_changes(guide, old_ids, old_conflicts):
+    """Marks what changed since the published version, for the PDF.
+
+    An entry whose id is not in old_ids gets the mark "New", and one with a sentence in changes["updated"] gets
+    "Updated". changes["conflicts"] receives the incompatibilities whose pair of mods is not in old_conflicts.
+    Raises GuideError for a sentence about an entry that is new or does not exist, because no card could show it.
+    """
+    changes = guide["changes"]
+    updated = changes["updated"]
+    wrong = [i for i in updated if i not in old_ids or i not in guide["entries"]]
+    if wrong:
+        raise guide_data.GuideError(f"changes.yaml: not an entry of both versions: {', '.join(wrong)}")
+    for entry in guide["entries"].values():
+        if entry["id"] not in old_ids:
+            entry["mark"] = "New"
+        elif entry["id"] in updated:
+            entry["mark"] = "Updated"
+    changes["conflicts"] = [c for c in guide["conflicts"] if c["mods"] not in old_conflicts]
+
+
 def read_guide():
-    """Loads the guide, with the texts and figures that only the PDF needs, and links the mod names."""
+    """Loads the guide, with the texts, figures and marks that only the PDF needs, and links the mod names."""
     extra = yaml.safe_load((guide_data.ROOT / "guide" / "pdf.yaml").read_text(encoding="utf-8"))
     guide = {**guide_data.load(), **extra}
+    guide["tags_note"] = guide["tags_note"].format(median=f"{guide['median_endorsed']:.1f}%")
+    guide["changes"] = yaml.safe_load((guide_data.ROOT / "guide" / "changes.yaml").read_text(encoding="utf-8"))
+    since = guide["changes"]["since"]
+    old_sections = published_data(since, "mods.yaml")["sections"]
+    old_ids = {item["id"] for items in old_sections.values() for item in items}
+    add_changes(guide, old_ids, {conflict["mods"] for conflict in published_data(since, "guide.yaml")["conflicts"]})
     link_texts(guide)
     return guide
 
@@ -49,8 +95,8 @@ def link_texts(guide):
     """Puts a link on each mod name of the displayed texts, in place."""
     urls = guide_data.name_urls(guide)
     pattern = guide_data.name_pattern(urls)
-    targets = [(guide, LINKED_KEYS)]
-    targets += [(section, ("summary", "text")) for section in guide["sections"]]
+    targets = [(guide, LINKED_KEYS), (guide["changes"], ("general", "updated", "conflicts"))]
+    targets += [(section, ("summary", "text", "table")) for section in guide["sections"]]
     targets += [(path, ("hint",)) for path in guide["paths"]]
     targets += [(entry, LINKED_ENTRY_KEYS) for entry in guide["entries"].values()]
     for holder, keys in targets:
@@ -137,6 +183,7 @@ def render(guide, template_name):
     )
     env.filters["html"] = to_html
     env.filters["facts"] = facts
+    env.filters["labels"] = labels
     return env.get_template(template_name).render(**guide)
 
 

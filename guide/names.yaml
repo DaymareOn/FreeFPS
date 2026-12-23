@@ -4,6 +4,7 @@
 # A mod whose page is hidden or that has none stays out of this list, because there is nothing to link to.
 names:
   - {name: Mod Organizer 2, short: [MO2], mod: 6194}
+  - {name: MO2-DownloadManager-Fix, url: "https://github.com/nwn900/MO2-DownloadManager-Fix"}
   - {name: Backported Extended ESL Support, short: [BEES], mod: 106441}
   - {name: NIF Performance Analyzer, mod: 169590}
   - {name: Skyrim INI Configurator Pro, mod: 171539}
@@ -15,10 +16,9 @@ names:
   - {name: Effects 11, mod: 192760}
   - {name: PGPatcher, mod: 120946}
   - {name: Capital Whiterun Expansion, mod: 37982}
-  - {name: Open Animation Replacer, mod: 92109}
+  - {name: Dynamic Animation Replacer, mod: 33746}
   - {name: FNIS, mod: 3038}
   - {name: Nemesis, mod: 60033}
-  - {name: Pandora, mod: 133232}
   - {name: BodySlide, mod: 201}
   - {name: HDT-SMP, mod: 30872}
   - {name: xEdit, short: [SSEEdit], mod: 164}
@@ -33,8 +33,6 @@ names:
   - {name: KID, mod: 55728}
   - {name: Base Object Swapper, mod: 60805}
   - {name: Skyrim Platform, mod: 54909}
-  - {name: houseCARL, mod: 181738}
-  - {name: MCP - MO2, mod: 197975}
   - {name: Papyrus Tweaks NG, mod: 77779}
   - {name: Recursion Monitor, mod: 76867}
   - {name: Script Latency Fix NG, mod: 202617}
@@ -54,7 +52,6 @@ names:
   - {name: Grand Solitude, mod: 157506}
   - {name: Sky Sync, mod: 153543}
   - {name: Hearthfires Houses Building Fix, mod: 27298}
-  - {name: XRAYY Vulkan, mod: 48566}
   - {name: frame drops knowledge base, mod: 48420}
   - {name: FSR for Skyrim Now, mod: 57560}
   - {name: Sharpening Oversampling Shader, mod: 45295}
@@ -62,3 +59,20 @@ names:
   - {name: Optimized SSE Textures, mod: 18087}
   - {name: openvr_fsr, url: "https://github.com/fholger/openvr_fsr"}
   - {name: BSA Optimization Project, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=844526290"}
+  - {name: powerofthree's Papyrus Extender, mod: 22854}
+  - {name: PAPER, mod: 73849}
+  - {name: SkyUI, mod: 12604}
+  - {name: Smooth Interface, mod: 1766}
+  - {name: 60 FPS Menus, mod: 15154}
+  - {name: Glorious Doors of Skyrim, mod: 32376}
+  - {name: DXVK, url: "https://github.com/doitsujin/dxvk/releases"}
+  - {name: Improved Camera SE, mod: 93962}
+  - {name: Banner Physics HDT-SMP, mod: 195831}
+  - {name: Dynamic Terrain Deformation, mod: 192402}
+  - {name: DCMF - Dynamic Sun Exposure, mod: 201828}
+  - {name: XPMSE, mod: 1988}
+  - {name: Sprint Trigger Fix, mod: 184548}
+  - {name: ShadowLimitFix, mod: 191374}
+  - {name: Window Shadows Ultimate, mod: 150494}
+  - {name: Blackthorn, mod: 2242}
+  - {name: Lux, mod: 43158}

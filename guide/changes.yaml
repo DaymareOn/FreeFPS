@@ -1,0 +1,42 @@
+# What the PDF shows as changed since the version that players have on Nexus.
+# The new mods and the new incompatibilities are found by comparing the data with the git tag of that version.
+# "updated" is written by hand: one sentence for each entry whose advice changed so that a player can act differently.
+# A reworded text, or a label alone, does not count. docs/PUBLISHING.md says when to empty this file.
+since: "2.0"
+new_text: These mods weren't in version 2.0.
+updated_text: For these mods, there's something new that you can do or avoid.
+general:
+  - Each mod now has labels, explained on the page before. As they're all new, a label alone doesn't count as a change here.
+  - There's a list of optimized scripts for 23 popular mods, at the end of the section Scripts.
+  - The section Modding with an AI assistant is new.
+updated:
+  engine-fixes: If your game crashes, two things helped players. One went back to 7.0.19, and another turned off the memory settings.
+  sse-fixes: If your game freezes, turn off its ReplaceMutex setting.
+  animation-queue: Open Animation Replacer needs it, unless you use its experimental loading of animations.
+  inventory-lag: Take Menus Lag Fix instead if you play in VR, or if your magic menu is slow.
+  community-shaders: If your game crashes or freezes, going back to 2.0.3 helped a player. Dynamic Terrain Deformation doesn't work with it.
+  open-shaders: The tan of DCMF - Dynamic Sun Exposure doesn't show with it.
+  bottled-shaders: You can't use Faster Lighting and Faster Shadows with it.
+  cs-upscaling: If your game crashes, try it without frame generation. That helped a player.
+  trp: Don't force DLSS or frame generation for Skyrim in the NVIDIA App.
+  puredark: The free version makes Community Shaders turn itself off, and many players report crashes at startup.
+  evlas: Community Shaders turns itself off with it.
+  ini-redirector: The overlay of MSI Afterburner and RivaTuner doesn't work with it.
+  crdw: With Faster USVFS or Parallel USVFS, its ACCELERATE mode has no list to rebuild.
+  faster-cell-lookup: If your game crashes, remove it. One player only had crashes together with Skyrim CPU Optimizations.
+  faster-archives: After repacking, check your game before you delete your copy.
+  faster-file-copy: On Linux with Proton, it can prevent other SKSE plugins from loading.
+  get-on-with-it: With Glorious Doors of Skyrim, add the patch for the two together.
+  open-papyrus: According to its page, you can install or remove it at any time.
+  valdr: If you install or remove it in the middle of a playthrough, go into a house without Valdr first.
+  efps: Without the patches, buildings can disappear, and the map can crash the game.
+  slawf: With Grand Solitude or Blackthorn, a building can float or an entrance can be blocked.
+  vramr: If your water flickers, remove the copies of the water textures.
+  cleaned-textures: Its author measured about 490 MB less VRAM. With mods that replace the children, some faces can turn dark.
+  ngio: With Lux, the game can freeze on a black screen when you enter Bleak Falls Barrow.
+  crash-logger: Use it instead of Trainwreck.
+  usmp: If you have to press the sprint key several times, add Sprint Trigger Fix.
+  scrambled-bugs: If your game crashes, set modArmorWeightPerkEntryPoint to false.
+  shadow-scene: If your saves crash while loading after an update, go back to version 1.0.1.
+  portal-strict: Some players have problems together with ShadowLimitFix or Window Shadows Ultimate.
+  waccf: If you play in another language, its SkyPatcher option replaces the translated names of the items.

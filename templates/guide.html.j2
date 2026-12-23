@@ -26,8 +26,8 @@
 {% endfor %}
 <h3>What the labels mean</h3>
 <table>
-{% for name, meaning in tiers.items() %}
-<tr><td><span class="tier {{ name }}">{{ name }}</span></td><td>{{ meaning | html }}</td></tr>
+{% for id, tag in tags.items() %}
+<tr><td><span class="tag {{ id }}">{{ tag.label }}</span></td><td>{{ tag.meaning | html }}</td></tr>
 {% endfor %}
 </table>
 </div>
@@ -46,8 +46,38 @@
 {% endfor %}
 <figcaption>{{ start_note | html }}</figcaption>
 </figure>
+<h3>The month and the percentage</h3>
+<p>{{ tags_note | html }}</p>
 </div>
 </div>
+</section>
+
+<section class="sheet" id="changes">
+<p class="kicker">If you have read version {{ changes.since }}</p>
+<h2>What's new in {{ version }}</h2>
+<ul class="general">{% for line in changes.general %}<li>{{ line | html }}</li>{% endfor %}</ul>
+<h3><span class="mark">New</span> New mods <small>{{ changes.new_text }}</small></h3>
+<div class="changes">
+{% for section in sections if section.entries | selectattr("mark", "defined") | selectattr("mark", "equalto", "New") | list %}
+<p><b>{{ section.title }}:</b> {% for entry in section.entries if entry.mark | default("") == "New" %}<a href="#{{ entry.id }}">{{ entry.name }}</a>{{ "" if loop.last else ", " }}{% endfor %}</p>
+{% endfor %}
+</div>
+{% if changes.conflicts %}
+<h3>New incompatibilities</h3>
+<div class="changes">
+{% for conflict in changes.conflicts %}
+<p><b>{{ conflict.mods | html }}:</b> {{ conflict.effect | html }}</p>
+{% endfor %}
+</div>
+{% endif %}
+{% if changes.updated %}
+<h3><span class="mark">Updated</span> Mods with new advice <small>{{ changes.updated_text }}</small></h3>
+<div class="changes">
+{% for id, text in changes.updated.items() %}
+<p><b><a href="#{{ id }}">{{ entries[id].name }}</a>:</b> {{ text | html }}</p>
+{% endfor %}
+</div>
+{% endif %}
 </section>
 
 <section class="sheet" id="quick-start">
@@ -92,7 +122,7 @@
 </section>
 
 {% for section in sections %}
-<section class="{{ "follow" if section.id in ("content", "stability") else "sheet" }}" id="section-{{ section.id }}">
+<section class="{{ "sheet" if loop.first else "follow" }}" id="section-{{ section.id }}">
 <div class="banner" style="background-position:50% {{ banners[section.id] }}%"><p class="kicker">Section {{ loop.index }}</p><h2>{{ section.title }}</h2><p>{{ section.summary | html }}</p></div>
 {% if section.text %}
 <div class="lead{% if section.text | length > 2 %} wide{% endif %}">
@@ -103,8 +133,8 @@
 <div class="cards">
 {% for entry in section.entries %}
 <article class="card" id="{{ entry.id }}">
-<h3><a href="{{ entry.url }}">{{ entry.name }}</a></h3>
-<span class="tier {{ entry.tier }}">{{ entry.tier }}</span>
+<h3>{% if entry.mark is defined %}<span class="mark">{{ entry.mark }}</span> {% endif %}<a href="{{ entry.url }}">{{ entry.name }}</a></h3>
+<p class="tags">{% for id, text in entry | labels(tags) %}<span class="tag {{ id }}">{{ text }}</span> {% endfor %}</p>
 <p>{{ entry.text | html }}</p>
 {% for label, value in entry | facts %}
 <p class="fact {{ label | lower }}"><b>{{ label }}</b><span>{{ value | html }}</span></p>
@@ -112,6 +142,20 @@
 </article>
 {% endfor %}
 </div>
+{% if section.table is defined %}
+<div class="listing">
+<h3>{{ section.table.title }}</h3>
+<p>{{ section.table.text | html }}</p>
+<table class="dark">
+<thead><tr>{% for column in section.table.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in section.table.rows %}
+<tr>{% for cell in row %}<td>{{ cell | html }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
 </section>
 {% endfor %}
 

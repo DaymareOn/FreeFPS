@@ -20,6 +20,8 @@
 
 ## What the labels mean
 
-{% for name, meaning in tiers.items() %}
-- *{{ name }}*: {{ meaning }}
+{% for tag in tags.values() %}
+- *{{ tag.label }}*: {{ tag.meaning }}
 {% endfor %}
+
+{{ tags_note }}

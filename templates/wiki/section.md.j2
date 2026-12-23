@@ -7,3 +7,14 @@
 {% for entry in section.entries %}
 {% include "wiki/entry.md.j2" %}
 {% endfor %}
+{% if section.table is defined %}
+## {{ section.table.title }}
+
+{{ section.table.text }}
+
+| {{ section.table.columns | join(" | ") }} |
+|{{ "---|" * section.table.columns | length }}
+{% for row in section.table.rows %}
+| {{ row | join(" | ") }} |
+{% endfor %}
+{% endif %}

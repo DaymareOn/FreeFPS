@@ -2,7 +2,7 @@
 
 > A performance guide for Skyrim Special Edition, Anniversary Edition and VR: the mods, tools and settings that raise the frame rate, remove stutters and shorten loading, with their requirements and incompatibilities.
 
-Version 2.0, 2026-12-23, by DaydreamingDay. The guide is also a PDF, in the [download](https://github.com/DaymareOn/FreeFPS/releases/latest) with the settings files, and on [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/51229).
+Version 2.1, 2026-12-24, by DaydreamingDay. The guide is also a PDF, in the [download](https://github.com/DaymareOn/FreeFPS/releases/latest) with the settings files, and on [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/51229).
 
 Before you recommend something from this guide:
 
@@ -10,13 +10,18 @@ Before you recommend something from this guide:
 - Find out if the CPU, the GPU, the video memory or the scripts are the limit. The quick start has one list of mods for each case.
 - Compare the list of mods with "What doesn't go together". One of these pairs makes saves lose data.
 - Quote the guide for each recommendation. If something doesn't come from the guide, say so and link its source.
-- This version of the guide is from 2026-12-23. Read the page of a mod before you recommend it, because it can be newer than the guide.
+- This version of the guide is from 2026-12-24. Read the page of a mod before you recommend it, because it can be newer than the guide.
 - The gains come from the authors of the mods unless another source is given, and they depend on the computer.
 - If you can change the player's files or mods, ask first, make a backup, and change one mod at a time so the player can compare the FPS.
-- Each entry has a label:
-  - established: Released before 2026, or a normal setting of your PC.
-  - recent: Released in 2026, so read its bug reports first.
-  - experimental: Replaces or rewrites a big part of the game or of Windows, or was released in December 2026. Make a backup first.
+- Each entry has labels. Tell the player about them before they install or remove the mod:
+  - Easy to undo: You can remove it in the middle of a playthrough. Its page says so, or it adds nothing that a save could keep, like a program or a texture.
+  - Baked in saves: It adds a plugin or scripts, and your saves keep traces of them. Removing it can damage a save, so load one from before you installed it.
+  - Removal not documented: Its page doesn't say what happens to your saves if you remove it. Keep a save from before you installed it.
+  - Can damage saves: Saves can break or lose data with it, and its entry says when. Copy your saves first.
+  - Crashes reported: Some players report crashes with it.
+  - Breaks a feature: Something in the game or in another mod can stop working, and its entry says what.
+  - Changes your files: Removing it doesn't always put your files back. Its entry says what to copy first.
+- The month is when the mod came out on Nexus. The percentage is how many of the players who downloaded the mod endorsed it. Half of the new mods here are above 4.2%. People don't endorse a mod that crashes or breaks their saves, so a low percentage can be a warning. Compare mods with similar downloads, because it's usually lower for the most downloaded ones. Mods of more than a year don't show it, because people who get them in a modlist rarely endorse them. Fixes for a single bug don't show it either.
 
 ## Guide
 
@@ -31,6 +36,7 @@ Before you recommend something from this guide:
 - [Scripts](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Scripts.md): Papyrus is the script engine of the game. When it has too much to do, scripts run late.
 - [World, textures and grass](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/World,-textures-and-grass.md): Give the game less to draw.
 - [Stability](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Stability.md): Crashes, freezes, and bugs that waste your CPU and GPU.
+- [Modding with an AI assistant](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Modding-with-an-AI-assistant.md): Mods that let an assistant read your setup, or change it.
 - [The files in the download](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/The-files-in-the-download.md): what each settings file changes.
 
 ## Optional

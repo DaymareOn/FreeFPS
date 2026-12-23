@@ -17,18 +17,20 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import build
 import check
+import endorsements
 import guide_data
 import requirements
 
 GUIDE = """
 paths: [{title: Start, ids: [%s]}]
 sections: [{id: engine, title: Engine}]
+tags: {undo: a, baked: b, unknown: c, saves: d, crash: e, feature: f, files: g}
 """
 MODS = """
 defaults: {checked: 2026-01-10}
 sections:
   engine:
-    - {id: alpha, name: Alpha Lighting, mod: 11, tier: established, gain: big, text: "See [Beta Shadows](https://www.nexusmods.com/skyrimspecialedition/mods/22)."}
+    - {id: alpha, name: Alpha Lighting, mod: 11, tags: [undo], released: 2020-03, gain: big, text: "See [Beta Shadows](https://www.nexusmods.com/skyrimspecialedition/mods/22)."}
     - {id: gamma, name: Gamma, url: "https://example.org", %s}
 """
 
@@ -38,13 +40,17 @@ names: [{name: Omega Water, short: [OW], mod: 44}]
 """
 
 
-def load_sample(ids="alpha", gamma="tier: recent, gain: none, text: words", names=NAMES):
+ENDORSED = "{date: 2026-06-20, mods: {skyrimspecialedition/77: {endorsements: 30, downloads: 400}}}"
+
+
+def load_sample(ids="alpha", gamma="tags: [baked], gain: none, text: words", names=NAMES):
     """Loads a guide of two entries and one other name, written to a temporary folder."""
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         (folder / "guide.yaml").write_text(GUIDE % ids, encoding="utf-8")
         (folder / "mods.yaml").write_text(MODS % gamma, encoding="utf-8")
         (folder / "names.yaml").write_text(names, encoding="utf-8")
+        (folder / "endorsements.yaml").write_text(ENDORSED, encoding="utf-8")
         return guide_data.load(folder)
 
 
@@ -56,14 +62,67 @@ def nexus_mod(name, description="", status="published", updated="2026-01-05T00:0
 class DataRules(unittest.TestCase):
     def test_every_broken_rule_is_reported_at_once(self):
         with self.assertRaises(guide_data.GuideError) as caught:
-            load_sample("alpha, delta", "tier: great")
+            load_sample("alpha, delta", "tags: [great]")
         message = str(caught.exception)
-        for part in ("unknown id 'delta'", "gamma: 'text' is missing", "the tier 'great'"):
+        for part in ("unknown id 'delta'", "gamma: 'text' is missing", "the tag 'great'"):
             self.assertIn(part, message)
 
     def test_a_check_date_that_is_not_a_date_is_refused(self):
         with self.assertRaisesRegex(guide_data.GuideError, "'checked' is not a date"):
-            load_sample(gamma="tier: recent, gain: none, text: words, checked: soon")
+            load_sample(gamma="tags: [baked], gain: none, text: words, checked: soon")
+
+    def test_a_combination_of_tags_that_breaks_a_rule_is_refused(self):
+        for fields, part in (
+            ("tags: [crash]", "needs one tag of undo, baked, unknown"),
+            ("tags: [undo, baked]", "needs one tag of undo, baked, unknown"),
+            ("tags: [files]", "'files' and the field 'backup' go together"),
+            ("tags: [undo], backup: Copy it.", "'files' and the field 'backup' go together"),
+            ("tags: [undo], released: 2026-13", "'released' is not a month"),
+            ("tags: [undo], released: 2026-01-05", "'released' is not a month"),
+            ("tags: [undo], mod: 7", "'released' is not a month"),
+        ):
+            with self.subTest(fields), self.assertRaises(guide_data.GuideError) as caught:
+                load_sample(gamma=f"{fields}, text: words")
+            self.assertIn(f"gamma: {part}" if part[0] != "'" else part, str(caught.exception))
+            self.assertEqual(len(str(caught.exception).split("\n")), 1)
+
+    def test_files_and_saves_need_no_removal_tag(self):
+        for fields in ("tags: [files], backup: Copy it.", "tags: [saves]"):
+            self.assertIn("gamma", load_sample(gamma=f"{fields}, text: words")["entries"])
+
+    def test_only_a_recent_mod_that_is_not_a_patch_shows_its_endorsements(self):
+        for fields, share in (
+            ("mod: 77, released: 2025-07", 7.5),
+            ("mod: 77, released: 2025-06", None),
+            ("mod: 77, released: 2026-05, patch: true", None),
+        ):
+            with self.subTest(fields):
+                guide = load_sample(gamma=f"{fields}, tags: [undo], text: words")
+                self.assertEqual(guide["entries"]["gamma"].get("endorsed"), share)
+                self.assertEqual(guide["median_endorsed"], share)
+
+    def test_a_recent_mod_without_its_numbers_is_refused(self):
+        with self.assertRaisesRegex(guide_data.GuideError, "gamma: no endorsements"):
+            load_sample(gamma="mod: 78, released: 2026-05, tags: [undo], text: words")
+
+    def test_the_ids_to_read_are_split_by_part_of_nexus(self):
+        recent = {"released": "2026-05"}
+        entries = [
+            {**recent, "url": guide_data.NEXUS_MOD.format(5)},
+            {**recent, "url": "https://www.nexusmods.com/site/mods/6"},
+            {**recent, "url": "https://example.org"},
+        ]
+        day = datetime.date(2026, 6, 20)
+        self.assertEqual(guide_data.recent_ids(entries, day, "skyrimspecialedition"), [5])
+        self.assertEqual(guide_data.recent_ids(entries, day, "site"), [6])
+
+    def test_the_unique_downloads_are_read_and_not_the_total(self):
+        self.assertEqual(endorsements.unique_downloads("7,900,400,5000\n8,20,10,30\n"), {7: 400, 8: 10})
+
+    def test_a_tag_without_an_explanation_is_refused(self):
+        with mock.patch.object(guide_data, "TAGS", (*guide_data.TAGS, "extra")):
+            with self.assertRaisesRegex(guide_data.GuideError, "the tags explained in guide.yaml"):
+                load_sample()
 
     def test_ids_come_from_entries_and_from_links_in_texts(self):
         self.assertEqual(guide_data.nexus_ids(load_sample()), {11: ["Alpha Lighting"], 22: ["Beta Shadows"]})
@@ -134,6 +193,29 @@ class Rendering(unittest.TestCase):
     def test_only_the_facts_an_entry_has_are_shown(self):
         self.assertEqual(build.facts({"text": "x", "versions": "1.7", "gain": "big"}), [("Gain", "big"), ("Versions", "1.7")])
 
+    def test_the_month_and_the_endorsements_follow_the_tags(self):
+        tags = {"undo": {"label": "Easy"}, "crash": {"label": "Crashes"}}
+        entry = {"tags": ["undo", "crash"], "released": "2026-12", "endorsed": 7.673}
+        self.assertEqual(build.labels(entry, tags), [("undo", "Easy"), ("crash", "Crashes"), ("month", "December 2026"), ("endorsed", "7.7% endorsed")])
+        self.assertEqual(build.labels({"tags": ["undo"]}, tags), [("undo", "Easy")])
+
+    def test_the_pdf_and_the_wiki_show_the_labels_of_each_entry_and_explain_each_label(self):
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2")
+        wiki = build.render_wiki(guide)
+        whole = "\n".join(wiki.values())
+        for entry in guide["entries"].values():
+            shown = build.labels(entry, guide["tags"])
+            card = page.split(f'<article class="card" id="{entry["id"]}">')[1].split("</article>")[0]
+            self.assertEqual(re.findall(r'<span class="tag (\w+)">([^<]+)</span>', card), shown)
+            line = " · ".join(f"*{text}*" for _, text in shown)
+            self.assertIn(f"### [{entry['name']}]({entry['url']})\n{line}\n\n", whole)
+        css = (ROOT / "templates/guide.css").read_text(encoding="utf-8")
+        for tag, texts in guide["tags"].items():
+            self.assertRegex(css, rf"\.{tag}\b")
+            self.assertIn(f"*{texts['label']}*: {texts['meaning']}", wiki["Home.md"])
+            self.assertIn(build.to_html(texts["meaning"]), page)
+
     def test_html_escapes_the_text_around_links_and_bold(self):
         self.assertEqual(
             build.to_html("a < b & [A](https://a.org) **c**"),
@@ -163,7 +245,7 @@ class Rendering(unittest.TestCase):
         guide = build.read_guide()
         text = build.render(guide, "nexus-page.bbcode.j2")
         self.assertIn(f"[url={guide['repository']}/wiki]", text)
-        self.assertIn(f"Version {guide['version']}", text)
+        self.assertEqual(re.findall(r"Version (\S+) is a complete rewrite", text), ["2.0"])
         for entry in guide["entries"].values():
             self.assertNotIn(entry["text"], text)
         for tag in ("b", "u", "url", "img", "size", "center"):
@@ -183,6 +265,19 @@ class Rendering(unittest.TestCase):
             self.assertIn(f"{name}.md", files)
             if anchor:
                 self.assertIn(f'<a id="{anchor}"></a>', files[f"{name}.md"])
+
+    def test_the_pdf_and_the_wiki_show_each_row_of_a_section_table_whole(self):
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2")
+        wiki = build.render_wiki(guide)
+        tables = [(section["title"], section["table"]) for section in guide["sections"] if "table" in section]
+        self.assertGreater(len(tables), 0)
+        for title, table in tables:
+            for row in [table["columns"], *table["rows"]]:
+                self.assertEqual(len(row), len(table["columns"]))
+                self.assertIn("| " + " | ".join(row) + " |\n", wiki[f"{build.file_name(title)}.md"])
+            for row in table["rows"]:
+                self.assertIn("<tr>" + "".join(f"<td>{build.to_html(cell)}</td>" for cell in row) + "</tr>", page)
 
     def test_a_page_that_no_longer_exists_leaves_the_wiki_folder(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -308,6 +403,44 @@ class AgentFiles(unittest.TestCase):
         whole = build.render_llms(guide)["llms-full.txt"]
         for text in [e["text"] for e in guide["entries"].values()] + [c["effect"] for c in guide["conflicts"]]:
             self.assertIn(text, whole)
+
+
+class Changes(unittest.TestCase):
+    def sample(self, updated):
+        """Marks a guide of three entries, of which a and b were published, with one old and one new incompatibility."""
+        guide = {
+            "entries": {i: {"id": i} for i in ("a", "b", "c")},
+            "conflicts": [{"mods": "a + b"}, {"mods": "a + c"}],
+            "changes": {"updated": updated},
+        }
+        build.add_changes(guide, {"a", "b", "gone"}, {"a + b"})
+        return guide
+
+    def test_an_entry_is_new_updated_or_unmarked(self):
+        guide = self.sample({"b": "text"})
+        self.assertEqual({i: e.get("mark") for i, e in guide["entries"].items()}, {"a": None, "b": "Updated", "c": "New"})
+        self.assertEqual(guide["changes"]["conflicts"], [{"mods": "a + c"}])
+
+    def test_a_sentence_about_an_entry_that_no_card_can_mark_is_refused(self):
+        for wrong in ("c", "gone", "unknown"):
+            with self.assertRaisesRegex(guide_data.GuideError, wrong):
+                self.sample({wrong: "text"})
+
+    def test_a_version_that_was_never_published_is_refused(self):
+        with self.assertRaisesRegex(guide_data.GuideError, "0.0-none"):
+            build.published_data("0.0-none", "mods.yaml")
+
+    def test_the_page_of_changes_names_exactly_the_marked_cards(self):
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2")
+        changes = page.split('<section class="sheet" id="changes">')[1].split("</section>")[0]
+        marked = {"New": set(), "Updated": set()}
+        for card_id, mark in re.findall(r'<article class="card" id="([^"]+)">\s*<h3><span class="mark">(\w+)</span>', page):
+            marked[mark].add(card_id)
+        self.assertEqual(marked["Updated"], set(guide["changes"]["updated"]))
+        self.assertEqual(marked["New"] | marked["Updated"], set(re.findall(r'href="#([^"]+)"', changes)))
+        for conflict in guide["changes"]["conflicts"]:
+            self.assertIn(str(build.to_html(conflict["effect"])), changes)
 
 
 class Wording(unittest.TestCase):

@@ -12,7 +12,9 @@ The guide's text lives in data files. The wiki, the Nexus description, the PDF, 
 |---|---|
 | `guide/mods.yaml` | One entry per mod, tool or setting |
 | `guide/names.yaml` | The mods and tools named in the texts without an entry, with their links |
+| `guide/endorsements.yaml` | The endorsements and downloads of the recent mods, generated |
 | `guide/guide.yaml` | Introduction, quick start, incompatibilities, appendices, version |
+| `guide/changes.yaml` | What changed since the version on Nexus, for the page "What's new" of the PDF |
 | `guide/pdf.yaml` | Texts and figures that only the PDF needs |
 | `templates/` | The layouts of the PDF, of the wiki, of the Nexus description and of the files for AI agents, the cover, and the banner of the Nexus page |
 | `llms.txt`, `llms-full.txt` | The guide for AI agents, generated |
@@ -35,6 +37,7 @@ python -m venv .venv
 ## Use
 
 ```
+.venv/Scripts/python tools/endorsements.py
 .venv/Scripts/python tools/build.py
 .venv/Scripts/python tools/check.py
 .venv/Scripts/python -m unittest discover -s tests
@@ -42,7 +45,7 @@ python -m venv .venv
 .venv/Scripts/python tools/banner.py
 ```
 
-`build.py` writes everything into `dist/`, with the pages of the wiki in `dist/wiki/`, except `llms.txt` and `llms-full.txt`, which it writes at the root. `check.py` reads each linked mod on Nexus and opens the other links. It lists the hidden pages, dead or wrong links, declared incompatibilities, and entries to check again. `requirements.py` compares the requirements list of the Nexus page with the mods the guide mentions, and writes into `dist/` what to remove and add. `banner.py` draws `templates/banner.jpg` again from the cover.
+`endorsements.py` reads on Nexus the endorsements and downloads of the recent mods. `build.py` writes everything into `dist/`, with the pages of the wiki in `dist/wiki/`, except `llms.txt` and `llms-full.txt`, which it writes at the root. `check.py` reads each linked mod on Nexus and opens the other links. It lists the hidden pages, dead or wrong links, declared incompatibilities, and entries to check again. `requirements.py` compares the requirements list of the Nexus page with the mods the guide mentions, and writes into `dist/` what to remove and add. `banner.py` draws `templates/banner.jpg` again from the cover.
 
 ## License
 

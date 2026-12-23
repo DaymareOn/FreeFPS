@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.1
+
+- The PDF has a page that lists what changed since version 2.0. In the rest of the PDF, each new mod has the mark "New", and each mod with new advice has the mark "Updated".
+- New list of optimized scripts for 23 mods that have more than a million downloads, such as [Ordinator](https://www.nexusmods.com/skyrimspecialedition/mods/1137), [Interesting NPCs](https://www.nexusmods.com/skyrimspecialedition/mods/29194), [Campfire](https://www.nexusmods.com/skyrimspecialedition/mods/667) and [Wet and Cold](https://www.nexusmods.com/skyrimspecialedition/mods/644).
+- New section on the mods that let an AI assistant read your modlist or your game, or change them, such as [MCP - MO2](https://www.nexusmods.com/skyrimspecialedition/mods/197975), [houseCARL](https://www.nexusmods.com/skyrimspecialedition/mods/181738) and [Concord](https://www.nexusmods.com/skyrimspecialedition/mods/204041).
+- New labels on each entry. They say if you can remove the mod without a risk for your saves, if players report crashes or something that stops working, and if it changes your files. The reports come from the comments and the bug reports on Nexus. They replace established, recent and experimental. Each mod also shows the month when it came out, and most mods of less than a year show how many of the players who downloaded them endorsed them.
+- New entries: [Theo's Render Pipeline - DLSS - Frame Gen - Neural Rendering](https://www.nexusmods.com/skyrimspecialedition/mods/191382), [Automatic CRDW](https://www.nexusmods.com/skyrimspecialedition/mods/189151), [Blary's Booksets - Optimized](https://www.nexusmods.com/skyrimspecialedition/mods/159303), [Menus Lag Fix](https://www.nexusmods.com/skyrimspecialedition/mods/202276), [SkyUI Inventory Optimizer](https://www.nexusmods.com/skyrimspecialedition/mods/192791), [SpeedyUI](https://www.nexusmods.com/skyrimspecialedition/mods/198351), [Pandora Behaviour Engine Plus](https://www.nexusmods.com/skyrimspecialedition/mods/133232), [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109) and [Load Time Profiler](https://www.nexusmods.com/skyrimspecialedition/mods/173928).
+- [XRAYY SSE FO4 DXVK guide](https://www.nexusmods.com/skyrimspecialedition/mods/48566) is back in the guide. It makes the game use Vulkan, and it's mostly for AMD cards.
+- The patches for [eFPS](https://www.nexusmods.com/skyrimspecialedition/mods/54907) have an entry of their own, with what each one is for.
+- [Crash Logger SSE AE VR](https://www.nexusmods.com/skyrimspecialedition/mods/59818) is recommended instead of [Trainwreck](https://www.nexusmods.com/skyrimspecialedition/mods/106440).
+- New mods for [Mod Organizer 2](https://www.nexusmods.com/skyrimspecialedition/mods/6194) that make the game start faster: [Faster USVFS](https://www.nexusmods.com/site/mods/2530), and [Parallel USVFS](https://www.nexusmods.com/site/mods/2690) for very big modlists. Install only one of the two.
+- New mod: [GPU SMP Physics NG](https://www.nexusmods.com/skyrimspecialedition/mods/199175), which moves the physics of [FSMP](https://www.nexusmods.com/skyrimspecialedition/mods/57339) from your CPU to your GPU.
+- New tool: [ReSaver++](https://www.nexusmods.com/skyrimspecialedition/mods/196293), an alternative to [ReSaver](https://www.nexusmods.com/skyrimspecialedition/mods/5031) for cleaning a save.
+- The entry of [Cached Recursive Directory Walk](https://www.nexusmods.com/skyrimspecialedition/mods/186434) explains its ACCELERATE mode, which has no list to rebuild.
+
 ## 2.0
 
 - Complete rewrite: a quick start that lists the mods for each problem, and one short entry per mod that says if it's established, recent or experimental.
