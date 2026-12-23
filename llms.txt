@@ -1,0 +1,40 @@
+# Free FPS
+
+> A performance guide for Skyrim Special Edition, Anniversary Edition and VR: the mods, tools and settings that raise the frame rate, remove stutters and shorten loading, with their requirements and incompatibilities.
+
+Version 2.0, 2026-12-23, by DaydreamingDay. The guide is also a PDF, in the [download](https://github.com/DaymareOn/FreeFPS/releases/latest) with the settings files, and on [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/51229).
+
+Before you recommend something from this guide:
+
+- Ask for the list of mods, the game version (1.5.97, 1.6.640, 1.6.1170, 1.7 or VR), the graphics card, the processor, and whether the player uses Community Shaders, ENB or neither. Many entries work with only some of them.
+- Find out if the CPU, the GPU, the video memory or the scripts are the limit. The quick start has one list of mods for each case.
+- Compare the list of mods with "What doesn't go together". One of these pairs makes saves lose data.
+- Quote the guide for each recommendation. If something doesn't come from the guide, say so and link its source.
+- This version of the guide is from 2026-12-23. Read the page of a mod before you recommend it, because it can be newer than the guide.
+- The gains come from the authors of the mods unless another source is given, and they depend on the computer.
+- If you can change the player's files or mods, ask first, make a backup, and change one mod at a time so the player can compare the FPS.
+- Each entry has a label:
+  - established: Released before 2026, or a normal setting of your PC.
+  - recent: Released in 2026, so read its bug reports first.
+  - experimental: Replaces or rewrites a big part of the game or of Windows, or was released in December 2026. Make a backup first.
+
+## Guide
+
+- [The whole guide in one file](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms-full.txt)
+- [Quick start](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Quick-start.md): the mods for each problem.
+- [What doesn't go together](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/What-doesn't-go-together.md): the mods that can't be used together, and which one to keep.
+- [Measure](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Measure.md): Find out what's slow before you try to fix it.
+- [System](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/System.md): Your BIOS, Windows, CPU and disk.
+- [Engine](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Engine.md): Plugins that fix, speed up or replace parts of the engine, physics included.
+- [Rendering](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Rendering.md): [Community Shaders](https://www.nexusmods.com/skyrimspecialedition/mods/86492) or [ENB](http://enbdev.com/news.html), upscaling, frame generation and shadows.
+- [Loading and saving](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Loading-and-saving.md): Shorter startup, loading screens and saves.
+- [Scripts](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Scripts.md): Papyrus is the script engine of the game. When it has too much to do, scripts run late.
+- [World, textures and grass](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/World,-textures-and-grass.md): Give the game less to draw.
+- [Stability](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Stability.md): Crashes, freezes, and bugs that waste your CPU and GPU.
+- [The files in the download](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/The-files-in-the-download.md): what each settings file changes.
+
+## Optional
+
+- [Use this guide with an AI assistant](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Use-this-guide-with-an-AI-assistant.md): what the player reads about you.
+- [For modders](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/For-modders.md): advice for mod authors.
+- [No longer in the guide](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/No-longer-in-the-guide.md): the mods that left the guide, with the reasons.

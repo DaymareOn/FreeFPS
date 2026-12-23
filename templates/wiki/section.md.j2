@@ -1,0 +1,9 @@
+{{ section.summary }}
+
+{% for line in section.text %}
+{{ line }}
+
+{% endfor %}
+{% for entry in section.entries %}
+{% include "wiki/entry.md.j2" %}
+{% endfor %}

@@ -1,0 +1,14 @@
+What's bothering you?
+
+{% for path in paths %}
+## {{ path.title }}
+
+{% if path.hint is defined %}
+{{ path.hint }}
+
+{% endif %}
+{% for id in path.ids %}
+- [{{ entries[id].name }}]({{ entry_page[id] }}#{{ id }})
+{% endfor %}
+
+{% endfor %}

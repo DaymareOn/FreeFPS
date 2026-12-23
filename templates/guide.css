@@ -1,0 +1,95 @@
+@page {
+  size: 297mm 210mm;
+  margin: 13mm 14mm 14mm;
+  background: #faf8f3;
+  @bottom-left { content: "Free FPS | Performance guide for Skyrim SE, AE and VR"; font: 7.5pt "Segoe UI"; color: #6a7078; }
+  @bottom-right { content: counter(page); font: 7.5pt "Segoe UI"; color: #6a7078; }
+}
+@page cover { margin: 0; background: #14232f; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { background: #faf8f3; }
+body { margin: 0; font: 8.8pt/1.45 "Segoe UI", sans-serif; color: #23272e; print-color-adjust: exact; }
+h1, h2 { font-family: Georgia, serif; font-weight: 700; margin: 0; line-height: 1.1; }
+h2 { font-size: 23pt; color: #1c2026; margin-bottom: 4.5mm; }
+h3 { font-size: 11pt; line-height: 1.25; color: #17586f; margin: 0 0 1.5mm; }
+p { margin: 0 0 2mm; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.kicker { font-size: 7.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #17758f; margin: 0 0 1mm; }
+
+.cover { page: cover; position: relative; width: 297mm; height: 209.8mm; overflow: hidden; }
+.cover img { width: 100%; height: 153mm; object-fit: cover; object-position: 50% 50%; display: block; }
+.band { position: absolute; inset: auto 0 0; height: 57mm; padding: 9mm 14mm; background: #14232f; border-top: 1.2mm solid #57c9a4; color: #fff; }
+.band .kicker { color: #6fe0bb; }
+.band h1 { font-size: 42pt; }
+.band .subtitle { font-size: 13pt; margin: 2mm 0 6mm; }
+.band .meta { display: flex; justify-content: space-between; font-size: 8.5pt; color: #c3ccd6; }
+
+.sheet { break-before: page; }
+.follow { margin-top: 5mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+.halves { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+.panel, .card { background: #fff; border: .3mm solid #ddd8cb; border-radius: 2mm; }
+.panel { margin: 0 0 4mm; padding: 4mm 5mm; }
+figcaption { font-size: 7.6pt; color: #6a7078; margin-top: 2mm; }
+.bar { display: grid; grid-template-columns: 46mm 1fr; align-items: center; margin-bottom: 1.6mm; font-size: 8.2pt; }
+.bar small { display: block; color: #6a7078; font-size: 7.2pt; line-height: 1.2; }
+.bar .name { line-height: 1.25; padding-right: 3mm; }
+.pair .name { grid-row: span 2; }
+.track { position: relative; height: 4.6mm; border-left: .3mm solid #b9b5a9; }
+.track i { position: absolute; left: 0; top: .6mm; height: 3.4mm; background: #17758f; border-radius: 0 1mm 1mm 0; }
+.track i.before { background: #b8bfc4; }
+.track em { position: absolute; top: 0; margin-left: 1.5mm; font-style: normal; font-size: 7.8pt; line-height: 4.6mm; white-space: nowrap; color: #23272e; }
+
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7mm; margin-bottom: 4.5mm; }
+.flow li { position: relative; padding: 1.8mm; border: .4mm solid #17758f; border-radius: 2mm; background: #fff; text-align: center; font-size: 8pt; }
+.flow b { display: block; font-size: 9pt; }
+.flow .strong { background: #17586f; color: #fff; }
+.flow li + li::before { content: ""; position: absolute; left: -6.2mm; top: 50%; width: 4.2mm; height: .5mm; background: #17758f; }
+.flow li + li::after { content: ""; position: absolute; left: -2.6mm; top: calc(50% - 1.05mm); border: 1.3mm solid transparent; border-left: 1.9mm solid #17758f; border-right: 0; }
+#quick-start h2 { margin-bottom: 2.5mm; }
+#quick-start .flow { margin-bottom: 3.5mm; }
+.paths { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; align-items: start; }
+.path { padding: 2.2mm 3.2mm; }
+.path h3 { font-size: 9.6pt; color: #1c2026; display: flex; gap: 1.8mm; }
+.num { flex: none; width: 4.8mm; height: 4.8mm; border-radius: 50%; background: #17758f; color: #fff; font-size: 7.5pt; line-height: 4.8mm; text-align: center; }
+.path .hint { font-size: 7.3pt; line-height: 1.3; color: #59606a; margin-bottom: 1.2mm; }
+.path li { font-size: 7.6pt; line-height: 1.2; padding: 0 0 0 2.6mm; position: relative; color: #17586f; }
+.path li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 1.1mm; height: 1.1mm; background: #57c9a4; border-radius: 50%; }
+
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.35; }
+td, th { text-align: left; vertical-align: top; padding: 1.7mm 2.4mm; border-bottom: .25mm solid #ddd8cb; }
+tr:nth-child(odd) td { background: #fff; }
+tr:nth-child(even) td { background: #f3f1ea; }
+.dark th { background: #14232f; color: #fff; }
+.dark tr { break-inside: avoid; }
+.dark td:first-child { width: 50%; font-weight: 600; }
+.dark .danger td { background: #fbe6e2; color: #7f1d14; }
+
+.banner { height: 29mm; border-radius: 2mm; padding: 4.5mm 7mm; margin-bottom: 4mm; break-inside: avoid; break-after: avoid; color: #fff; background-image: linear-gradient(90deg, rgba(10, 20, 34, .93) 0, rgba(10, 20, 34, .7) 45%, rgba(10, 20, 34, .05) 85%), url("cover.jpg"); background-size: cover; }
+.banner .kicker { color: #6fe0bb; }
+.banner h2 { color: #fff; margin-bottom: 1.5mm; }
+.banner p:last-child { font-size: 10pt; color: #dce4ea; }
+.lead { font-size: 9pt; margin-bottom: 4mm; break-inside: avoid; break-after: avoid; padding-left: 4mm; border-left: .8mm solid #57c9a4; }
+.lead.wide { columns: 2; column-gap: 9mm; }
+.lead p { break-inside: avoid; }
+.cards { columns: 3; column-gap: 4mm; }
+.card { break-inside: avoid; padding: 3mm 3.6mm; margin: 0 0 3.4mm; }
+.paths .card { margin: 0 0 2.4mm; }
+.paths .card:last-child { margin: 0; }
+.cards .card h3 { font-size: 10pt; color: #17586f; margin-bottom: 1mm; }
+.cards .card p a { color: #17586f; }
+.cards .card .fact a { color: inherit; }
+.card p { margin: 1.4mm 0 0; font-size: 8.4pt; line-height: 1.42; }
+.tier { display: inline-block; font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: .2mm 1.9mm; border-radius: 3mm; }
+.established { background: #dff1e6; color: #1c5a35; }
+.recent { background: #fbecc9; color: #714600; }
+.experimental { background: #f8dcd7; color: #8a2218; }
+.card .fact { display: grid; grid-template-columns: 14mm 1fr; font-size: 7.8pt; padding: 1.1mm 2mm; border-radius: 1mm; background: #f3f1ea; }
+.card .gain { background: #e2f3f0; color: #0f4a53; font-weight: 600; }
+.fact b { font-weight: 700; }
+.example { break-inside: avoid; margin: 3.4mm 0 0; padding: 3mm 3.6mm; }
+.example p { margin: 0; }
+.example a { color: #17586f; }
+.notes li { background: #fff; border: .3mm solid #ddd8cb; border-radius: 2mm; padding: 3mm 3.6mm; margin-bottom: 3mm; }
+.notes a { color: #17586f; }

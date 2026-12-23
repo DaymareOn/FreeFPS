@@ -1,0 +1,13 @@
+Before you recommend something from this guide:
+
+- Ask for the list of mods, the game version (1.5.97, 1.6.640, 1.6.1170, 1.7 or VR), the graphics card, the processor, and whether the player uses Community Shaders, ENB or neither. Many entries work with only some of them.
+- Find out if the CPU, the GPU, the video memory or the scripts are the limit. The quick start has one list of mods for each case.
+- Compare the list of mods with "{{ conflicts_title }}". One of these pairs makes saves lose data.
+- Quote the guide for each recommendation. If something doesn't come from the guide, say so and link its source.
+- This version of the guide is from {{ date }}. Read the page of a mod before you recommend it, because it can be newer than the guide.
+- The gains come from the authors of the mods unless another source is given, and they depend on the computer.
+- If you can change the player's files or mods, ask first, make a backup, and change one mod at a time so the player can compare the FPS.
+- Each entry has a label:
+{% for name, meaning in tiers.items() %}
+  - {{ name }}: {{ meaning }}
+{% endfor %}

@@ -1,0 +1,10 @@
+<a id="{{ entry.id }}"></a>
+### [{{ entry.name }}]({{ entry.url }})
+*{{ entry.tier }}*
+
+{{ entry.text }}
+
+{% for label, value in entry | facts %}
+- **{{ label }}:** {{ value }}
+{% endfor %}
+

@@ -1,0 +1,212 @@
+# Everything of the guide that is not a mod entry: titles, linking texts, quick start lists,
+# incompatibilities and appendices. Every id refers to an entry of mods.yaml.
+title: Free FPS
+version: "2.0"
+date: 2026-12-23
+repository: https://github.com/DaymareOn/FreeFPS
+nexus_page: https://www.nexusmods.com/skyrimspecialedition/mods/51229
+
+# What only the Nexus page needs. Nexus accepts at most 350 characters in the summary.
+# not_mods: the names that have a link but are a setting, a driver or a service, so they are no requirement.
+nexus:
+  summary: A guide to make Skyrim SE, AE and VR run faster. Start from your problem (low FPS, stutters, crashes, long loading screens) and find the mods and settings that help, what they cost, and what doesn't go together. The download has the guide as a PDF and a few settings files.
+  requirement_note: Mentioned in the guide. You don't need it to read the guide.
+  not_mods: ["XMP or EXPO, in the BIOS", Resizable BAR (AMD Smart Access Memory), GPU drivers and their settings, Atlas OS, Antivirus exclusions, NVIDIA Image Scaling, Wabbajack]
+
+intro:
+  - Skyrim can run a lot faster with the right mods and settings. This guide lists them for SE, AE and VR. You don't need them all. Find your problem in the quick start, and choose the mods that match it and your computer.
+  - Go carefully. A mod that helps on one computer can do nothing on another, or cost FPS. Read its page, back up your saves, add it alone, and compare your FPS in the same spot before and after. If you add several mods at once, you can't tell which one helped and which one caused a problem.
+  - The numbers come from the authors of the mods, unless another source is given. Yours will depend on your computer and your other mods. The information about VR comes from the pages of the mods and wasn't tested with a headset. If you find an error, please report it in the comments on Nexus :)
+
+tiers:
+  established: Released before 2026, or a normal setting of your PC.
+  recent: Released in 2026, so read its bug reports first.
+  experimental: Replaces or rewrites a big part of the game or of Windows, or was released in December 2026. Make a backup first.
+
+paths:
+  - title: Start with these, whatever your problem
+    hint: SSE Fixes is only for 1.5.97 and VR. Goat's FPS Helper is for RaceMenu. Skyrim CPU Optimizations is experimental, so back up your saves first.
+    ids: [skse, address-library, engine-fixes, po3-tweaks, sse-fixes, display-tweaks, crash-logger, bethini, xmp, animation-queue, goats-helper, faster-objects, sps, cpu-optimizations, survival-skse, crdw, faster-decompression, uosc, scrote, critter-master]
+  - title: My CPU is the limit
+    hint: Without any FPS limit, your GPU stays far from 100%, and lowering the resolution doesn't help. Except in VR, try SPS before eFPS, because eFPS needs patches with some mods and its authors recommend a new game. Grass Optimizations is for Community Shaders, and Goat's FPS Helper for RaceMenu. Crowd Engine is for battles with a lot of NPCs.
+    ids: [lightened, spo, sps, efps, faster-objects, multithreaded-physics, goats-helper, crowd-engine, cs-grass, faster-shadows, frameworks]
+  - title: My GPU is the limit
+    hint: Your GPU is close to 100%, and lowering the resolution helps. Take one of the first four. The first is for Community Shaders. The second replaces Community Shaders, and adds FSR 4 and upscaling for VR. The third is for RTX 40 and 50 cards, with ENB or with neither. The fourth is for ENB with any other card. Take only one of the last two. For multi frame generation on an RTX 40, read Rendering.
+    ids: [cs-upscaling, open-shaders, trp, enb-framegen, bethini, faster-lighting, grass-booster, fps-stabilizer, dynamic-settings]
+  - title: My video memory is full
+    hint: The game stutters when you turn around, and your VRAM is nearly full. Texture Downscaler doesn't go with the texture streaming of SPS, so choose one of the two. VRAM Texture Analyzer shows which mods need the most.
+    ids: [vram-analyzer, texture-downscaler, sps, vramr, cleaned-textures]
+  - title: My scripts are late
+    hint: You cast a spell or open a menu, and it only reacts a few seconds later.
+    ids: [latency-tester, uosc, scrote, critter-master, frameworks, open-papyrus]
+  - title: The frame rate is good, but the game stutters
+    hint: Check your VRAM first, because the game stutters when it's full.
+    ids: [hitch-hunter, sps, integrity-fix, display-tweaks, animation-queue, inventory-lag, uosc]
+  - title: The game crashes or freezes
+    hint: Your crash log helps you find which fix you need. For a freeze, use Dump Diver.
+    ids: [crash-logger, dump-diver, engine-fixes, crash-compendium, chicken-soup, memory-leak, cell-freeze, freeze-fixes]
+  - title: Starting, loading or saving takes too long
+    ids: [antivirus, crdw, ini-redirector, slack, faster-decompression, faster-cell-lookup, faster-loadscreens, faster-textures, nextgen-disk-cache, faster-startup, asset-prefetcher]
+
+sections:
+  - id: measure
+    title: Measure
+    summary: Find out what's slow before you try to fix it.
+    text:
+      - Your screen can't show more frames per second than its refresh rate, for example 60 on a 60 Hz screen. That gives you a target.
+      - Then find out what limits you, your CPU or your GPU, because what helps one often does nothing for the other. For the test, turn off VSync and any FPS limit, with SSE Display Tweaks installed because the physics break above 60 FPS without it. Then look at the GPU usage. Close to 100%, the GPU is the limit. Far below, it's usually the CPU.
+      - When you compare, load the same save and stand in the same spot with the same weather. Wait until everything is loaded before you read the numbers, and look at the worst frames as well as the average. The average can be good while the game stutters a lot.
+  - id: system
+    title: System
+    summary: Your BIOS, Windows, CPU and disk.
+    text:
+      - Some of these aren't only for Skyrim, so they can help your other games too.
+  - id: engine
+    title: Engine
+    summary: Plugins that fix, speed up or replace parts of the engine, physics included.
+    text: []
+  - id: rendering
+    title: Rendering
+    summary: Community Shaders or ENB, upscaling, frame generation and shadows.
+    text:
+      - Community Shaders and ENB don't work together, and several mods below work with only one of them, so this is the first choice to make. It depends on your GPU and on the look you want. Open Shaders and Bottled Shaders are versions of Community Shaders made by other authors. Each one replaces it, so install only one of the three.
+      - Upscaling means drawing the game in a lower resolution and then enlarging it. Your GPU works less, and you lose some image quality. The lower the resolution, the more FPS you gain and the more quality you lose, and DLSS and FSR have several modes to choose from.
+      - Frame generation adds calculated frames between the real ones. Movement looks smoother, but the game reacts a little later, because the next real frame has to wait. The more FPS you already have, the less you'll feel it, so it's at its best on a 120 Hz screen or faster. FSR frame generation works on NVIDIA, AMD and Intel cards. For the DLSS kind you need an RTX 40 card or newer.
+      - Multi frame generation is the DLSS kind that adds several frames instead of one. NVIDIA made it for the RTX 50, but two mods also unlock it on the RTX 40. The Universal version of Theo's Render Pipeline is free and experimental, and it also brings normal DLSS frame generation to RTX 20 and 30 cards. The paid version of PureDark's upscaler is on Patreon. Their entries below have the links.
+      - Use only one upscaler and one frame generation at a time. With Community Shaders, take its Upscaling add-on. If you want FSR 4, or play in VR without ENB, look at Open Shaders, which replaces Community Shaders. With an RTX 40 or 50 card and ENB, or with neither ENB nor Community Shaders, take Theo's Render Pipeline. With ENB and another card, take ENB Frame Generation. With another card and neither of the two, the simplest is to install Community Shaders with its Upscaling add-on.
+      - DLSS 5, also called neural rendering, redraws the lighting and the details of the picture with AI. It changes the look of the game and it costs FPS. [One setup guide](https://www.nexusmods.com/skyrimspecialedition/mods/192945) warns that you lose at least 50 to 60% of them. Open Shaders and Theo's Render Pipeline have it, so leave it off there if you want FPS.
+      - If the game feels slow to react, try the low latency mode of your driver (Ultra for NVIDIA, Anti-Lag for AMD). It can cost a few FPS, so it's only worth it if you feel the difference.
+  - id: loading
+    title: Loading and saving
+    summary: Shorter startup, loading screens and saves.
+    text: []
+  - id: scripts
+    title: Scripts
+    summary: Papyrus is the script engine of the game. When it has too much to do, scripts run late.
+    text:
+      - Open Papyrus replaces the script engine, and it doesn't go with several other script mods, so read what doesn't go together first. Papyrus Tweaks NG isn't in the guide anymore, because its author calls it obsolete. If you have it, it keeps working without Open Papyrus.
+  - id: content
+    title: World, textures and grass
+    summary: Give the game less to draw.
+    text: []
+  - id: stability
+    title: Stability
+    summary: Crashes, freezes, and bugs that waste your CPU and GPU.
+    text:
+      - A crash fix only helps if you have the crash it fixes, and your crash log helps you find which one that is. Each SKSE plugin may also need an update when Bethesda updates the game, so the ones you don't need have a cost too.
+
+conflicts_title: What doesn't go together
+conflicts:
+  - mods: Open Papyrus + Seamless Saving
+    effect: "**Your saves will be missing data.** Don't install both."
+  - mods: Open Papyrus + Papyrus Tweaks NG, Recursion Monitor, Script Latency Fix NG or GC Bug Fix
+    effect: Remove the old ones, Open Papyrus replaces them.
+  - mods: Open Papyrus + SKSE Papyrus profilers
+    effect: The profilers won't see anything. Use Open Papyrus Profiler.
+  - mods: Community Shaders + ENB
+    effect: The game crashes. ENB Anti-Aliasing and ENB Frame Generation do nothing without ENB.
+  - mods: Open Shaders + Bottled Shaders or Community Shaders
+    effect: Install only one of the three. Remove the add-ons of Community Shaders when you change to one of the others, because they already include them.
+  - mods: Theo's Render Pipeline + another upscaler or frame generation
+    effect: Turn the other one off. The upscaling of Community Shaders is the only exception. Leave it on, and turn off the frame generation and the Reflex of Community Shaders.
+  - mods: Community Shaders + PureDark's upscaler, EVLaS, AELAS, Trainwreck or "Shader Tools"
+    effect: Incompatible. Under "Shader Tools", the page of Community Shaders names "Parallax Fix" and "ShaderTools Updated", without links. SSE Parallax Shader Fix and [its updated version](https://www.nexusmods.com/skyrimspecialedition/mods/66284) are mods of this kind.
+  - mods: SPS texture streaming + Texture Downscaler
+    effect: Use only one. SPS shrinks the distant textures only, and only when your VRAM is full, so you lose less detail. Take Texture Downscaler if that isn't enough, and turn off the texture streaming of SPS.
+  - mods: NextGen Disk Cache + Disk Cache Enabler
+    effect: Take NextGen Disk Cache if your game is on an SSD. Its author asks you to remove Disk Cache Enabler, which hasn't been updated since January 2024. On a hard disk, NextGen Disk Cache does nothing, so try Disk Cache Enabler.
+  - mods: Dynamic Settings + SSE FPS Stabilizer
+    effect: Use only one, because both change the same settings. Take Dynamic Settings, which you configure with sliders while you play. SSE FPS Stabilizer is for people who prefer to write their own list of settings in an ini file.
+  - mods: UOSC + Vanilla Script (micro)Optimizations, Vanilla Scripting Enhancements or CritterSpawn Congestion Fix
+    effect: Remove the others, UOSC already has them in it.
+  - mods: UOSC + SCROTE
+    effect: Fine, as long as SimplyOptimizedScripts.esl loads after UOSC.esl.
+  - mods: Critter Master + UOSC
+    effect: Fine, as long as the critter scripts of Critter Master win.
+  - mods: Critter Master + CritterSpawn Congestion Fix
+    effect: Take Critter Master, which needs less script time according to its author. If another of your mods changes how critters behave, use CritterSpawn Congestion Fix instead. If you have UOSC, CritterSpawn Congestion Fix is already in it.
+  - mods: Water Collision Crash Fix NG + BGSWaterCollision - CrashFix
+    effect: They're for the same crash, so use only one. Take Water Collision Crash Fix NG, because it's open source and fixes the cause of the crash. If you already have the other one and the crash is gone, you can keep it.
+  - mods: Faster Archives + Faster File Copy
+    effect: Faster Archives turns Faster File Copy off. Take Faster File Copy if you have a slow CPU and plenty of RAM, because it doesn't change your archives. Take Faster Archives only if you have a copy of your archives somewhere else.
+  - mods: ENB Frame Generation + SSE ReShade Helper
+    effect: Incompatible.
+  - mods: ENB Frame Generation + SSE Display Tweaks
+    effect: It works, but the page of ENB Frame Generation says that Display Tweaks is "not recommended".
+  - mods: SSE FPS Stabilizer + SSE Display Tweaks
+    effect: The page of SSE FPS Stabilizer says that some people had problems with both, and that others had none. If you have problems with both, remove SSE FPS Stabilizer.
+  - mods: Special K + ENB
+    effect: Incompatible.
+  - mods: eFPS + mods that move or remove buildings
+    effect: You need a patch.
+  - mods: eFPS + H.O.A.
+    effect: The game crashes. Use only one.
+  - mods: Crowd Engine + Multithreaded Physics NG
+    effect: They're made to work together, but the only test by the author of Crowd Engine with both ended in a crash. Add one, play for a while, then add the other.
+  - mods: Inventory Lag Fix + Menus Lag Fix
+    effect: They fix the same code, so use only one. Take Inventory Lag Fix, because it has been in use for longer. Take Menus Lag Fix if your problem is the sorting of long lists.
+  - mods: SexLab P+ + SLAS
+    effect: Remove SLAS, because SexLab P+ has its own animation search.
+  - mods: Animation Limit Crash Fix + Engine Fixes
+    effect: Set bAnimationLoadSignedCrash to false in EngineFixes.toml.
+
+assistant_title: Use this guide with an AI assistant
+assistant:
+  - name: What it can do for you
+    text: "An assistant like ChatGPT, Claude or Gemini can compare your list of mods with this guide. It can tell you which entries match your stated problem, and which of your mods the guide lists as incompatible. It can also be wrong, so check what it says before you change your game."
+  - name: Give it the guide
+    text: "Without the guide, it may not know the newest mods. [llms-full.txt](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms-full.txt) is the whole guide in one text file, and it's also in the download. Attach the file to your message. Its address can work too, but some assistants only get a summary of the page that way. If the file is too long for yours, give it [llms.txt](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms.txt), which is a summary with a link to each page."
+  - name: Give it your list of mods
+    text: "An assistant on a website can't see your game. Mod Organizer 2 can write your list to a file. Right-click a mod, choose All Mods, then Export to csv, and select only the active mods. If you use another mod manager, a text file with the names of your mods is enough. Attach the file, and add your game version, graphics card and processor, whether you use Community Shaders, ENB or neither, and what's wrong."
+  - name: Check its answer
+    text: "Ask it to quote the guide, so you can see what comes from the guide and what doesn't. The guide is only about performance, crashes and freezes. For anything else, ask for a link and read it. Open the page of each mod before you install it, back up your saves, and change one mod at a time."
+  - name: Assistants that run on your computer
+    text: "With houseCARL, Claude Code and Codex can read your Mod Organizer 2 profile and your plugins, so you don't have to export anything. MCP - MO2 came out in November 2026, and works with more assistants. Both can also change your game. houseCARL normally writes a new plugin, but it can overwrite one of yours without a backup. MCP - MO2 can turn mods on or off, unless you turn off allow_write in its settings. Back up your profile and your plugins, and tell the assistant to ask you before each change."
+assistant_example_title: An example you can adapt
+assistant_example: "Read the attached guide, llms-full.txt, and my list of mods. My game is Skyrim AE 1.6.1170 with ENB. I have an RTX 4070 and a Ryzen 5 5600. In towns I drop to 40 FPS, and my GPU usage is about 60% without any FPS limit. Which of my mods don't go together? Which mods of the guide match my problem, and in which order should I try them? Quote the guide for each answer, and tell me when something doesn't come from it."
+
+files_title: The files in the download
+files:
+  - name: How to use them
+    text: "Install the guide with your mod manager, after the mods these files belong to, and let its files replace theirs. They are complete files: the default settings of each mod, with only the values below changed. If you already have your own settings in one of them, delete that file from the guide."
+  - name: EngineFixes.toml
+    text: "The default settings of Engine Fixes 7.0.20, with four values changed (not for VR). The 7.0.21 beta for the game version 1.7.99 has one more setting, bStuckMouseButtons, which stays on when the file doesn't have it. It deletes the SKSE cosaves that no longer have a save (bCleanSKSECoSaves), makes quicksaves behave like normal saves (bRegularQuicksaves), makes waiting with T much faster (fSleepWaitTimeModifier), and tells you when you quit if a precomputed path had an error (bPrecomputedPathHasErrors). If you use Animation Limit Crash Fix, set bAnimationLoadSignedCrash to false."
+  - name: po3_Tweaks.ini
+    text: "The default settings of powerofthree's Tweaks 1.18.0, with three experimental options turned on. Two make random numbers faster for scripts (bFastRandomInt and bFastRandomFloat), and the third cleans up effects left behind on NPCs (bCleanOrphanedActiveEffects). The settings changed their names in version 1.17.0, so an older version ignores the ones in this file. If you have one, turn on the same three options in your own file."
+  - name: SSEDisplayTweaks.ini
+    text: "The default settings of SSE Display Tweaks, with five values changed for G-Sync and FreeSync screens: a borderless window (Fullscreen and Borderless), no VSync (EnableVSync and EnableTearing), and a limit of 140 FPS for a 144 Hz screen (FramerateLimit). For another refresh rate, set FramerateLimit a few FPS below it. If your screen has neither G-Sync nor FreeSync, delete this file. If you use an ENB, check that ForceVSync is false in enblocal.ini, or the game may freeze when it starts."
+  - name: llms-full.txt
+    text: The whole guide as text, to give to an AI assistant. The game doesn't use it.
+  - name: SSE FPS Stabilizer ini file
+    text: An example from 2021, as a separate download. The right values depend on your computer and on the FPS you want.
+
+modders_title: For modders
+modders:
+  - Check the resolution and the compression of your textures, because bigger ones fill the VRAM of your players. Cathedral Assets Optimizer helps, and [this CAO 64 guide](https://www.nexusmods.com/skyrimspecialedition/mods/50494) also explains how to pack archives without compression to save some CPU.
+  - Add occlusion planes to your interiors and exteriors, like SPO and eFPS do.
+  - Don't hide things you don't want below -30,000 on the Z axis. It causes problems in the engine. [These scripts](https://www.nexusmods.com/skyrimspecialedition/mods/66652) correct a mod that already does it.
+  - SPID, KID, Base Object Swapper and SKSE plugins can do many things without Papyrus scripts. SKSE plugins are written in C++. Skyrim Platform lets you write in TypeScript instead, and [Papyrus-2-Typescript](https://www.nexusmods.com/skyrimspecialedition/mods/56916) helps you convert your scripts.
+  - If you need Papyrus, the optimized scripts of this guide are good examples, and there are notes for mod authors on the [Open Papyrus](https://www.nexusmods.com/skyrimspecialedition/mods/202134) page.
+
+retired_title: No longer in the guide
+retired:
+  - name: Papyrus Tweaks NG and Recursion Monitor
+    reason: obsolete according to their own pages, and Open Papyrus replaces them. Thanks to their authors for all these years!
+  - name: NVIDIA Reflex Support, Shadow Boost and the original Survival Mode Improved
+    reason: hidden on Nexus.
+  - name: Sky Sync, as a separate download
+    reason: now part of Community Shaders.
+  - name: Hearthfires Houses Building Fix
+    reason: a good fix, but it has nothing to do with crashes or performance.
+  - name: iLoadMode in skee64.ini
+    reason: RaceMenu no longer has this setting.
+  - name: XRAYY Vulkan and its frame drops knowledge base, FSR for Skyrim Now and Sharpening Oversampling Shader
+    reason: they date from 2021 to 2023, and the guide has newer mods for upscaling and draw calls.
+  - name: openvr_fsr
+    reason: the project is archived.
+  - name: BSA Optimization Project
+    reason: it was made for the 2011 Skyrim.
+  - name: AMD PB2
+    reason: earlier versions of the guide confused it with Resizable BAR. It raises the CPU frequency. AMD's name for Resizable BAR is Smart Access Memory.
+  - name: Simply Optimized Textures and Optimized SSE Textures
+    reason: not updated since 2016 and 2018.

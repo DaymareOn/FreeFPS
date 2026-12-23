@@ -1,0 +1,307 @@
+[b][size=3][i]1. Administration[/i][/size][/b]
+[b]a. OS and other extreme modifications[/b]
+[spoiler]
+11/2025 [u]For players:[/u] [url=https://atlasos.net/]Atlas OS[/url] is a free, lightweight modification of Windows, designed for enthusiasts and anyone alike who desires a trusted, performant experience without sacrificing functionality.
+
+06/2021 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/48566]XRAYY SSE ENB Vulkan beta[/url] replaces the dx11 api by the Vulkan﻿ api, which is interesting for AMD users as the AMD drivers seem to be insufficiently optimized.
+[url=https://www.nexusmods.com/skyrimspecialedition/mods/48420]xrayys frame drops ctd[/url] knowledge base explains about draw calls limit, and gives some tests info about the vulkan driver.
+
+11/2025 [u]For players:[/u] [url=https://www.special-k.info/]Special K[/url] texture streaming feature allows to save some time when loading (fast travel, zone change, etc.). But it's incompatible with ENB, and some other features are already provided by Display Tweaks.[/spoiler]
+
+[b]b. In the BIOS[/b]
+[spoiler]
+11/2025 [u]For players:[/u] Enable XMP (Intel technology) or EXPO (AMD technology) to allow the RAM speed you paid for.
+
+01/2023 [u]For players:[/u] [url=https://www.nvidia.com/en-gb/geforce/news/geforce-rtx-30-series-resizable-bar-support/]NVIDIA Rebar[/url] and [url=https://www.amd.com/en/resources/support-articles/faqs/CPU-PB2.html]AMD PB2[/url] optimize data flows, for example between CPU and GPU. PB2 needs to be enabled in the BIOS.[/spoiler]
+
+[b]c. CPU priority and affinity[/b]
+[spoiler]
+11/2025 [u]For players:[/u] 
+[list]
+[*]To assign more CPU to Skyrim, we have to increase CPU Priority, use [url=https://www.nexusmods.com/skyrimspecialedition/mods/50129]Skyrim Priority SE AE - CPU Performance FPS Optimizer[/url]﻿.[/*]
+[/list]
+This is interesting if you run other tasks during Skyrim, and they perturb your Skyrim. If you don't have this problem, this will bring nothing.
+[list]
+[*]To avoid cpu hyperthreading switching﻿, which Skyrim doesn't manage well, and generates stutter, we have to setup manually CPU affinity, look at [url=https://www.nexusmods.com/skyrimspecialedition/mods/46813]xrayys optimized skyrim cpu balance[/url] guide, or the first sticky post of [url=https://www.nexusmods.com/skyrimspecialedition/mods/50129]Skyrim Priority SE AE - CPU Performance FPS Optimizer[/url].﻿[/*]
+[/list]
+This is interesting if the Windows scheduler doesn't optimally manage your threads. As this is dependent on your CPU brand, generation and model, don't think it's always better to do this, [u]especially now that CPU builders like AMD have introduced different cores for different tasks[/u]. The usefulness of this is very dependent on your setup. If you have a 12th+ generation CPU, and don't understand CPU hyperthreading, don't do it. I'm interested in how to measure the efficiency, if you know a way, drop me a pm.[/spoiler]
+
+[b]d. Latency[/b]
+[spoiler]
+The idea behind improving latency is that it's sometimes ok to have less fps, but have the frames displayed as soon as they're generated. But the resulting effect is very dependent on your whole setup, and your own physical perception (not everybody is a 16-years-old pro gamer able to perceive a 10ms frame delay...); so you need to test it, and not enable it blindly. If you don't see any difference, go with the option generating the less heat for your system (ie using the less power), I suppose.
+
+09/2022 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/74498]NVIDIA Reflex support[/url] is a SKSE plugin which can more than halve render latency. Supports SE, AE and VR.[/spoiler]
+
+[b]e. Upscaling, Anti-Aliasing & Frame Generation[/b]
+[spoiler]
+About FPS (Frames Per Second): you need first to find at which fps you're comfortable on your setup. I personally see no comfort improvement above 90 fps on my screen / hardware / Skyrim setup, so it's useless for me to go above 90 fps.
+
+Your setup will react differently at 30 fps vs 55 fps, at 55 fps vs 65 fps, at 65 fps vs 90 fps, at 90 fps vs 120 fps, etc; for example, if a frame lasts shorter, it will have less time for scripts that must be run each frame, and will run them more often, and use more CPU; so [u]the way you will adapt your setup for a certain fps target will be different from the way for another fps target[/u].
+
+Remember than complexifying a setup always opens a door for bugs and malfunctions, especially when there are updates. Loot at the feedback of a new version before installing / buying it.
+
+Second, you need to find if at that FPS target, you're CPU-scarce or GPU-scarce. This will direct you towards different solutions.
+
+The idea behind upscaling is that you'll use less GPU by not calculating at your max resolution, and will be able to redirect these savings towards more fps, less heat, other GPU tasks, etc. But you'll sacrifice image quality, more or less depending on the used technologies and configurations.
+
+The idea behind Anti-Aliasing is to smooth the blocky transitions between pixels. This can be done through CPU (native, ENB, ...) or GPU (DLAA, ...). Choose the right solution depending on whether you are CPU-scarce or GPU-scarce. With a good anti-aliasing (for example DLAA) combined with upscaling, you might accept a reduced resolution, which will save you GPU.
+
+The idea behind Frame Generation is that by inserting cheaply-generated frames, you'll have more fps, so more fluidity; but it will hurt a bit your latency, as two generate a new frame between frame A and frame B, you need to delay the frame B by the time to make the calculus + the time to display the new frame + the time to display the frame B. That's why it's said that using Frame Generation is better when you already have high fps: the inserted delay will be relatively small.
+You might decide to generate a lesser number of expensively-generated frames too, and redirect these savings towards less heat, other CPU/GPU tasks, etc.
+GPU Frame Generation is available from the NVidia 3000 serie.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/80343]Skyrim Upscaler - DLSS FSR2 XeSS[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/82179]Skyrim Upscaler VR - DLSS FSR2 XeSS[/url] enable DLSS/FSR2/XeSS in Skyrim, also support DLAA (anti-aliasing). By PureDark, free.
+
+11/2025 [u]For players:[/u] PureDark's distributes his [url=https://www.patreon.com/posts/skyrim-upscaler-136676671]Skyrim Upscaler All-In-One[/url] through Patreon, this new AIO build features all 3 upscaling techs (DLSS/FSR3/XeSS) and all 3 framegen techs including DLSS Multi-frame Generation for RTX 50 and the new XeFG which works for all vendor's GPUs now. By PureDark, paying.
+
+NB: PureDark's Frame Generation doesn't work with NVIDIA Reflex.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/144507]ENB Frame Generation[/url] adds AMD FSR 3.1 Frame Generation to significantly boost FPS and stabilize frame pacing.
+
+09/2021 [u]For players:[/u] AMD FSR is available on every steam game including Skyrim SE, it does "lossless scaling"  to render at a lower resolution, then upscale.
+[url=https://github.com/fholger/openvr_fsr]AMD FSR project for Skyrim VR[/url]  to render at a lower resolution, then upscale.
+A guide for render at lower discussion then upscale through SSE Display Tweaks: [url=https://www.nexusmods.com/skyrimspecialedition/mods/45295]Sharpening Oversampling Shader - An ENB postprocess for improved visual fidelity[/url].
+Other solutions include: Magpie, [url=https://store.steampowered.com/app/993090/Lossless_Scaling/]Lossless scaling[/url], [url=https://tanalin.com/en/projects/integer-scaler/]IntegerScaler[/url].
+
+10/2021 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/57560]FSR for Skyrim Now (using magpie)[/url] is a guide for a [url=https://github.com/7Brandyn7/Magpie]Magpie[/url] solution emulating FSR.
+
+01/2023 [u]For players:[/u] [url=https://www.gpumag.com/nvidia-image-scaling/]NVIDIA Image Scaling[/url] is a driver-based upscaling feature, and it doesn’t use AI or any other fancy stuff like Tensor core. Instead, it uses a combination of sharpening and an upscaling algorithm. This feature that takes the image from a smaller input resolution and with directional upscaling and a bit of sharpening outputs an image that seems to be of higher resolution, ultimately boosting in-game FPS. [url=https://www.reddit.com/r/skyrimmods/comments/tabv3u/nvidia_image_scaling_tutorial_and_ini_settings/]A skyrim-specific guide[/url].[/spoiler]
+
+[b]f. RAM vs Disk[/b]
+[spoiler]
+If you use a hard disk, you will benefit from caching data in RAM with these solutions.
+If you use a last-generation NVME disk, you won't.
+If you use a first generation SSD, you might benefit.
+Anecdotical evidence: on my first Skyrim computer, with a first-generation NVME disk, I had less stutterings when using Primocache. But since then, lots of performance improvement mods have come, and I don't notice the benefit anymore.
+
+06/2021 [u]For players:[/u] to speed up disk i/o, if you have lots of available RAM (it at least helps some stuttering): [url=https://www.romexsoftware.com/en-us/primo-cache/download.html]Primocache[/url]
+It's paying, but there is a one-month free trial so that you can see if it's worth your money. It's way cheaper than a new SSD. I'm not affiliated with them (should I really lose 6 words to make this explicit, I wonder.)
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/100975]Disk Cache Enabler[/url] seems to do exactly the same :)[/spoiler]
+﻿
+
+[b][size=3][i]2. Configuration[/i][/size][/b]
+[spoiler]
+11/2025 [u]For players:[/u] to easily set your performance settings: [url=https://www.nexusmods.com/site/mods/631]Bethini Pie[/url]﻿, replaces Bethini.[/spoiler]
+﻿
+
+[b][size=3][i]3. Libraries[/i][/size][/b]
+[spoiler]
+11/2025 [u]For players:[/u] the last [url=https://skse.silverlock.org/]SKSE[/url] (2.0.20 for Skyrim 1.5.97 or equivalent for newer Skyrim versions) improves performance (cf the .txt explaining what's new in the archive), in part in link with CPU priority. I perceive a lot more fluidity.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/163969]Save and Load Accelerator for SKSE Cosaves - S.L.A.C.K.[/url] makes SKSE cosaves save up-to 150 times faster, and load up-to 15 times faster.[/spoiler]
+﻿
+
+[b][size=3][i]4. Skyrim engine implementation replacers[/i][/size][/b]
+First, that which is with strictly no visible change.
+[spoiler]
+11/2025 [u]For players:[/u] for speed and stability improvements too numerous to list, install [url=https://www.nexusmods.com/skyrimspecialedition/mods/17230]SSE Engine Fixes (skse64 plugin)[/url] to avoid low FPS with many ESP or ESM plugins installed. Simply essential.
+If you are on Skyrim 1.5.97 or VR, install [url=https://www.nexusmods.com/skyrimspecialedition/mods/10547]SSE Fixes[/url] too, and when an option is available in both, use the option of SSE Fixes.
+The file provided in Free FPS is a modified 7.0.19 EngineFixes.toml file which enables by default:
+[list]
+[*]deleting SKSE cosaves with no matching saves (faster when loading and maybe saving),[/*]
+[*]making quicksaves into regular saves (avoid the quicksave implementation, which is faulty, while retaining the functionality),[/*]
+[*]a faster fSleepWaitTimeModifier (shorter wait when passing time with the 'T' key)[/*]
+[*]an enabled bPrecomputedPathHasErrors, which, on exit, pops up a message box telling you if a precomputed path had an error.[/*]
+[/list]
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/31146]Animation Limit Crash Fix SSE[/url] solves better than SSE Engine Fixes a crash when too much animation, and improves FPS marginally too at the same time. It is advised to install it by the SSE Engine Fixes team. You'll have to indicate in the SSE Engine Fixes ini file that you have this mod installed. It's useful if you use FNIS and/or Nemesis, but useless if you use only Pandora.
+
+11/2025 [u]For players:[/u] essential to have better performance: [url=https://www.nexusmods.com/skyrimspecialedition/mods/34705]SSE Display Tweaks[/url]﻿. "DXGI flip model can bypass desktop composition (DWM) and send frames directly to the screen, making windowed mode perform just as good or better than exclusive with less stutter, reduced input lag and higher framerates. Another benefit is better integration with features like HDR and G-Sync. [...] Lowering frame latency may also reduce stutter (significantly in some cases), there's a detailed explanation above MaxFrameLatency option in the config."
+
+[size=2]11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/51073]powerofthree's Tweaks[/url] provides speedup functions in the experimental section of its ini. The file provided in Free FPS is a po3_tweaks.ini with some experimental features enabled:[/size]
+
+[list]
+[*][size=2][size=2][size=2]Speeding up Utility.RandomInt calls.[/size][/size][/size][/*]
+[*][size=2]Speeding up Utility.RandomFloat calls.[/size][/*]
+[*][size=2]Cleaning active effects from NPCs with missing ability perks[/size][/*]
+[/list]
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/77779]Papyrus Tweaks NG[/url], and particularly its tweaks and experimental section, is a game-changer as it speeds up scripts so much! The file provided in Free FPS is a PapyrusTweaks.ini with some experimental features enabled:
+[list]
+[*][size=2]Speeding up native calls by desyncing them from framerate and instead syncing script calls to a spinlock, greatly improving script performance while still preventing concurrent execution of native calls[/size][/*]
+[*][size=2]Allowing the Script Engine to use as much memory as needed, with no cap. This makes `iMaxAllocatedMemoryBytes` in Skyrim.ini useless/infinite. [/size]Note: Skyrim already ignores memory limit when stressed, this setting just keeps it ignored.[/*]
+[/list]
+
+01/2023 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/82395]Animation Queue Fix[/url] is another revolutionary mod. It fixes the animations queue getting overloaded when a lot of animations are queued for loading at the same time.
+
+06/2021 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/18860]PrivateProfileRedirector SE - Faster game start (INI file cacher)[/url]﻿ caches configuration files to speed up startup.
+With 664 mods at the time, I went from 3 minutes and 52 seconds to 3 minutes and 5 seconds => saved 48 seconds = 20%!﻿
+This mod seems to let bugs from other mods be more noticeable, some other mods have been fixed consequently.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/122999?tab=description]Ultimate Optimized Scripts Compilation[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/97155]Scripts Carefully Reworked Optimized and Tactfully Enhanced (SCROTE) - Simply Optimized Scripts AIO[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/149913]Campfire - Script Optimization[/url] rewrite lots of scripts to speed them up.
+11/2025 [u]For modders:[/u] please use the lessons of these mods above when writing your scripts.
+
+01/2023: [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/78244]Survival Mode Improved - SKSE[/url] is an SKSE plugin implementation of [url=https://www.nexusmods.com/skyrimspecialedition/mods/56374]Survival Mode Improved[/url]. Survival Mode has been rebuilt from the ground up utilizing C++ rather than Bethesda's much slower scripting language, Papyrus. No more straining the Papyrus VM with Survival Mode's polling, hit events, etc.[/spoiler]
+﻿
+
+Second, this alters appearance or gameplay.
+[b]5.a Skyrim setings[/b]
+[spoiler]
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/38438]SSE FPS Stabilizer[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/31392]VR FPS Stabilizer[/url]﻿ allow to change ini settings dynamically to maintain a constant targeted fps.
+Otherwise said, you can have reduced settings for demanding areas like whiterun, and still have the highest settings with the most extraordinarily beautiful skyrim where the area is less demanding!
+The file provided in Free FPS is my own, efficient and continuous, file. Feel free to use it or take inspiration from it.[/spoiler]
+﻿
+[b]
+5.b Shadows settings[/b]
+[spoiler]
+Shadows are important for immersion, but impact a lot performance. [url=https://www.nexusmods.com/site/mods/631]Bethini Pie[/url] has a section dedicated to them. Some mods like [url=https://www.nexusmods.com/skyrimspecialedition/mods/63725?tab=description]Enhanced Volumetric Lighting and Shadows (EVLaS)[/url] or [url=https://www.nexusmods.com/skyrimspecialedition/mods/153543]Sky Sync - Community Shaders[/url] (EVLAS and CS are incompatible) improve them by fixing their direction and their length during the day and night, and take into account the mountains shadows.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/73133]Shadow Boost[/url] changes shadow distance, view distance (LODs) and terrain manager to maintain FPS. "In CPU constrained situations this can improve performance by around 10%, as well as reducing draw calls by 30%." But by definition, it impacts the effects of those mods above, look very finely into its configuration settings and their effects.[/spoiler]
+﻿
+
+[b]5.c Grass[/b]
+[spoiler]
+10/2021 [u]For players:[/u] to lower fps used by grass, or to improve grass for the same fps: [url=https://www.nexusmods.com/skyrimspecialedition/mods/20082]Grass FPS Booster[/url].[/spoiler]
+﻿
+
+[b]5.d LODs[/b]
+[spoiler]
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/68518]DynDOLOD 3 Alpha[/url] allows to generate your own distant objects dynamically, so for all your mods; in the words of Nevieth: "if you select the medium or low preset, it can actually give you more performance than not using it at all. Plus it makes the game look nicer and has less pop-in and stutter."[/spoiler]
+﻿
+
+[size=3][b][i]5. Engines of functionalities not natively provided by Skyrim[/i][/b][/size]
+[spoiler]
+10/2021 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/57339]Faster HDT-SMP[/url] allows for things like animated guard capes without breaking your FPS every time you approach a city or a group of imperials/stormcloaks.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/21224]CBPC - Physics with Collisions for SSE and VR[/url] allows Custom Body Physics with Collisions for SSE and VR.
+
+11/2025 [u]For players:[/u] [url=https://www.loverslab.com/files/file/25318-sexlab-p/]Sexlab P+[/url] is a high performance patch for SexLab fixing long standing issues and many improvements to bring SexLab to (and beyond) modern standards.
+
+11/2025 [u]For players:[/u] [url=https://www.loverslab.com/topic/203931-slas-sexlab-anim-searcher/]SLAS[/url] searches for animations for Sexlab way faster than the original implementation. Is it still necessary with P+? With Pandora? I don't know.[/spoiler]
+﻿
+
+[b][size=3][i]6. Content replacers[/i][/size][/b]
+First, that which is with strictly no visible change.
+[spoiler]
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/52641?tab=description]Navigator - Navmesh Fixes[/url] fixes navmeshes. Bad navmeshes cause, depending on the case, crashes, slowness, player irritation.
+
+09/2022 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/69346]Optimized USSEP Valdr quest[/url] - USSEP added a script that supposedly avoids a problem with Valdr during his quest. That script however doesn't seem to end properly and can cause performance issues due to how its implemented. This is a fix.
+
+01/2023: [u]For players:[/u] The "Optimised scripts for ..." serie by Borgut1337 ([url=https://www.nexusmods.com/skyrimspecialedition/mods/82774]XPMSSE[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/81597]SPERG[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/78781]SummerMyst[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/77433]Ordinator[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/77356]Vokrii[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/77161]Apocalypse[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/76767]Enhanced Blood Textures[/url])
+
+11/2025 [u]For players:[/u] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=844526290]BSA Optimization Project - Skyrim's BSAs Performance[/url] provides Skyrim bsa optimized for speed.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/66652]Rob's Bug Fixes - Our xEdit Scripts[/url] and its [url=https://github.com/Wolfman5750/Z-Floor-Patcher]Synthesis version[/url] allows to remove references to objects, navrefs, etc, with a coordinate outside of the [-30k, 30k] range. Those bug the rendering engine and impact performance. Some user claims to have gained 20 fps from this. [url=https://next.nexusmods.com/profile/robertgk2017/mods?gameId=1704]The author page[/url] presents lots of already done fixes, which you can use.
+[u]For modders:[/u] clean your mod with this, or don't introduce this kind of problem in the first place :)
+
+11/2025 [u]For players:[/u] to reduce your draw calls number: [url=https://www.nexusmods.com/skyrimspecialedition/mods/111475]Lightened Skyrim - Base Object Swapper edition[/url]
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/14084]Skyrim Project Optimization SE[/url] adds occlusion culling planes in interiors so that objects behind walls aren't calculated by the GPU. Of course, you need to check this mod's compatibility with your installed mods modifying interiors, they often have patches.
+
+11/2025 [u]For players:[/u] [size=2][url=https://www.nexusmods.com/skyrimspecialedition/mods/54907]eFPS - Exterior FPS Boost[/url] introduces occlusion culling planes in the exteriors. Look at [url=https://www.nexusmods.com/skyrimspecialedition/mods/54998]eFPS - Official Patch Hub[/url] and all mods depending on these two too.
+10/2021 [u]For modders:[/u] you may add occlusion culling planes into your mods like in SPO above to increase performance.[/size][/spoiler]
+﻿
+
+Second, this alters appearance or gameplay.
+[spoiler]
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/26138]Skyrim Landscape and Water Fixes[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/76257]Snowy Surfaces Sound Collision and Aesthetics[/url] are huge collections of fixes regarding graphic glitches, misplaced objects, improved navmeshes and more around Tamriel worldspace. They remove a lot of duplicate objects including trees, which can increase FPS in several areas.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/9005]Landscape Fixes For Grass Mods [/url]improves performance by removing grass where it cannot normally be seen without ~tcl, and reduces overgrown sections of some roads. [url=https://www.nexusmods.com/skyrimspecialedition/mods/71562?tab=description]Complementary Grass Fixes[/url] adds to it by correcting clipping issues for particularly dense grass mods.
+
+11/2025 [u]For players and modders:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/90557]VRAMr[/url] is an automated utility to optimise your texture files for your Wabbajack, Nexus Collection or personal and unique load order. BC7 texture format is decoded much faster by your GPU in-game than any other format. VRAMr also downscales your textures resolution so your game consumes less VRAM. When thousands of textures are optimised using these methods, the total gains are very noticeable with smoother performance and less stutters.
+
+10/2021 [u]For players and modders:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/23316]Cathedral Assets Optimizer[/url] is the tool used to convert and/or optimize mods and bsa files. Here is the [url=https://www.nexusmods.com/skyrimspecialedition/mods/50494]How to convert and optimize a mod using CAO 64[/url] guide. Players can optimize their mods with this guide, modders can follow it when releasing mods providing bsa to increase their performance. One of the explained improvements is how to repack bsa with no compression so as to save CPU during BSA read by Skyrim. It allows too to limit/reduce the size of textures of a mod, so you can improve the performance of a mod where the authors has only provided large textures. Here is an [url=https://forums.nexusmods.com/index.php?showtopic=7384311/#entry81107173]endorsement[/url].
+
+06/2021 [u]For players:[/u] to have a better image with better performance: [url=https://www.nexusmods.com/skyrimspecialedition/mods/38775]Cleaned Skyrim SE Textures[/url] replaces original textures by cleaned textures, better compressed, so a better image quality with a better performance.
+Alternate and complementary mods are in the untested section below.
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/users/54003512?tab=user+files]Valzryk[/url] made some cleaned textures to improve performance for some mods, too.
+
+Alternate mod for low-end pc: [url=https://www.nexusmods.com/skyrimspecialedition/mods/21166]unofficial performance optimized textures AKA (UPOT)[/url] ([url=https://forums.nexusmods.com/index.php?showtopic=8961548/#entry83582743]the sticky post of Cleaned Skyrim[/url] explains how you should choose)
+
+Other alternate mod: [url=https://www.nexusmods.com/skyrimspecialedition/mods/3858]Simply Optimized Textures for SSE[/url] (but [url=https://forums.nexusmods.com/index.php?showtopic=5051185/#entry94821113]less textures covered, and no new version since 2016[/url])
+
+Other alternate mod: [url=https://www.nexusmods.com/skyrimspecialedition/mods/18087]Optimized SSE Textures -FPS BOOST-[/url] (reduces textures size, so interesting for pc with little VRAM, but degrades image)
+
+09/2022 [url=https://www.nexusmods.com/skyrimspecialedition/mods/46850]Base coat[/url]: Cleaned and Upscaled textures for pretty much the entire game packaged into Skyrim - Texture BSAs. No actual mods to load. For SE and AE.
+
+09/2021 [u]For players:[/u] [size=2][url=https://www.nexusmods.com/skyrimspecialedition/mods/36208]Paramount - FPS Galore - Alternatives[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/69366?tab=description]Paramount - FPS Galore - Addons (Now Standalone)[/url] are huge collections of mods exchanging quality for performance. Even if you don't want to install them whole, look at what they include, they're a treasury.[/size]
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/75128]Major City FPS Boost[/url] is extreme in that it increases FPS by disabling LOD in city worldspaces. Not for me, but I'm sure some are grateful towards the author.
+
+10/2021 [u]For modders:[/u] you may check that the resolution and the compression of your textures are optimal, like in Cleaned Skyrim above.
+
+10/2021 [u]For players:[/u] if you use Dyndolod 3 grass lods, you have to use [url=https://www.nexusmods.com/skyrimspecialedition/mods/42161]No Grass In Objects[/url] grass cache functionality too; in that case, you'll save time during grass generation by using [url=https://www.nexusmods.com/skyrimspecialedition/mods/55152]Worldspaces with Grass SSEEdit Script for No Grass In Objects[/url].
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/12431]No grass in caves[/url] disables the grass in caves, and in some caves replaces the grass with ferns or other hand placed plants. When using some dense grass mods, grass will start showing up in caves where there was none before; when ambient light levels are low or removed, the grass will appear black because grass in Skyrim cannot receive light from any source (point lighting).
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/12431]No grass in cities[/url]﻿ disables grass while inside cities for potential fps boost. 
+
+11/2025 [u]For players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/35639]No Grassias - A Universal Grass Fix For Grass Mods[/url] provides a small fps increase due to fixing most of the overgrown grass and grass clipping issues caused by using a grass mod.[/spoiler]
+﻿
+[b][size=3][i]7. Other speed fixes[/i][/size][/b]
+[spoiler]
+01/2023 [u]For [/u][u]players:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/76867]Recursion monitor[/url] detects broken papyrus scripts stuck in recursion and prevents huge framerate lag.
+
+11/2025 [u]For players:[/u] The native scripting engine and language of Skyrim, Papyrus, is very slow, and when overused, hasn't the time to do all that it should and then bugs. Lots of dedicated mods have been developed to replace papyrus scripts by C++ implementations:
+[list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/36869]SPID[/url], [/*]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/36869][/url][url=https://www.nexusmods.com/skyrimspecialedition/mods/55728?tab=description]Keyword Item Distributor (KID)[/url]﻿, [/*]
+[*]SKSE, [/*]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/36869]Base Object Swapper[/url], [/*]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/54909]Skyrim Platform[/url], [/*]
+[*]ImGui.[/*]
+[/list]
+So, go through the list of mods using these mods ﻿(in the requirements section), and replace your mods using scripts when it's possible. Choose mods based on these mods when they're available rather than mods based on papyrus scripts.
+About Skyrim Platform, it's a library to create plugins for Skyrim SE with TypeScript and Chromium Embedded Framework. [url=https://forums.nexusmods.com/index.php?/topic/10443378-skyrim-platform/page-6#entry100274853]Mods done with it have much more performance.[/url] 
+
+11/2025 [u]For modders:[/u] use these mods above in your mods rather than native papyrus scripting, when possible. About Skyrim platform, compared to C++ coding, it's easier to test and debug. If you want to rewrite papyrus code to be used on Skyrim Platform, you can use [url=https://www.nexusmods.com/skyrimspecialedition/mods/56916]Papyrus-2-Typescript[/url].
+
+11/2025 [u]For players:[/u]  [url=https://www.nexusmods.com/skyrimspecialedition/mods/5031]FallrimTools - Script cleaner and more[/url], because sometimes unattached script instances reduce performance.[/spoiler]
+﻿
+
+[size=3][b][i]8. Waiting time fixes[/i][/b][/size]
+This alters gameplay.
+[spoiler]
+06/2021 [u]For players:[/u] when starting the game, automatically "Continue" (so no waiting just to click on Continue; you can do something else in the meantime, the game is really  ready to play when you hear audio :P): [url=https://www.nexusmods.com/skyrimspecialedition/mods/50054]Start On Save[/url]
+
+11/2025 [u]For players:[/u] To avoid [i]waiting time[/i] when opening doors: [url=https://www.nexusmods.com/skyrimspecialedition/mods/1125]Get On With It - No more waiting for doors[/url] or chests: [url=https://www.nexusmods.com/skyrimspecialedition/mods/120075]QuickLoot IE - A QuickLoot EE Fork
+[/url]
+09/2022 [u]For players[/u]:[url=https://www.nexusmods.com/skyrimspecialedition/mods/23743] Remove Loading Fade to Black[/url] allows to remove some waiting time. You can consider [url=https://www.nexusmods.com/skyrimspecialedition/mods/6851]Instant Container Access[/url] too.[/spoiler]
+﻿
+
+[size=3][b][i]9. To understand your performance[/i][/b][/size]
+[spoiler]﻿
+06/2021 [u]For players and modders:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/3826]Skyrim Performance Monitor 64[/url]
+
+06/2021 [u]For players and modders:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/24124]Elephant's Script Latency Tester
+[/url]
+06/2021 [u]For players and modders:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/39107]Papyrus Profiling Parser[/url]: to analyze scripts performance
+
+01/2023 [u]For players and modders:[/u] [url=https://www.nexusmods.com/skyrimspecialedition/mods/82770]Papyrus Profiler[/url]: to analyze scripts performance
+
+09/2021 [u]For players and modders: [/u]The OSD of SSE Display Tweaks also has good Papyrus analyzing abilities. [/spoiler]
+﻿
+[size=3][b][i]
+10. These are not mods, but actions to consider[/i][/b][/size]
+[spoiler]﻿
+[u]For players:[/u]
+[list]
+[*]06/2021: updating your GPU drivers[/*]
+[*]06/2021: reviewing your GPU drivers settings[/*]
+[*]06/2021: overclocking your GPU/CPU[/*]
+[*]09/2021: update your [url=http://enbdev.com/news.html]ENB[/url]﻿, Boris adds constantly performance improvements.[/*]
+[*]11/2025: consider using Community Shaders vs ENB. Depending on your own setup and what you're expecting from the game, one or the other might be better for you.[/*]
+[/list]
+[/spoiler]
+﻿
+
+[b][size=3][i]11. Stability[/i][/size][/b]
+[spoiler]﻿
+Are only included below mods that fix CTD or bugs making us lose GPU or CPU cycle, and which aren't already mentioned in the performance section.
+Example of fix not included: Player Eyes Blink Fix.
+09/2021
+[list]
+[*]Bug Fixes SSE[/*]
+[*]USSEP[/*]
+[*]Actor Limit Fix[/*]
+[*]Weapons Armor Clothing and Clutter Fixes[/*]
+[*]Hearthfires Houses Building Fix[/*]
+[*]Scrambled Bugs[/*]
+[*]WoW Dragon Mounds CTD Fix[/*]
+[*]Chillwind Depths CTD Fix[/*]
+[/list]
+
+11/2025
+[url=https://www.nexusmods.com/skyrimspecialedition/mods/667?tab=description]Campfire[/url]﻿ and [url=https://www.nexusmods.com/skyrimspecialedition/mods/14098?tab=description]Simply knock[/url]﻿ provide an old version of PapyrusUtil.dll, delete it, it will conflict with the legitimate PapyrusUtil.dll and bug your setup. For example, FSMP won't work. Don't bother the FSMP maintainer with that.[/spoiler]
+﻿

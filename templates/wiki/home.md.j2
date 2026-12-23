@@ -1,0 +1,25 @@
+![{{ cover_alt }}]({{ repository }}/raw/main/templates/cover.jpg)
+
+**Version {{ version }}**, by DaydreamingDay. The PDF and the settings files are in the [download]({{ repository }}/releases/latest), also on [Nexus Mods]({{ nexus_page }}).
+
+{% for line in intro %}
+{{ line }}
+
+{% endfor %}
+## Start here
+
+- [Quick start]({{ page("Quick start") }}): find your problem, and the mods for it.
+- [{{ conflicts_title }}]({{ page(conflicts_title) }}): read it before you install anything.
+- [{{ assistant_title }}]({{ page(assistant_title) }}): let it compare your list of mods with this guide.
+
+## All the mods and settings
+
+{% for section in sections %}
+- [{{ section.title }}]({{ page(section.title) }}): {{ section.summary }}
+{% endfor %}
+
+## What the labels mean
+
+{% for name, meaning in tiers.items() %}
+- *{{ name }}*: {{ meaning }}
+{% endfor %}

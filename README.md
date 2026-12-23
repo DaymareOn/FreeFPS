@@ -1,0 +1,53 @@
+# Free FPS
+
+The source of [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229), a performance guide for Skyrim SE, AE and VR. You can read it in the [wiki](https://github.com/DaymareOn/FreeFPS/wiki).
+
+For AI assistants, [llms.txt](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms.txt) is the summary, with a link to each page, and [llms-full.txt](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms-full.txt) is the whole guide in one file. The guide explains to players [how to use them](https://github.com/DaymareOn/FreeFPS/wiki/Use-this-guide-with-an-AI-assistant).
+
+The guide's text lives in data files. The wiki, the Nexus description, the PDF, the archive and the files for AI agents are generated from them.
+
+## Files
+
+| Path | Content |
+|---|---|
+| `guide/mods.yaml` | One entry per mod, tool or setting |
+| `guide/names.yaml` | The mods and tools named in the texts without an entry, with their links |
+| `guide/guide.yaml` | Introduction, quick start, incompatibilities, appendices, version |
+| `guide/pdf.yaml` | Texts and figures that only the PDF needs |
+| `templates/` | The layouts of the PDF, of the wiki, of the Nexus description and of the files for AI agents, the cover, and the banner of the Nexus page |
+| `llms.txt`, `llms-full.txt` | The guide for AI agents, generated |
+| `settings/` | The settings files shipped in the archive, in the archive's layout |
+| `tools/` | The generator, the checker, and the tools for the Nexus page |
+| `licenses/` | The licenses of files that come from other projects |
+| `docs/PUBLISHING.md` | How to update and publish the guide |
+
+`guide/guide-2025-11.bbcode` and `guide/nexus-page.bbcode` are the hand-written texts that version 2.0 replaces, kept as a reference.
+
+## Install
+
+Python 3.11 or newer, and Google Chrome for the PDF.
+
+```
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+```
+
+## Use
+
+```
+.venv/Scripts/python tools/build.py
+.venv/Scripts/python tools/check.py
+.venv/Scripts/python -m unittest discover -s tests
+.venv/Scripts/python tools/requirements.py
+.venv/Scripts/python tools/banner.py
+```
+
+`build.py` writes everything into `dist/`, with the pages of the wiki in `dist/wiki/`, except `llms.txt` and `llms-full.txt`, which it writes at the root. `check.py` reads each linked mod on Nexus and opens the other links. It lists the hidden pages, dead or wrong links, declared incompatibilities, and entries to check again. `requirements.py` compares the requirements list of the Nexus page with the mods the guide mentions, and writes into `dist/` what to remove and add. `banner.py` draws `templates/banner.jpg` again from the cover.
+
+## License
+
+[GPL v3](LICENSE), with three exceptions:
+
+- `settings/SKSE/Plugins/EngineFixes.toml` is the settings file of [Engine Fixes](https://github.com/aers/EngineFixesSkyrim64) with four values changed. Engine Fixes is under the [MIT license](licenses/EngineFixes-MIT.txt).
+- `settings/SKSE/Plugins/SSEDisplayTweaks.ini` is the settings file of [SSE Display Tweaks](https://github.com/SlavicPotato/SSEDisplayTweaks) with five values changed. SSE Display Tweaks is under the [MIT license](licenses/SSEDisplayTweaks-MIT.txt).
+- `templates/cover.jpg`, and `templates/banner.jpg` which is made from it, come from an AI image model whose license excludes commercial use.

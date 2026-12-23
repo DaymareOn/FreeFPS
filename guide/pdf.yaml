@@ -1,0 +1,27 @@
+# Texts and figures that only the PDF needs. The figures repeat the gains of mods.yaml.
+subtitle: Make Skyrim SE, AE and VR faster
+tagline: Find your problem, then the mods and settings that help
+cover_alt: A rider with a horned helmet gallops down a steep snowy slope, watched by two goats, with a dragon above the valley
+method_title: How to test
+method:
+  - {title: Load the same save, text: "Stand in the same spot, with the same weather."}
+  - {title: Look at your GPU usage, text: "Turn off VSync and any FPS limit first."}
+  - {title: Find what limits you, text: "Close to 100%, it's your GPU. Far below, it's usually your CPU.", strong: true}
+  - {title: Add one mod, text: "With several at once, you can't tell which one helped."}
+  - {title: Compare your FPS, text: "Keep the mod if it helps, remove it if it doesn't."}
+fps_title: FPS gained, by mod
+fps_note: Measured by the author of each mod, in a different scene each time, so the bars can't be compared exactly.
+fps_max: 35
+fps:
+  - {id: goats-helper, low: 0, high: 30, label: "about 30%", where: Whiterun market}
+  - {id: multithreaded-physics, low: 0, high: 30, label: "about 30%", where: 120 falling bodies}
+  - {id: faster-lighting, low: 6, high: 17, label: "6 to 17%", where: "outdoors, GPU limit"}
+  - {id: cpu-optimizations, low: 3.5, high: 13.7, label: "3.5 to 13.7%", where: average}
+  - {id: faster-shadows, low: 5, high: 10, label: "5 to 10%", where: "outdoors, Ultra shadows"}
+start_title: Time to start the game
+start_note: Cached Recursive Directory Walk was measured with 409,811 loose files, and PrivateProfileRedirector on my game in 2021, with 664 mods.
+start_max: 270
+start:
+  - {id: crdw, before: 218, after: 36, before_label: 3 min 38 s, after_label: 36 s}
+  - {id: ini-redirector, before: 232, after: 185, before_label: 3 min 52 s, after_label: 3 min 05 s}
+banners: {measure: 62, system: 40, engine: 55, rendering: 22, loading: 70, scripts: 48, content: 78, stability: 34}

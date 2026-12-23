@@ -1,0 +1,23 @@
+# {{ title }}
+
+> A performance guide for Skyrim Special Edition, Anniversary Edition and VR: the mods, tools and settings that raise the frame rate, remove stutters and shorten loading, with their requirements and incompatibilities.
+
+Version {{ version }}, {{ date }}, by DaydreamingDay. The guide is also a PDF, in the [download]({{ repository }}/releases/latest) with the settings files, and on [Nexus Mods]({{ nexus_page }}).
+
+{% include "llms-advice.md.j2" %}
+
+## Guide
+
+- [The whole guide in one file]({{ raw_repository }}/main/llms-full.txt)
+- [Quick start]({{ raw_page("Quick start") }}): the mods for each problem.
+- [{{ conflicts_title }}]({{ raw_page(conflicts_title) }}): the mods that can't be used together, and which one to keep.
+{% for section in sections %}
+- [{{ section.title }}]({{ raw_page(section.title) }}): {{ section.summary }}
+{% endfor %}
+- [{{ files_title }}]({{ raw_page(files_title) }}): what each settings file changes.
+
+## Optional
+
+- [{{ assistant_title }}]({{ raw_page(assistant_title) }}): what the player reads about you.
+- [{{ modders_title }}]({{ raw_page(modders_title) }}): advice for mod authors.
+- [{{ retired_title }}]({{ raw_page(retired_title) }}): the mods that left the guide, with the reasons.

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }} {{ version }}</title>
+<style>{% include "guide.css" %}</style>
+</head>
+<body>
+<header class="cover">
+<img src="cover.jpg" alt="{{ cover_alt }}">
+<div class="band">
+<p class="kicker">Performance guide</p>
+<h1><a href="{{ nexus_page }}">{{ title }}</a></h1>
+<p class="subtitle">{{ subtitle }}</p>
+<p class="meta"><span>By DaydreamingDay | Version {{ version }} | {{ date.strftime("%B %d, %Y") }}</span><span>{{ tagline }}</span></p>
+</div>
+</header>
+
+<main>
+<section class="sheet">
+<h2>About this guide</h2>
+<div class="two">
+<div>
+<h3>Before you start</h3>
+{% for line in intro %}<p>{{ line | html }}</p>
+{% endfor %}
+<h3>What the labels mean</h3>
+<table>
+{% for name, meaning in tiers.items() %}
+<tr><td><span class="tier {{ name }}">{{ name }}</span></td><td>{{ meaning | html }}</td></tr>
+{% endfor %}
+</table>
+</div>
+<div>
+<figure class="panel">
+<h3>{{ fps_title }}</h3>
+{% for row in fps %}
+<div class="bar"><span class="name"><a href="{{ entries[row.id].url }}">{{ entries[row.id].name }}</a><small>{{ row.where }}</small></span><span class="track"><i style="left:{{ 100 * row.low / fps_max }}%;width:{{ 100 * (row.high - row.low) / fps_max }}%"></i><em style="left:{{ 100 * row.high / fps_max }}%">{{ row.label }}</em></span></div>
+{% endfor %}
+<figcaption>{{ fps_note | html }}</figcaption>
+</figure>
+<figure class="panel">
+<h3>{{ start_title }}</h3>
+{% for row in start %}
+<div class="bar pair"><span class="name"><a href="{{ entries[row.id].url }}">{{ entries[row.id].name }}</a></span><span class="track"><i class="before" style="width:{{ 78 * row.before / start_max }}%"></i><em style="left:{{ 78 * row.before / start_max }}%">{{ row.before_label }} without</em></span><span class="track"><i style="width:{{ 78 * row.after / start_max }}%"></i><em style="left:{{ 78 * row.after / start_max }}%">{{ row.after_label }} with it</em></span></div>
+{% endfor %}
+<figcaption>{{ start_note | html }}</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="sheet" id="quick-start">
+<p class="kicker">Quick start</p>
+<h2>What's bothering you?</h2>
+<h3>{{ method_title }}</h3>
+<ol class="flow">
+{% for step in method %}
+<li{% if step.strong is defined %} class="strong"{% endif %}><b>{{ step.title }}</b>{{ step.text | html }}</li>
+{% endfor %}
+</ol>
+<div class="paths">
+{% for first in range(4) %}
+<div>
+{% for path in paths[first::4] %}
+<article class="card path">
+<h3><span class="num">{{ first + 1 + 4 * loop.index0 }}</span>{{ path.title }}</h3>
+{% if path.hint is defined %}<p class="hint">{{ path.hint | html }}</p>{% endif %}
+<ul>{% for id in path.ids %}<li><a href="#{{ id }}">{{ entries[id].name }}</a></li>{% endfor %}</ul>
+</article>
+{% endfor %}
+</div>
+{% endfor %}
+</div>
+</section>
+
+<section class="sheet" id="conflicts">
+<p class="kicker">Read this before you install anything</p>
+<h2>{{ conflicts_title }}</h2>
+<div class="halves">
+{% for half in conflicts | slice(2) %}
+<table class="dark">
+<thead><tr><th scope="col">Together</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+{% for conflict in half %}
+<tr{% if "**" in conflict.effect %} class="danger"{% endif %}><td>{{ conflict.mods | html }}</td><td>{{ conflict.effect | html }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endfor %}
+</div>
+</section>
+
+{% for section in sections %}
+<section class="{{ "follow" if section.id in ("content", "stability") else "sheet" }}" id="section-{{ section.id }}">
+<div class="banner" style="background-position:50% {{ banners[section.id] }}%"><p class="kicker">Section {{ loop.index }}</p><h2>{{ section.title }}</h2><p>{{ section.summary | html }}</p></div>
+{% if section.text %}
+<div class="lead{% if section.text | length > 2 %} wide{% endif %}">
+{% for line in section.text %}<p>{{ line | html }}</p>
+{% endfor %}
+</div>
+{% endif %}
+<div class="cards">
+{% for entry in section.entries %}
+<article class="card" id="{{ entry.id }}">
+<h3><a href="{{ entry.url }}">{{ entry.name }}</a></h3>
+<span class="tier {{ entry.tier }}">{{ entry.tier }}</span>
+<p>{{ entry.text | html }}</p>
+{% for label, value in entry | facts %}
+<p class="fact {{ label | lower }}"><b>{{ label }}</b><span>{{ value | html }}</span></p>
+{% endfor %}
+</article>
+{% endfor %}
+</div>
+</section>
+{% endfor %}
+
+<section class="follow" id="assistant">
+<h2>{{ assistant_title }}</h2>
+<div class="cards">
+{% for item in assistant %}
+<article class="card"><h3>{{ item.name | html }}</h3><p>{{ item.text | html }}</p></article>
+{% endfor %}
+</div>
+<div class="panel example"><h3>{{ assistant_example_title }}</h3><p>{{ assistant_example | html }}</p></div>
+</section>
+
+<section class="sheet" id="files">
+<h2>{{ files_title }}</h2>
+<div class="cards">
+{% for file in files %}
+<article class="card"><h3>{{ file.name | html }}</h3><p>{{ file.text | html }}</p></article>
+{% endfor %}
+</div>
+</section>
+
+<section class="sheet">
+<div class="two">
+<div id="modders">
+<h2>{{ modders_title }}</h2>
+<ul class="notes">{% for line in modders %}<li>{{ line | html }}</li>{% endfor %}</ul>
+</div>
+<div id="retired">
+<h2>{{ retired_title }}</h2>
+<table>
+{% for item in retired %}
+<tr><td><b>{{ item.name | html }}</b></td><td>{{ item.reason | html }}</td></tr>
+{% endfor %}
+</table>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# {{ title }}: the whole guide
+
+> Every page of the guide's wiki in one file. The summary, with a link to each page, is in [llms.txt]({{ raw_repository }}/main/llms.txt).
+
+{% include "llms-advice.md.j2" %}
+
+{% for title, text in pages.items() %}
+# {{ title }}
+
+{{ text }}
+
+{% endfor %}
