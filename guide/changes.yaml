@@ -1,0 +1,40 @@
+# What the PDF shows as changed since the version that players have on Nexus.
+# The new mods and the new incompatibilities are found by comparing the data with the git tag of that version.
+# "updated" is written by hand: one sentence for each entry whose advice changed so that a player can act differently.
+# A reworded text, or a label alone, does not count. docs/PUBLISHING.md says when to empty this file.
+since: "2.0"
+new_text: These mods weren't in version 2.0.
+updated_text: For these mods, there's something new to know.
+general:
+  - Each mod now has labels, explained on the page before. A label alone doesn't count as a change here.
+  - There's a list of optimized scripts for popular mods, at the end of the section Scripts.
+  - The section Modding with an AI assistant is new.
+updated:
+  atlas: It needs a new installation of Windows 11, and the only way to remove it is to reinstall Windows.
+  sse-fixes: If your game freezes, you can turn off the ReplaceMutex setting of SSE Fixes.
+  animation-queue: Open Animation Replacer needs Animation Queue Fix, unless you use the experimental loading of animations in Open Animation Replacer.
+  inventory-lag: For VR, or for a slow magic menu, there's Menus Lag Fix.
+  community-shaders: If shadows flicker, you can turn off Local Light Contact Shadows. Dynamic Terrain Deformation doesn't work with Community Shaders.
+  faster-lighting: Since its version 2.1, Community Shaders turns itself off when Faster Lighting is installed.
+  fsmp: Your CPU needs the SSE 4.1 instructions, even if you choose No AVX in the installer.
+  open-shaders: The tan of DCMF - Dynamic Sun Exposure doesn't show with it.
+  bottled-shaders: You can't use Faster Lighting and Faster Shadows with it. Since its version 2.0.21, the ground is black or missing for some players.
+  cs-upscaling: Some players report crashes, or a main menu that freezes.
+  trp: It stops working if DLSS or frame generation is forced for Skyrim in the NVIDIA App.
+  puredark: The free version makes Community Shaders turn itself off, and many players report crashes at startup.
+  evlas: Community Shaders turns itself off when EVLaS is installed.
+  ini-redirector: The overlay of MSI Afterburner and RivaTuner doesn't work with it.
+  crdw: With Faster USVFS or Parallel USVFS, you can use its ACCELERATE mode, which has no list of files to rebuild.
+  faster-cell-lookup: Version 1.7.3 fixes a crash and an endless loading screen.
+  faster-archives: Some players got broken textures or lost mod features after repacking.
+  faster-file-copy: On Linux with Proton, it can prevent other SKSE plugins from loading.
+  get-on-with-it: With Glorious Doors of Skyrim, it needs the patch for the two together.
+  open-papyrus: According to its page, you can install or remove it at any time.
+  efps: Without the patches, buildings can disappear, and the game can crash when you open the map in a city.
+  slawf: With Grand Solitude or Blackthorn, a building can float or an entrance can be blocked.
+  vramr: Some players get flickering water with Community Shaders and water mods.
+  cleaned-textures: Its author measured about 490 MB less VRAM. With mods that replace the children, some faces can turn dark.
+  usmp: With Scrambled Bugs and Bug Fixes SSE, some players have to press the sprint key several times. Sprint Trigger Fix is made for this.
+  scrambled-bugs: If your game crashes, or if your inventory shows a negative weight, you can set modArmorWeightPerkEntryPoint to false in the settings of Scrambled Bugs.
+  portal-strict: Some players have problems when they also use ShadowLimitFix or Window Shadows Ultimate.
+  waccf: If you play in another language, its SkyPatcher option replaces the translated names of the items.

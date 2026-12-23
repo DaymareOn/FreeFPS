@@ -30,9 +30,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
 .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
 .panel, .card { background: #fff; border: .3mm solid #ddd8cb; border-radius: 2mm; }
-.panel { margin: 0 0 4mm; padding: 4mm 5mm; }
+.panel { margin: 0 0 3mm; padding: 3.2mm 5mm; }
 figcaption { font-size: 7.6pt; color: #6a7078; margin-top: 2mm; }
-.bar { display: grid; grid-template-columns: 46mm 1fr; align-items: center; margin-bottom: 1.6mm; font-size: 8.2pt; }
+.bar { display: grid; grid-template-columns: 46mm 1fr; align-items: center; margin-bottom: 1.1mm; font-size: 8.2pt; }
 .bar small { display: block; color: #6a7078; font-size: 7.2pt; line-height: 1.2; }
 .bar .name { line-height: 1.25; padding-right: 3mm; }
 .pair .name { grid-row: span 2; }
@@ -64,6 +64,12 @@ tr:nth-child(even) td { background: #f3f1ea; }
 .dark th { background: #14232f; color: #fff; }
 .dark tr { break-inside: avoid; }
 .dark td:first-child { width: 50%; font-weight: 600; }
+.listing { margin-top: 5mm; }
+.listing h3 { font-size: 14pt; }
+.listing td { padding-block: 1mm; }
+.listing h3, .listing p { break-after: avoid; }
+.listing td:first-child { width: 20%; }
+.listing td:nth-child(2) { width: 32%; color: #17586f; }
 .dark .danger td { background: #fbe6e2; color: #7f1d14; }
 
 .banner { height: 29mm; border-radius: 2mm; padding: 4.5mm 7mm; margin-bottom: 4mm; break-inside: avoid; break-after: avoid; color: #fff; background-image: linear-gradient(90deg, rgba(10, 20, 34, .93) 0, rgba(10, 20, 34, .7) 45%, rgba(10, 20, 34, .05) 85%), url("cover.jpg"); background-size: cover; }
@@ -74,22 +80,54 @@ tr:nth-child(even) td { background: #f3f1ea; }
 .lead.wide { columns: 2; column-gap: 9mm; }
 .lead p { break-inside: avoid; }
 .cards { columns: 3; column-gap: 4mm; }
-.card { break-inside: avoid; padding: 3mm 3.6mm; margin: 0 0 3.4mm; }
+.after { margin-top: 2.5mm; }
+.card { break-inside: avoid; padding: 2.2mm 3.6mm; margin: 0 0 2.6mm; }
 .paths .card { margin: 0 0 2.4mm; }
 .paths .card:last-child { margin: 0; }
-.cards .card h3 { font-size: 10pt; color: #17586f; margin-bottom: 1mm; }
+.cards .card h3 { font-size: 10pt; color: #17586f; margin-bottom: .6mm; }
 .cards .card p a { color: #17586f; }
 .cards .card .fact a { color: inherit; }
-.card p { margin: 1.4mm 0 0; font-size: 8.4pt; line-height: 1.42; }
-.tier { display: inline-block; font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: .2mm 1.9mm; border-radius: 3mm; }
-.established { background: #dff1e6; color: #1c5a35; }
-.recent { background: #fbecc9; color: #714600; }
-.experimental { background: #f8dcd7; color: #8a2218; }
+.card p { margin: 1.2mm 0 0; font-size: 8.4pt; line-height: 1.36; }
+.tag { display: inline-block; font-size: 6.6pt; font-weight: 700; padding: .2mm 1.5mm; border-radius: 3mm; white-space: nowrap; }
+.cards .card .tags { margin: 0; line-height: 1.6; }
+.undo { background: #dff1e6; color: #1c5a35; }
+.baked, .files { background: #fbecc9; color: #714600; }
+.unknown, .needed { background: #e9e6de; color: #4a463c; }
+.saves, .crash, .feature { background: #f8dcd7; color: #8a2218; }
+.mine { width: 3.8mm; height: 3.8mm; fill: #17758f; vertical-align: -.8mm; }
+.mine .me { fill: #fff; }
+.card h3 .mine { float: right; margin-left: 1.5mm; }
+.labels td { padding-block: 1.35mm; }
+.month { padding: 0; font-weight: 400; color: #5a564c; }
+/* Without contain, Chrome leaves whole columns empty when it shares the cards between them. */
+.card .gauge { contain: strict; position: relative; height: 3.4mm; margin: .4mm 0 0; font-size: 6.6pt; line-height: 3.4mm; color: #5a564c; white-space: nowrap; }
+.gauge span { position: absolute; top: 0; }
+.gauge .share { left: 0; font-weight: 700; color: #23272e; }
+.gauge .kind { left: 17mm; }
+.gauge .scale { left: 36mm; right: 6mm; height: 100%; }
+.gauge i { position: absolute; }
+.gauge .line { top: 1.55mm; height: .3mm; background: #8a8578; }
+.gauge .median { top: .9mm; width: .25mm; height: 1.6mm; margin-left: -.125mm; background: #5a564c; }
+.gauge .notch { top: .3mm; width: .9mm; height: 2.8mm; margin-left: -.45mm; border-radius: .3mm; background: #17758f; }
+.gauge em { position: absolute; top: 0; font-style: normal; }
+.gauge .low { margin-right: 1.3mm; }
+.gauge .high { margin-left: 1.3mm; }
 .card .fact { display: grid; grid-template-columns: 14mm 1fr; font-size: 7.8pt; padding: 1.1mm 2mm; border-radius: 1mm; background: #f3f1ea; }
 .card .gain { background: #e2f3f0; color: #0f4a53; font-weight: 600; }
 .fact b { font-weight: 700; }
+#assistant { break-before: page; }
 .example { break-inside: avoid; margin: 3.4mm 0 0; padding: 3mm 3.6mm; }
 .example p { margin: 0; }
 .example a { color: #17586f; }
 .notes li { background: #fff; border: .3mm solid #ddd8cb; border-radius: 2mm; padding: 3mm 3.6mm; margin-bottom: 3mm; }
 .notes a { color: #17586f; }
+
+.mark { display: inline-block; font: 700 6.6pt/1.5 "Segoe UI", sans-serif; padding: 0 1.5mm; border-radius: 1mm; background: #1c6b45; color: #fff; vertical-align: .3mm; }
+.card:has(.mark) { border-left: 1.2mm solid #1c6b45; }
+#changes h2 { margin-bottom: 3mm; }
+#changes h3 small { font-size: 8.2pt; font-weight: 400; color: #59606a; margin-left: 1.5mm; }
+.general { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-bottom: 3mm; }
+.general li { padding-left: 3mm; border-left: .8mm solid #57c9a4; }
+.changes { columns: 3; column-gap: 6mm; margin-bottom: 2.5mm; }
+.changes p { break-inside: avoid; margin: 0 0 .8mm; font-size: 7.9pt; line-height: 1.25; }
+.changes a { color: #17586f; }

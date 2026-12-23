@@ -8,9 +8,9 @@
 {% endfor %}
 ## Start here
 
-- [Quick start]({{ page("Quick start") }}): find your problem, and the mods for it.
-- [{{ conflicts_title }}]({{ page(conflicts_title) }}): read it before you install anything.
-- [{{ assistant_title }}]({{ page(assistant_title) }}): let it compare your list of mods with this guide.
+- [Quick start]({{ page("Quick start") }}): the mods for each problem.
+- [{{ conflicts_title }}]({{ page(conflicts_title) }}): the pairs of mods that crash the game, damage saves or do the same work twice.
+- [{{ assistant_title }}]({{ page(assistant_title) }}): how it can compare your list of mods with this guide.
 
 ## All the mods and settings
 
@@ -20,6 +20,11 @@
 
 ## What the labels mean
 
-{% for name, meaning in tiers.items() %}
-- *{{ name }}*: {{ meaning }}
+{% for tag in tags.values() %}
+- *{{ tag.label }}*: {{ tag.meaning }}
 {% endfor %}
+- *{{ setup.label }}*: {{ setup.note }}
+
+{{ dates_note }} {{ tags_note }}
+
+{{ range_note }}

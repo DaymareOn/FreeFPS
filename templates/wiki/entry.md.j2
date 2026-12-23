@@ -1,6 +1,7 @@
 <a id="{{ entry.id }}"></a>
 ### [{{ entry.name }}]({{ entry.url }})
-*{{ entry.tier }}*
+{% for id, text in entry | labels(tags) %}{{ "" if loop.first else " · " }}*{{ text }}*{% endfor %}{% if entry.endorsed is defined %} · *{{ entry | endorsements(kinds) }}*{% endif %}{% if entry.mine %} · *{{ setup.label }}*{% endif %}
+
 
 {{ entry.text }}
 

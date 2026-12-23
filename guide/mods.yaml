@@ -1,9 +1,11 @@
 # One entry per mod, tool or system setting, grouped by the section that shows it.
-# Fields: id, name, mod (Nexus Skyrim SE id) or url, tier (established | recent | experimental),
-# text; optional: short (the other names the texts use for it, which get its link too), gain (a figure, from the mod's author unless it says otherwise), cost,
+# Fields: id, name, mod (Nexus Skyrim SE id) or url, tags (from the list in guide.yaml), text,
+# released (the month the page was created on Nexus, required for a mod); optional: backup (what to copy first,
+# required with the tag files), patch (true for the fix of a single bug, which shows no endorsements), kind (fix or tool, speed when it is absent: the group that the endorsements are compared with), short (the other names the texts use for it, which get its link too), gain (a figure, from the mod's author unless it says otherwise), cost,
 # versions (the game versions or the hardware the page restricts it to), checked.
 # "checked" is the day the linked page was last read; the default applies when it is absent.
 defaults:
+  kind: speed
   checked: 2026-12-22
 
 sections:
@@ -11,108 +13,135 @@ sections:
     - id: performance-monitor
       name: Skyrim Performance Monitor 64
       mod: 3826
-      tier: established
+      tags: [undo]
+      released: 2016-11
       text: Shows how much memory, VRAM, disk, CPU and GPU the game uses while you play, so you can see which one is the limit.
     - id: display-tweaks-osd
       name: SSE Display Tweaks on-screen display
       mod: 34705
-      tier: established
+      tags: [unknown]
+      released: 2020-04
       text: If you already have Display Tweaks, you don't need another FPS counter. It can show one in the corner of the screen, and warn you when the script engine has too much to do.
     - id: lag-goggles
       name: LagGoggles
       mod: 201829
-      tier: experimental
+      tags: [unknown]
+      released: 2026-12
+      kind: tool
       checked: 2026-12-23
-      text: Colors the objects around you from green to red, depending on how heavy they are, and shows their triangles, draw calls and textures. It can also hide the heaviest models one after the other, and measure how many milliseconds you gain with each. Shift + F2 opens it.
+      text: Colors the objects around you from green to red, depending on how much work they give your computer, and shows their triangles, draw calls and textures. It can also hide the heaviest models one after the other, and measure how many milliseconds you gain with each. Shift + F2 opens it.
     - id: nif-bench
       name: NIF Bench
       mod: 198489
-      tier: recent
+      tags: [undo]
+      released: 2026-11
+      kind: tool
       checked: 2026-12-23
-      text: A plugin for Mod Organizer 2.5. Lists your heaviest models, textures, mods and places on the map, archives included, without changing your files. Use its numbers to compare mods, not to predict your FPS. NIF Performance Analyzer, by the same author, also finds missing textures, and the models that use a texture. It only reads loose files, but one version works without MO2.
+      text: A plugin for Mod Organizer 2.5. Lists your heaviest models, textures, mods and places on the map, archives included, without changing your files. Its numbers are for comparing mods, not for predicting your FPS. NIF Performance Analyzer, by the same author, also finds missing textures, and the models that use a texture. NIF Performance Analyzer only reads loose files, but one version of it works without MO2.
     - id: vram-analyzer
       name: VRAM Texture Analyzer
       mod: 161383
-      tier: established
+      tags: [undo]
+      released: 2025-10
       checked: 2026-12-23
-      text: Lists how much VRAM the textures of each mod need, archives included. Its page calls a total above 8 GB too much, but the game only loads some of your textures at a time. Use it to compare your mods.
+      text: Lists how much VRAM the textures of each mod need, archives included. Its page calls a total above 8 GB too much, but the game only loads some of your textures at a time. The list is useful for comparing your mods.
+    - id: load-profiler
+      name: Load Time Profiler
+      mod: 173928
+      tags: [undo]
+      released: 2026-03
+      kind: tool
+      checked: 2026-12-23
+      text: Shows how long each plugin and each SKSE mod takes when the game starts, and also where the time goes when you load a save. When the main menu opens, you can find the startup report in the LoadTimeProfiler folder, next to the SKSE plugins. If you have SKSE Menu Framework, you can also see this report in the game. You can install or remove it at any time.
     - id: open-papyrus-profiler
       name: Open Papyrus Profiler
       mod: 203327
-      tier: experimental
+      tags: [unknown]
+      released: 2026-12
+      kind: tool
       text: Shows which scripts take the most time, if you use Open Papyrus.
     - id: papyrus-profiler
       name: Papyrus Profiler
       mod: 82770
-      tier: established
+      tags: [baked]
+      released: 2023-01
       text: Shows which scripts take the most time with the game's original script engine. It's mostly for mod authors, and it doesn't work with Open Papyrus.
     - id: profiling-parser
       name: Papyrus Profiling Parser
       mod: 39107
-      tier: established
+      tags: [undo]
+      released: 2020-08
       text: Skyrim can write its own Papyrus profiling logs, but they're hard to read. This turns them into tables. It's mostly for mod authors.
     - id: latency-tester
       name: Elephant's Script Latency Tester
       mod: 24124
-      tier: established
-      text: Shows how long your scripts wait before they run. Test before and after you add a mod with scripts, to see what it changes.
+      tags: [baked]
+      released: 2019-03
+      text: Shows how long your scripts wait before they run. With a test before and after you add a mod with scripts, you see what that mod changes.
 
   system:
     - id: xmp
       name: XMP or EXPO, in the BIOS
       url: https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html
-      tier: established
+      tags: [undo]
       text: Without XMP (Intel) or EXPO (AMD), your RAM may run below the speed it's sold for. You enable it in the BIOS.
       checked: 2026-12-23
     - id: rebar
       name: Resizable BAR (AMD Smart Access Memory)
       url: https://www.nvidia.com/en-gb/geforce/news/geforce-rtx-30-series-resizable-bar-support/
-      tier: established
+      tags: [undo]
       text: Lets the CPU access all of the GPU memory at once instead of 256 MB at a time. You enable it in the BIOS.
     - id: drivers
       name: GPU drivers and their settings
       url: https://www.nvidia.com/en-us/drivers/
-      tier: established
+      tags: [undo]
       text: A driver update can fix bugs and add FPS. The driver's settings also have the low latency mode described in the Rendering section. Overclocking the GPU or the CPU can add FPS too, but it can make your PC unstable.
-      checked: 2025-11-01
+      checked: 2026-12-27
     - id: atlas
       name: Atlas OS
       url: https://atlasos.net/
-      tier: experimental
-      cost: it modifies Windows deeply
-      text: A modified Windows that runs fewer things in the background, to leave more of the PC to your games. Back up your PC before you install it.
+      tags: [files]
+      backup: "The only way back is to reinstall Windows. If you copy your files to another drive first, you keep them."
+      cost: a new installation of Windows to install it, and another one to remove it
+      versions: only for Windows 11, but not for its Home edition
+      checked: 2026-12-28
+      text: A modified Windows 11 that runs fewer things in the background, to leave more of the PC to your games. It's made for a Windows that has just been installed. On a PC that you already use, your programs and settings may stop working.
     - id: priority
       name: Skyrim Priority SE AE
       short: [Skyrim Priority]
       mod: 50129
-      tier: established
-      text: Gives Skyrim a higher CPU priority than your other programs. It helps when they use the CPU while you play, and changes little when they don't. On Windows 10 and older, it also has an optimization for hyper-threading.
+      tags: [undo, crash]
+      released: 2021-05
+      text: Gives Skyrim a higher CPU priority than your other programs. This helps if other programs use a lot of CPU while you play. If no other program needs much CPU, you see little difference. On Windows 10 and older, it also has an optimization for hyper-threading. Some players report an unstable game, or a PC that freezes after a save.
     - id: affinity
       name: xrayys optimized skyrim cpu balance
       mod: 46813
-      tier: established
-      text: A guide to choosing which CPU cores Skyrim uses. The effect depends on your CPU, so compare your FPS before and after. If your CPU has big and small cores, like most Intel ones since the 12th generation, a wrong choice can leave the game on the small, slower ones. The first sticky post of Skyrim Priority covers this too.
+      tags: [undo]
+      released: 2021-03
+      text: A guide to choosing which CPU cores Skyrim uses. The effect depends on your CPU, and comparing your FPS before and after shows if it helps. If your CPU has big and small cores, like most Intel ones since the 12th generation, a wrong choice can leave the game on the small, slower ones. The first sticky post of Skyrim Priority covers this too.
     - id: antivirus
       name: Antivirus exclusions
       url: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-exclusions-overview
-      tier: established
+      tags: [undo]
       cost: your antivirus no longer checks what's in these folders
-      text: Your antivirus checks the files that the game opens, and a modded game opens a lot of them. In the comments of a mod, a player reported that startup took about twice as long when the mods folder wasn't in the exclusions. In Windows, the exclusions are in Windows Security, under Virus & threat protection, Manage settings. Add your mods folder and the folder of the game. Keep your downloads folder out of the exclusions, so that new files are checked before you install them.
+      text: Your antivirus checks the files that the game opens, and a modded game opens a lot of them. In the comments of a mod, a player reported that startup took about twice as long when the mods folder wasn't in the exclusions. In Windows, the exclusions are in Windows Security, under Virus & threat protection, Manage settings. You can add your mods folder and the folder of the game. If your downloads folder stays out of the exclusions, new files are still checked before you install them.
       checked: 2026-12-23
     - id: nextgen-disk-cache
       name: NextGen Disk Cache
       mod: 185563
-      tier: recent
-      text: Records what your game reads when it starts and loads a save, and puts it in RAM ahead of time at the next launch. The first launch only records, so compare from the second one. It does nothing for hard disks. If you have Disk Cache Enabler, remove it, because this one replaces it. Its author recommends the Safe profile. Someone on Reddit read the code of an earlier version, and found that the Experimental profile didn't help.
+      tags: [undo]
+      released: 2026-07
+      text: Records what your game reads when it starts and loads a save, and puts it in RAM ahead of time at the next launch. The first launch only records, so the difference shows from the second one. It does nothing for hard disks. The author of NextGen Disk Cache asks you to remove Disk Cache Enabler, and recommends the Safe profile. Someone on Reddit read the code of an earlier version, and found that the Experimental profile didn't help.
     - id: disk-cache-enabler
       name: Disk Cache Enabler
       mod: 100975
-      tier: established
-      text: Makes the game read the disk less often. NextGen Disk Cache is newer and still updated, so take that one if your game is on an SSD. On a hard disk, NextGen Disk Cache does nothing, so try this one. Use only one of the two.
+      tags: [unknown, crash]
+      released: 2023-09
+      text: Lets Windows keep in RAM the files that the game has already read, so the game reads the disk less often. The first time, each file still comes from the disk. NextGen Disk Cache loads the files of the startup and of your first save before the game asks for them, so NextGen Disk Cache does more if your game is on an SSD. On a hard disk, NextGen Disk Cache does nothing, and Disk Cache Enabler can help. The two don't go together. Some players got freezes or endless loading screens with Disk Cache Enabler, and no longer had them after they removed it.
     - id: primocache
       name: Primocache
       url: https://www.romexsoftware.com/en-us/primo-cache/download.html
-      tier: established
+      tags: [undo]
       gain: less stutter for me with a first-generation NVMe disk, nothing I could notice with a newer PC
       cost: paid, with a free one-month trial
       text: Uses your spare RAM as a cache for your disk, in every program. The slower the disk, the more it can help, so it's mostly for hard disks and old SSDs.
@@ -121,413 +150,576 @@ sections:
     - id: skse
       name: SKSE
       url: https://skse.silverlock.org/
-      tier: established
-      text: "You need it for most of this guide. Take the one that matches your game: 2.3.1 for 1.7.104, 2.2.6 for 1.6.1170, 2.2.6 GOG for GOG 1.6.1179, 2.0.20 for 1.5.97, or 2.0.12 for VR."
+      tags: [needed]
+      text: "You need it for most of this guide. The version depends on your game: 2.3.1 for 1.7.104, 2.2.6 for 1.6.1170, 2.2.6 GOG for GOG 1.6.1179, 2.0.20 for 1.5.97, or 2.0.12 for VR."
     - id: address-library
       name: Address Library for SKSE Plugins
       short: [Address Library]
       mod: 32444
-      tier: established
-      text: Most SKSE plugins need it. For VR, take [VR Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/58101).
+      tags: [needed]
+      released: 2020-02
+      text: Most SKSE plugins need it. For VR, there's [VR Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/58101).
     - id: engine-fixes
       name: SSE Engine Fixes
       short: [Engine Fixes]
       mod: 17230
-      tier: established
-      text: Fixes many bugs of the engine, and speeds up slow parts of it, like the one that makes the FPS drop around Riften because of distant trees. The download has a settings file for it, described at the end of the guide.
+      tags: [unknown, crash]
+      released: 2018-05
+      text: Fixes many bugs of the engine, and speeds up slow parts of it, like the one that makes the FPS drop around Riften because of distant trees. The download has a settings file for it, described at the end of the guide. Some players report crashes.
     - id: sse-fixes
       name: SSE Fixes
       mod: 10547
-      tier: established
+      tags: [unknown, crash]
+      released: 2017-06
       versions: 1.5.97, and a separate file for VR. There's no file for 1.6 or 1.7
-      text: Fixes the low FPS you can get with many plugins. You can use it with Engine Fixes, which turns off its own version of whatever SSE Fixes already handles. You need DLL Plugin Loader, which you install by hand.
+      text: Fixes the low FPS you can get with many plugins. You can use it with Engine Fixes, which turns off its own version of whatever SSE Fixes already handles. You need DLL Plugin Loader, which you install by hand. Some players got freezes with the ReplaceMutex setting of SSE Fixes. The freezes stopped when they turned it off.
     - id: display-tweaks
       name: SSE Display Tweaks
       short: [Display Tweaks]
       mod: 34705
-      tier: established
-      text: Lets you go above 60 FPS without breaking the physics. It also makes borderless windowed mode as fast as fullscreen, with less stutter and less input lag. One option of its ini file, PerformanceMode, is off by default. It gives your CPU less physics to calculate, but the physics are less precise. The author only recommends it for a slow computer whose CPU is the limit. Instead of this option, try Multithreaded Physics NG, which shares the same work between several CPU threads. Its author recommends using it with Display Tweaks. The settings file in the download is for G-Sync and FreeSync screens.
+      tags: [unknown]
+      released: 2020-04
+      text: Lets you go above 60 FPS without breaking the physics. It also makes borderless windowed mode as fast as fullscreen, with less stutter and less input lag. One option of its ini file, PerformanceMode, is off by default. It gives your CPU less work, but the physics are less precise. The author only recommends it for a slow computer whose CPU is the limit. There's also a separate mod, Multithreaded Physics NG, which shares the work of the physics between several CPU threads. Its author recommends using it with Display Tweaks. The settings file in the download is for G-Sync and FreeSync screens.
     - id: po3-tweaks
       name: powerofthree's Tweaks
       mod: 51073
-      tier: established
-      text: Many bug fixes, and a few speedups in the experimental part of its settings. The settings file in the download turns three of these options on. The author says that they're untested and can have side effects, so turn them off if a new problem appears.
+      tags: [unknown, crash]
+      released: 2021-06
+      text: Many bug fixes, and a few speedups in the experimental part of its settings. The settings file in the download turns three of these options on. The author says that they're untested and can have side effects, and you can turn them off if a new problem appears. Some players report freezes with its latest versions.
+    - id: oar
+      name: Open Animation Replacer
+      mod: 92109
+      tags: [undo, crash]
+      released: 2023-06
+      checked: 2026-12-23
+      text: Loads animations before you play, instead of when a character needs them. So animations don't stutter, and characters don't freeze in a T-pose while the game reads a file. Many animation mods need it. It needs Animation Queue Fix, unless you use the experimental setting of Open Animation Replacer that loads the animations only when they're needed. Its page says that it's incompatible with Dynamic Animation Replacer, but that it works with the mods made for Dynamic Animation Replacer. You still need Pandora, Nemesis or FNIS for the mods that ask for one of them. For some players, the game crashes when they quit.
     - id: animation-queue
       name: Animation Queue Fix
       mod: 82395
-      tier: established
-      text: When lots of animations load at once, for example with Open Animation Replacer, they wait in a queue, and characters can stand in a T-pose meanwhile. This makes the queue go much faster.
+      tags: [undo]
+      released: 2023-01
+      text: When lots of animations load at once, for example with Open Animation Replacer, they wait in a queue, and characters can stand in a T-pose meanwhile. This makes the queue go much faster. The page of Open Animation Replacer lists it as a requirement, unless you use its experimental setting that loads the animations only when they're needed.
     - id: animation-limit
       name: Animation Limit Crash Fix SSE
       short: [Animation Limit Crash Fix]
       mod: 31146
-      tier: established
-      text: Too many animations can crash the game. Engine Fixes doubles the limit, and according to its author this fix still works above that. It's for FNIS and Nemesis users who have so many animations that the game still crashes with Engine Fixes. If you only use Pandora, you don't need it. With it, set bAnimationLoadSignedCrash to false in EngineFixes.toml.
+      tags: [unknown]
+      released: 2019-12
+      text: Too many animations can crash the game. Engine Fixes doubles the limit. Animation Limit Crash Fix still works above that, according to its author. It's for FNIS and Nemesis users who have so many animations that the game still crashes with Engine Fixes. If you only use Pandora, you don't need it. It needs bAnimationLoadSignedCrash set to false in EngineFixes.toml.
     - id: hitch-hunter
       name: Hitch Hunter and Fixes
       mod: 194231
-      tier: recent
+      tags: [undo, crash]
+      released: 2026-10
       gain: the worst frames go from 28.8 to 43.7 FPS (0.2% lows), while the average doesn't move
       text: Shortens the freezes you get when, for example, a crowd of NPCs loads at once. It can also write a report that tells you which NPC, mod or file was involved in each one, so you know where to look.
     - id: integrity-fix
       name: Disabled Reference Integrity Fix
       mod: 175062
-      tier: recent
+      tags: [unknown, crash]
+      released: 2026-03
+      kind: fix
       versions: 1.5.97 and 1.6.1170, untested on others
-      text: Some mods "delete" things by moving them far below the map, and that can cause micro-stutter. This corrects them while you play, without editing any plugin.
+      text: Some mods "delete" things by moving them far below the map, and that can cause micro-stutter. This corrects the position of those things while you play, without editing any plugin. Some players report freezes, crashes or endless loading screens.
     - id: goats-helper
       name: Goat's FPS Helper
       mod: 199063
-      tier: recent
+      tags: [undo]
+      released: 2026-11
       gain: from about 92 to 120 FPS in the Whiterun market, with many more overlay slots than usual
       versions: tested on 1.6.1170, not for VR
-      text: If you use RaceMenu, the game draws every overlay slot of every NPC, even the empty ones. This hides the empty ones. The number of slots is iNumOverlays in skee64.ini. The defaults are 6 for the body and 3 for hands, feet and face, and each slot you add costs FPS.
+      text: RaceMenu adds overlay slots to every NPC, for tattoos and body paint. The game draws all of them, even the empty ones. This hides the empty ones. The number of slots is iNumOverlays in skee64.ini. The defaults are 6 for the body and 3 for hands, feet and face, and each slot you add costs FPS.
     - id: crowd-engine
       name: Crowd Engine - Mass Battles and Crowds
       short: [Crowd Engine]
       mod: 202730
-      tier: experimental
+      tags: [undo, crash]
+      released: 2026-12
+      checked: 2026-12-27
       versions: 1.5.97, 1.6.640, 1.6.659 (GOG), 1.6.1170, 1.6.1179 (GOG) and 1.7.104, with a separate beta for VR
-      text: For battles with dozens or hundreds of NPCs. It gives your CPU less to do for the NPCs that are far away or out of view, doesn't draw the empty overlay slots of RaceMenu, and fixes crashes that come with big crowds. Most of this starts above 100 active NPCs or 25 fighters, and it also changes how NPCs choose their enemies. If you don't have such battles, you don't need it. Goat's FPS Helper works all the time, so keep it if you use RaceMenu. It came out in December 2026.
+      text: For battles with dozens or hundreds of NPCs. It gives your CPU less to do for the NPCs that are far away or out of view, doesn't draw the empty overlay slots of RaceMenu, and fixes crashes that come with big crowds. Most of its features only start with more than 100 active NPCs or 25 fighters. It also changes how NPCs choose their enemies. If you don't have such battles, you don't need it. Goat's FPS Helper works all the time, so it's still useful with RaceMenu. Some players report crashes in big battles, or when they enter a town or a dungeon.
     - id: multithreaded-physics
       name: Multithreaded Physics NG
       mod: 200921
-      tier: recent
+      tags: [unknown, crash]
+      released: 2026-11
       gain: with SSE Display Tweaks, from 81-87 to 105-113 FPS while 120 bodies fall
       versions: 1.5.97, 1.6.640, 1.6.1170, 1.7.104 and VR
-      text: Makes Skyrim's own physics use several CPU threads. It helps when a lot of things move at once, and changes little the rest of the time. You can use it with FSMP, which handles the physics of clothes and hair. The default is 2 workers, and 4 can give a little more on a CPU with many cores. If your Skyrim.ini has an iSimType line, remove it.
+      text: Makes Skyrim's own physics use several CPU threads. It helps when a lot of things move at once, and changes little the rest of the time. You can use it with FSMP, which handles the physics of clothes and hair. By default, it adds 2 threads (Workers in its ini file), and 4 can give a little more FPS on a CPU with many cores. It needs a Skyrim.ini without an iSimType line. Some players report crashes in fights, or freezes.
     - id: inventory-lag
       name: Inventory Lag Fix
       mod: 199697
-      tier: recent
+      tags: [undo]
+      released: 2026-11
       gain: removes a freeze of several seconds with a huge inventory
       versions: not VR
-      text: For inventories with thousands of items. If yours opens instantly, you don't need it. [Menus Lag Fix](https://www.nexusmods.com/skyrimspecialedition/mods/202276) is a newer mod for the same problem, which also speeds up the sorting of long lists. It came out in December 2026. Use only one of the two.
+      checked: 2026-12-23
+      text: With a lot of items, the game freezes when you open your inventory, a chest, a shop, your favorites or a crafting menu, or when you equip something in the inventory. This removes that freeze. If these menus open with no delay, you don't need it. For VR, or for a slow magic menu, there's Menus Lag Fix.
+    - id: menus-lag
+      name: Menus Lag Fix
+      mod: 202276
+      tags: [undo]
+      released: 2026-12
+      checked: 2026-12-23
+      versions: 1.5.97, 1.6.1170, 1.6.1179 (GOG), 1.7.104 and VR
+      text: Fixes the same freezes as Inventory Lag Fix, with SkyUI or without it. It also works in VR. When you know a lot of spells, the magic menu is slow, because the game sorts them by name. Menus Lag Fix makes that menu faster too.
+    - id: skyui-optimizer
+      name: SkyUI Inventory Optimizer
+      mod: 192791
+      tags: [unknown]
+      released: 2026-09
+      checked: 2026-12-23
+      versions: tested by its author on 1.5.97 only, and by a player on 1.6.1170
+      text: SkyUI goes through your whole inventory several times when you open it. With thousands of different items, the game freezes for a moment. This makes that freeze shorter, but doesn't remove it. Part of the freeze comes from the game itself. For that part, you can add Inventory Lag Fix or Menus Lag Fix. It's made for SkyUI Community 6.11.
+    - id: speedyui
+      name: SpeedyUI
+      mod: 198351
+      tags: [unknown]
+      released: 2026-11
+      checked: 2026-12-23
+      versions: 1.5.97, 1.6.1170 and 1.7.104
+      text: It's for smoother menus, not for more FPS. The menus are drawn at the frame rate of your game, and their animations keep their normal speed. It also has an "fps" mode, which makes these animations faster but can break some mods, so it's off by default. With that mode, you don't need Smooth Interface or 60 FPS Menus. You can use SpeedyUI together with Menus Lag Fix.
     - id: faster-objects
       name: Faster Objects
       mod: 196070
-      tier: recent
-      gain: 9% to 47% fewer draw calls, and slowest frames 3% to 20% shorter
-      text: Merges the small objects around you into a few big ones, and skips what's hidden behind a wall. Your first visit to a big dungeon takes it about 40 seconds of work in the background. You can use it with SPS. SPS then hides the objects, and Faster Objects only merges them. On Reddit, some people gained FPS and others lost some, so compare with and without it.
+      tags: [undo]
+      released: 2026-10
+      gain: 9% to 47% fewer draw calls, and the slowest frames take 3% to 20% less time
+      text: Merges the small objects around you into a few big ones, and skips what's hidden behind a wall. On your first visit to a big dungeon, it works in the background for about 40 seconds. You can use it with SPS. SPS then hides the objects, and Faster Objects only merges them. On Reddit, some people gained FPS and others lost some, so you only know for your computer by comparing with and without it.
     - id: sps
       name: Skyrim Performance Solution (SPS)
       short: [Skyrim Performance Solution, SPS]
       mod: 194164
-      tier: recent
+      tags: [undo, crash]
+      released: 2026-10
       versions: 1.5.97, 1.6, 1.7, and a separate file for VR
-      text: When your VRAM is full, it shrinks distant textures so the game stutters less, and loads them again at full size when you come closer. It also gives your CPU less to do. Like eFPS, it reduces the draw calls, because it doesn't draw the objects hidden behind walls, houses or terrain. But it changes no game files and stores nothing in your save. It also reuses shadows. The VR version only has the textures and a part of the shadows. If your GPU is already at 100%, expect little difference. Someone on Reddit lost 10 FPS with it. Page Up turns it on and off, so you can compare in the same spot. Two options that save more draw calls are off by default, and you'll find them in its menu or its ini file. FarShadowCache reuses the distant shadows outdoors, so those of the trees stop moving with the wind. It needs game version 1.6 or later, and it stays off with Bottled Shaders. MainViewCulling stops drawing tiny distant objects, so you may see some of them appear as you come closer.
+      text: When your VRAM is full, it shrinks distant textures so the game stutters less, and loads them again at full size when you come closer. It also gives your CPU less to do. Like eFPS, it doesn't draw the objects hidden behind walls, houses or terrain. But it changes no game files and stores nothing in your save. It also makes the game spend less time on shadows. The VR version doesn't hide objects. It only has what concerns textures, and some of what concerns shadows. If your GPU usage is already at 100%, it makes little difference. Someone on Reddit lost 10 FPS with it. Page Up turns it on and off, so you can compare in the same spot. Two options that give the game even less to draw are off by default, and you'll find them in its menu or its ini file. FarShadowCache reuses the distant shadows outdoors, so those of the trees stop moving with the wind. FarShadowCache needs game version 1.6 or later, and it stays off with Bottled Shaders. MainViewCulling stops drawing tiny distant objects, so you may see some of them appear as you come closer. Some players report crashes, freezes or a loading screen that never ends.
     - id: cpu-optimizations
       name: Skyrim CPU Optimizations
       mod: 203289
-      tier: experimental
+      tags: [undo]
+      released: 2026-12
       gain: 3.5% to 13.7% more FPS on average
-      text: Speeds up twelve of the slowest functions of the main thread. It came out in December 2026, and hasn't been fully tested with Community Shaders yet.
+      text: Speeds up twelve of the tasks that take the most CPU time in the game. It hasn't been fully tested with Community Shaders yet.
     - id: survival-skse
       name: Survival Mode Improved - SKSE
       mod: 78244
-      tier: established
+      tags: [baked]
+      released: 2022-11
       versions: not for the original 1.5.97, nor for VR
-      text: Survival Mode rebuilt in C++, so it no longer uses the script engine. You still need the Survival Mode creation. It turns Survival on in new games, unless you set bAutoEnableSMOnNewGame to 0 in its ini file.
+      text: Survival Mode rebuilt in C++, so it no longer uses the script engine. You still need the Survival Mode Creation from Bethesda. It turns Survival on in new games, unless you set bAutoEnableSMOnNewGame to 0 in its ini file.
     - id: fsmp
       name: FSMP - Faster HDT-SMP
       short: [FSMP]
       mod: 57339
-      tier: established
-      text: Physics for capes, clothes and hair. It replaces the original HDT-SMP and is much faster. Physics still cost FPS, and the lighter presets that come with it cost less. I'm one of its authors :)
+      tags: [unknown, crash]
+      released: 2021-10
+      checked: 2026-12-27
+      versions: only with a CPU that has the SSE 4.1 instructions, even if you choose No AVX in its installer
+      text: Physics for capes, clothes and hair. It replaces the original HDT-SMP and is much faster. Physics still cost FPS, and the lighter presets that come with it cost less. I'm one of its authors :) Some players report crashes with version 4.1.1.
+    - id: gpu-smp
+      name: GPU SMP Physics NG
+      mod: 199175
+      tags: [unknown, crash, feature]
+      released: 2026-11
+      checked: 2026-12-23
+      gain: the physics of 30 characters take 4.9 ms per frame instead of 15.3, measured by its author, who has an RTX 5090
+      cost: some of the power of your GPU
+      text: An add-on for FSMP that calculates the physics of hair and clothes on your GPU instead of your CPU. It helps most when there are many characters around you, and it's for you if your GPU usage isn't already at 100%. Your mods work as they are, and FSMP still does the physics that this add-on can't do. Hair may fall a little differently. It needs the beta of FSMP. The game crashes with the beta 2.0 of Improved Camera SE. Mods that need the original file of FSMP, like Banner Physics HDT-SMP, stop working.
     - id: cbpc
       name: CBPC - Physics with Collisions
       short: [CBPC]
       mod: 21224
-      tier: established
-      text: Body physics with collisions, for SE, AE and VR. As with FSMP, the less you simulate, the less FPS it costs.
+      tags: [unknown]
+      released: 2018-11
+      text: Body physics with collisions, for SE, AE and VR. As with FSMP, the fewer things move with physics, the less FPS the physics cost.
 
   rendering:
     - id: community-shaders
       name: Community Shaders
       mod: 86492
-      tier: established
-      text: The open-source alternative to ENB. It works on 1.5.97, 1.6.1170 and the latest version, but not on 1.6.640. Older add-ons like Sky Sync are now built in, so only add the features listed on its page.
+      tags: [unknown, crash, feature]
+      released: 2023-03
+      checked: 2026-12-27
+      text: The open-source alternative to ENB. It works on 1.5.97, 1.6.1170 and the latest version, but not on 1.6.640. Older add-ons like Sky Sync are now built in, so the only ones you may still need are listed on its page. If shadows flicker or show triangles with version 2.1, you can turn off Local Light Contact Shadows, under Screen Space Shadows. That helped three players. Dynamic Terrain Deformation doesn't work with Community Shaders.
     - id: open-shaders
       name: Open Shaders
       mod: 180419
-      tier: recent
-      text: A version of Community Shaders made by another author, which replaces it. All the add-ons are in one download, Grass Optimizations and upscaling included. It also has FSR 4 for AMD cards since the RX 6000, DLSS frame generation and multi frame generation, upscaling for VR, and grass collisions that cost less FPS than those of Community Shaders, according to its author. It adds many visual effects too, and each one you turn on can cost FPS. It's updated very often, so keep the version that works for you.
+      tags: [unknown, crash, feature]
+      released: 2026-06
+      text: A version of Community Shaders made by another author, which replaces it. All the add-ons are in one download, Grass Optimizations and upscaling included. It also has FSR 4 for AMD cards from the RX 6000 on, DLSS frame generation and multi frame generation, upscaling for VR, and grass collisions that cost less FPS than those of Community Shaders, according to its author. It adds many visual effects too, and each one you turn on can cost FPS. It's updated very often, and some players report crashes or a black screen after an update. The tan of DCMF - Dynamic Sun Exposure doesn't show with Open Shaders.
     - id: bottled-shaders
       name: Bottled Shaders
       mod: 192816
-      tier: recent
-      text: Another version of Community Shaders that replaces it. Choose it for its extra visual effects. Its Effects 11 feature runs ENB presets without ENB, and it adds seasons, snow you can leave footprints in, and a fix for distant objects that flicker. Grass Optimizations is included. For help, go to its own Discord and not to the one of Community Shaders.
+      tags: [unknown, crash, feature]
+      released: 2026-09
+      checked: 2026-12-27
+      text: Another version of Community Shaders that replaces it. What it adds is mostly visual effects. Its Effects 11 feature runs ENB presets without ENB, and it adds seasons, snow you can leave footprints in, and a fix for distant objects that flicker. Grass Optimizations is included. Help for it is on its own Discord, not on the one of Community Shaders. Some players report crashes at startup. Its author has blocked Faster Lighting and Faster Shadows, so you can't use them with it. Since its version 2.0.21, the ground is black or missing for some players. Its author couldn't reproduce it.
     - id: cs-upscaling
       name: Upscaling - Community Shaders
       mod: 156952
-      tier: established
+      tags: [unknown, crash]
+      released: 2025-09
+      checked: 2026-12-27
       gain: up to twice the frame rate with frame generation
       cost: some image quality, depending on the mode
-      text: DLSS 4, FSR 3.1, anti-aliasing and FSR frame generation for Community Shaders. For frame generation, you need a screen of 120 Hz or more, windowed or borderless mode, and SSE Display Tweaks. Open Shaders and Bottled Shaders already include upscaling, so don't add this to them.
+      text: DLSS 4, FSR 3.1, anti-aliasing and FSR frame generation for Community Shaders. For frame generation, you need a screen of 120 Hz or more, windowed or borderless mode, and SSE Display Tweaks. Open Shaders and Bottled Shaders already include upscaling, so they don't need this add-on. Some players report crashes, or a main menu that freezes.
     - id: cs-grass
       name: Grass Optimizations - Community Shaders
       short: [Grass Optimizations]
       mod: 188628
-      tier: recent
+      tags: [unknown]
+      released: 2026-09
+      checked: 2026-12-27
       text: Makes grass cost less FPS, above all when it's dense or visible from far away. You need Community Shaders. Open Shaders and Bottled Shaders already include it.
+    - id: xrayy-vulkan
+      name: XRAYY SSE FO4 DXVK guide
+      short: [XRAYY Vulkan]
+      mod: 48566
+      tags: [undo, crash]
+      released: 2021-04
+      checked: 2026-12-24
+      versions: mostly for AMD cards
+      text: Makes the game draw with Vulkan instead of DirectX 11, which can raise your FPS in places where there's a lot to draw. Its author wrote it for AMD cards, because their DirectX 11 driver is slower in such places, and doesn't recommend it for NVIDIA cards. It's a guide to follow step by step, or the game can crash, and it also explains how to use it with ENB. The guide is from 2021, and there are newer versions of DXVK, the program that does the work. Some players report crashes, mostly with the effects of ENB turned on.
     - id: enb
       name: ENB
       url: http://enbdev.com/news.html
-      tier: established
+      tags: [unknown]
       text: The other choice, if you don't use Community Shaders. Its author says that future updates will be released on a "highly restricted, minimal schedule".
       checked: 2026-12-23
     - id: trp
       name: Theo's Render Pipeline
       mod: 192113
-      tier: recent
+      tags: [unknown, crash]
+      released: 2026-09
       cost: some image quality with upscaling, and a bit of latency with frame generation
       versions: tested on 1.6.1170, experimental on 1.5.97, 1.6.640 and 1.7.104, not for VR
-      text: DLSS upscaling and DLSS frame generation, made for NVIDIA RTX cards. It works with ENB, with Community Shaders, or with neither. The download contains the files it needs from NVIDIA. Frame generation adds one frame on an RTX 40 card, and several on an RTX 50. To get several on an RTX 40 too (multi frame generation), install [the Universal version of Theo's Render Pipeline](https://www.nexusmods.com/skyrimspecialedition/mods/191382) over this one. It's free, and it also brings DLSS frame generation to RTX 20 and 30 cards, but it's experimental. FSR and XeSS are there for AMD and Intel cards, but they're experimental too. Turn off every other upscaler first, except the one of Community Shaders. If you use Community Shaders, leave its upscaling on, and turn off its frame generation and its Reflex. You need windowed or borderless mode, and hardware-accelerated GPU scheduling enabled in Windows.
+      text: DLSS upscaling and DLSS frame generation, made for NVIDIA RTX cards. It works with ENB, with Community Shaders, or with neither. The download contains the files it needs from NVIDIA. Frame generation adds one frame on an RTX 40 card, and several on an RTX 50. To get several on an RTX 40 too, or if you have an RTX 20 or 30, there's Theo's Render Pipeline - DLSS - Frame Gen - Neural Rendering, the next entry, which is installed over this one. FSR and XeSS are there for AMD and Intel cards, but they're experimental. Any other upscaler has to be off, except the one of Community Shaders. The mod stops working if DLSS or frame generation is forced for Skyrim in the NVIDIA App. If you use Community Shaders, you can keep its upscaling on, but you have to turn off its frame generation and its Reflex. You need windowed or borderless mode, and hardware-accelerated GPU scheduling enabled in Windows. Some players report a crash or a freeze.
+    - id: trp-universal
+      name: Theo's Render Pipeline - DLSS - Frame Gen - Neural Rendering
+      mod: 191382
+      tags: [unknown, crash]
+      released: 2026-09
+      checked: 2026-12-23
+      versions: made for 1.6.1170. Its author hasn't tested 1.5.97 and 1.7.104
+      text: The Universal version of Theo's Render Pipeline. It's free, and it unlocks multi frame generation on the RTX 40. Its page also names the RTX 20 and 30, but its author tested it on an RTX 4080 SUPER. It's installed over Theo's Render Pipeline, and both need the same version. The neural rendering is optional. It changes the look of the game and costs FPS, and the loss depends on your setup. The author calls this mod an early test release, and recommends turning off depth of field. The rest is the same as for Theo's Render Pipeline. Some players report crashes or freezes, for example when they change areas.
     - id: enb-framegen
       name: ENB Frame Generation
       mod: 144507
-      tier: established
+      tags: [unknown, crash]
+      released: 2025-03
       gain: up to twice the frame rate
       cost: a bit of latency
       versions: not for VR, and made for 120 Hz screens or better
-      text: Frame generation (AMD FSR 3.1) for ENB users. The author advises against using Display Tweaks with it, even if it's supported. Its GitHub was taken down in September 2026 after a complaint, so there may be no more updates.
+      text: Frame generation (AMD FSR 3.1) for ENB users. It works with Display Tweaks, but the author advises against using the two together. Its GitHub was taken down in September 2026 after a complaint, so there may be no more updates. Some players report crashes at startup.
     - id: enb-aa
       name: ENB Anti-Aliasing - AMD FSR 3.1 - NVIDIA DLAA
       mod: 130669
-      tier: established
-      text: Replaces the game's anti-aliasing with DLAA or FSR. For ENB users only.
+      tags: [unknown, crash]
+      released: 2024-10
+      text: Replaces the game's anti-aliasing with DLAA or FSR. For ENB users only. Some players report crashes at startup.
     - id: puredark
       name: Skyrim Upscaler - DLSS FSR2 XeSS
       short: [PureDark's upscaler]
       mod: 80343
-      tier: established
+      tags: [unknown, crash, feature]
+      released: 2022-12
       cost: some image quality, depending on the mode
       versions: 1.5.97 and 1.6.640
-      text: The free version hasn't been updated since 2024, so take it only if you're on one of these two game versions and the newer mods above don't work for you. You also need the Upscaler Base Plugin and the DLL of the upscaler you want, as its page explains. With ENB, only DLAA works. [Skyrim Upscaler VR](https://www.nexusmods.com/skyrimspecialedition/mods/82179) hasn't been updated since 2024 either, but it works with ENB. To gain more FPS, it can also apply DLSS to the center of the view only. There's also [a paid version](https://www.patreon.com/posts/skyrim-upscaler-136676671) on Patreon, which is still updated. It adds neural rendering and frame generation, and since [its Build 14](https://www.patreon.com/PureDark/posts/skyrim-upscaler-168290208) it can add several frames instead of one on RTX 40 cards too (multi frame generation). The Universal version of Theo's Render Pipeline has multi frame generation on these cards for free, but it's experimental. On an RTX 40 card, multi frame generation works with ENB on the game version 1.6.1170. If you have another version of the game, or Community Shaders, read PureDark's posts before you pay.
+      text: The free version hasn't been updated since 2024, so it's mostly for game version 1.5.97 or 1.6.640, when the newer mods above don't work for you. You also need the Upscaler Base Plugin and the DLL of the upscaler you want, as its page explains. With ENB, only DLAA works. [Skyrim Upscaler VR](https://www.nexusmods.com/skyrimspecialedition/mods/82179) hasn't been updated since 2024 either, but it works with ENB. To gain more FPS, the VR mod can also apply DLSS to the center of the view only. PureDark also has [a paid version](https://www.patreon.com/PureDark) of the upscaler on Patreon, which is still updated. It adds neural rendering and frame generation, and it can add several frames instead of one on RTX 40 cards too (multi frame generation). The Universal version of Theo's Render Pipeline has multi frame generation on these cards for free, but it's experimental. On an RTX 40 card, multi frame generation works with ENB on the game version 1.6.1170. If you have another version of the game, or Community Shaders, PureDark's posts say what works, so you can know before you pay. Many players report crashes at startup with the free version. Community Shaders turns itself off when the free version is installed.
     - id: optiscaler
       name: OptiScaler
       url: https://github.com/optiscaler/OptiScaler/wiki/Skyrim-SE
-      tier: established
+      tags: [files]
+      backup: "If you copy each file of the game folder before you replace it, and list the ones you add, you can go back."
       text: Replaces the DLSS of another mod with FSR 4, for AMD cards. It needs Community Shaders or PureDark's upscaler, and you have to copy files into the game folder by hand. Open Shaders has FSR 4 built in, so it's simpler if you can use it.
     - id: rhi
       name: RHI
       url: https://github.com/RankFTW/RHI
-      tier: recent
-      text: A Windows program that installs ReShade, HDR mods, OptiScaler, frame generation and neural rendering in your PC games, and removes them. It can also change the version of DLSS and the settings of the NVIDIA driver. It finds Skyrim, but its guide has no instructions for it. It writes in the game folder, so your mod manager doesn't see its files, and it asks before it replaces the file of ENB. For upscaling and frame generation, take a mod made for Skyrim first, like Theo's Render Pipeline or the upscaling of Community Shaders.
+      tags: [files]
+      backup: "It can remove what it installed. If you use ENB, a copy of its files lets you go back."
+      text: A Windows program that installs ReShade, HDR mods, OptiScaler, frame generation and neural rendering in your PC games, and removes them. It can also change the version of DLSS and the settings of the NVIDIA driver. It finds Skyrim, but the guide of RHI has no instructions for this game. It puts files directly in the game folder, so your mod manager doesn't see them. It asks before it replaces one of ENB's files. For upscaling and frame generation, there are also mods made for Skyrim, like Theo's Render Pipeline or the upscaling of Community Shaders.
     - id: lossless
       name: Lossless Scaling
       url: https://store.steampowered.com/app/993090/Lossless_Scaling/
-      tier: established
+      tags: [undo]
       cost: paid
-      text: Upscales any game running in a window, and can generate frames too. It uses your GPU, and people whose GPU was already at 100% got worse results. Magpie and IntegerScaler are similar tools.
+      text: Upscales any game running in a window, and can generate frames too. It uses your GPU, and people whose GPU usage was already at 100% got worse results. Magpie is free and open source, and upscales too, with FSR among its choices. IntegerScaler is a similar tool.
     - id: nis
       name: NVIDIA Image Scaling
       url: https://www.gpumag.com/nvidia-image-scaling/
-      tier: established
+      tags: [undo]
       cost: image quality
       text: Upscaling and sharpening in the NVIDIA driver. There's [a guide for Skyrim](https://www.reddit.com/r/skyrimmods/comments/tabv3u/nvidia_image_scaling_tutorial_and_ini_settings/) on Reddit.
     - id: faster-lighting
       name: Faster Lighting
       mod: 202415
-      tier: experimental
+      tags: [undo]
+      released: 2026-12
       gain: 6% to 17% more FPS outdoors with volumetric lighting, if your GPU is the limit
-      text: Makes volumetric lighting and ambient occlusion faster, and skips the lights that are off. Only a part of it works with Community Shaders.
+      text: Makes volumetric lighting and ambient occlusion faster, and skips the lights that are off. Since its version 2.1, Community Shaders turns itself off when Faster Lighting is installed. Bottled Shaders doesn't work with Faster Lighting either.
     - id: faster-shadows
       name: Faster Shadows
       mod: 200708
-      tier: recent
+      tags: [undo]
+      released: 2026-11
+      checked: 2026-12-27
       gain: 5% to 10% more FPS outdoors with Ultra shadows, next to nothing with High shadows or indoors
       versions: not for VR
-      text: Reuses the shadows of the previous frames when they haven't changed, instead of drawing them again. It also draws the shadows of lamps in a smaller size.
+      text: Reuses the shadows of the previous frames when they haven't changed, instead of drawing them again. It also draws the shadows of lamps at a lower resolution.
     - id: fps-stabilizer
       name: SSE FPS Stabilizer
       mod: 38438
-      tier: established
+      tags: [undo]
+      released: 2020-07
       cost: lower settings where the FPS drops
-      text: Changes your ini settings while you play, to stay close to the FPS you ask for. You get lighter settings where the FPS drops, and your normal ones elsewhere. You need to know the ini settings to configure it. There's an example file from 2021 in the downloads. Dynamic Settings is newer and easier to configure. Some people had trouble with SSE FPS Stabilizer next to Display Tweaks. For VR there's [VR FPS Stabilizer](https://www.nexusmods.com/skyrimspecialedition/mods/31392).
+      text: Changes your ini settings while you play, to stay close to the FPS you ask for. You get lighter settings where the FPS drops, and your normal ones elsewhere. You write the settings of up to ten levels in its ini file, from the lightest to the best looking, so you decide exactly what changes. Its page calls it an advanced mod, for people who know the ini settings. There's an example file from 2021 in the downloads. With Dynamic Settings, you move sliders in the game instead and see the effect of each one. Some people had trouble with SSE FPS Stabilizer next to Display Tweaks. For VR there's [VR FPS Stabilizer](https://www.nexusmods.com/skyrimspecialedition/mods/31392).
     - id: dynamic-settings
       name: Dynamic Settings
       mod: 185412
-      tier: recent
+      tags: [unknown]
+      released: 2026-07
       cost: lower settings where the FPS drops, if you turn that option on
-      text: Move a slider for shadows, grass, trees or objects while you play, and see what each setting costs on your computer. It can also lower settings by itself when the FPS drops, like SSE FPS Stabilizer, so use only one of the two. You need SKSE Menu Framework.
+      text: You move a slider for shadows, grass, trees or objects while you play, and you see what each setting costs on your computer. It can also lower settings by itself when the FPS drops, like SSE FPS Stabilizer, and the two don't go together. You need SKSE Menu Framework.
     - id: bethini
       name: Bethini Pie
       url: https://www.nexusmods.com/site/mods/631
-      tier: established
-      text: Changes your graphics settings, so you don't have to edit ini files yourself. It has ready-made quality levels, from Poor to Ultra. Shadows are among the settings that cost the most FPS. In MO2, Skyrim INI Configurator Pro shows how much each setting affects the FPS and the stability, according to its author, but its page mentions no ready-made levels. To gain FPS setting by setting, start with the resolution and the distance of the shadows, then the god rays, the screen space reflections and the lens flares.
+      tags: [files]
+      released: 2023-09
+      backup: "It copies your ini files by itself. To go back, there's Restore Backup in its File menu."
+      text: Changes your graphics settings, so you don't have to edit ini files yourself. It has ready-made quality levels, from Poor to Ultra. Shadows are among the settings that cost the most FPS. In MO2, Skyrim INI Configurator Pro shows how much each setting affects the FPS and the stability, according to its author, but its page mentions no ready-made levels. To gain FPS setting by setting, you can start with the resolution and the distance of the shadows, then the god rays, the screen space reflections and the lens flares.
     - id: evlas
       name: Enhanced Volumetric Lighting and Shadows (EVLaS)
       short: [EVLaS]
       mod: 63725
-      tier: established
-      text: This one doesn't add FPS. It makes the shadows follow the sun during the day. It's for ENB users, since Community Shaders already does it. AELAS, by the same author, is its successor.
+      tags: [baked, feature]
+      released: 2022-03
+      text: This one doesn't add FPS. It makes the shadows follow the sun during the day. It's for ENB users, since Community Shaders already does it. AELAS, by the same author, is its successor. Community Shaders turns itself off when it finds this mod.
 
   loading:
     - id: slack
       name: S.L.A.C.K. - Save and Load Accelerator for SKSE Cosaves
       short: [S.L.A.C.K.]
       mod: 163969
-      tier: established
+      tags: [undo, crash]
+      released: 2025-11
       gain: the SKSE part of a save is written up to 150 times faster, and loaded up to 15 times faster
-      text: Your SKSE mods keep their data in a file next to your save, and a file of a few megabytes can take seconds to write. This makes it faster.
+      text: Your SKSE mods keep their data in a file next to your save, and a file of a few megabytes can take seconds to write. This makes it faster. Some players report crashes, for example when they load a save in the middle of a game. One of them had no more crashes without the mod.
     - id: seamless-saving
       name: Seamless Saving
       mod: 173161
-      tier: recent
+      tags: [unknown, saves, crash]
+      released: 2026-02
       gain: the script part of a save takes up to about 89% less time
-      text: Speeds up the game's own save, while S.L.A.C.K. takes care of the SKSE one, so you can use both. Don't use it with Open Papyrus, your saves would be missing data. It changes how the game writes your saves, so keep backups.
+      text: Speeds up the game's own save, while S.L.A.C.K. speeds up the file of your SKSE mods, so you can use both. With Open Papyrus, your saves would be missing data. It changes how the game writes your saves, and with backups you can go back. Some players report crashes when they save.
     - id: ini-redirector
       name: PrivateProfileRedirector SE
       short: [PrivateProfileRedirector]
       mod: 18860
-      tier: established
+      tags: [unknown, feature]
+      released: 2018-07
       gain: my game started in 3 min 05 s instead of 3 min 52 s, with 664 mods, in 2021
-      text: Skyrim reads its ini files again and again when it starts. This keeps them in memory. It sometimes reveals bugs that other mods already had, so a new problem may not come from it.
+      text: Skyrim reads its ini files again and again when it starts. This keeps them in memory. It sometimes reveals bugs that other mods already had, so a new problem may come from one of those mods. The overlay of MSI Afterburner and RivaTuner stops working with this mod, so you can't read your FPS there. In some languages, the text of a few mods is also garbled.
     - id: crdw
       name: Cached Recursive Directory Walk
       mod: 186434
-      tier: recent
+      tags: [unknown, feature]
+      released: 2026-07
       gain: from 3 min 38 s to 36 s to start, with 409,811 loose files
-      text: At each start, Skyrim goes through all the folders of your loose files. This saves the list instead, so the more loose files you have, the more it helps. It doesn't replace PrivateProfileRedirector, which does something similar for the ini files, so you can use both. Say Yes when it offers to rebuild the list after you've added a mod or run Pandora, Nemesis, FNIS or BodySlide. On MO2, [Automatic CRDW](https://www.nexusmods.com/skyrimspecialedition/mods/189151) does it for you.
+      text: At each start, Skyrim goes through all the folders of your loose files. This keeps a list of these files, so the game doesn't have to look for them again. The more loose files you have, the more it helps. It doesn't replace PrivateProfileRedirector, which does something similar for the ini files, so you can use both. The list has to be rebuilt after you've added a mod or run Pandora, Nemesis, FNIS or BodySlide, and the mod offers to do that. On MO2, Automatic CRDW does it for you. With Faster USVFS or Parallel USVFS, you can use the ACCELERATE mode of Cached Recursive Directory Walk instead. This mode keeps no list, so there's nothing to rebuild. It needs Mode set to ACCELERATE and ShowPopUp set to false in CRDW.ini. The ACCELERATE mode doesn't go with Automatic CRDW, which changes the mode back. If the list is out of date, new armors and objects are invisible in the game.
+    - id: automatic-crdw
+      name: Automatic CRDW (Faster Load Times)
+      short: [Automatic CRDW]
+      mod: 189151
+      tags: [undo]
+      released: 2026-08
+      checked: 2026-12-23
+      versions: mostly tested on AE. 1.5.97 needs the SE file of Cached Recursive Directory Walk
+      text: "A plugin for Mod Organizer 2, made by another author, that you add to Cached Recursive Directory Walk. Cached Recursive Directory Walk asks at each start whether to rebuild its list. Automatic CRDW answers for you: it rebuilds the list when your mods or your load order have changed, and uses the saved list otherwise. Each MO2 profile has its own list. It goes into the folder of ModOrganizer.exe, because it doesn't work when you install it like a normal mod. If you change files by hand or run a tool without MO2, you can ask for a rebuild in the Tools menu."
+    - id: pandora
+      name: Pandora Behaviour Engine Plus
+      short: [Pandora]
+      mod: 133232
+      tags: [unknown, crash, feature]
+      released: 2024-11
+      checked: 2026-12-23
+      text: With some animation mods, you have to run a program like this one each time you change them, before you start the game. Pandora does the same work as Nemesis and FNIS, and it's made to finish sooner. Its wiki says that it supports all the Nemesis mods and most of the FNIS ones, except the features that a newer mod replaces, such as FNIS Sexy Move and PCEA. To change to Pandora, turn off the files that Nemesis or FNIS made, run Pandora, and keep the files that it makes turned on. You wait less before you can play, but the game itself doesn't start faster. Some players report crashes with its patch for XPMSE. Others report broken animations since version 5, mostly when casting spells or sneaking.
+    - id: faster-usvfs
+      name: Faster USVFS
+      url: https://www.nexusmods.com/site/mods/2530
+      tags: [files]
+      released: 2026-11
+      backup: "If you copy the usvfs files of MO2 first, you can go back. To go back, close MO2 and put your copies back."
+      checked: 2026-12-23
+      gain: the game starts in about half the time for its author, with 529 plugins
+      versions: only with Mod Organizer 2
+      text: USVFS is the part of MO2 that makes the game see your mods as if they were in the folder of the game. This version goes through the folders of your mods much faster, so the more loose files you have, the more it helps. It's an unofficial alpha, and it isn't installed like a mod. To install it, close MO2, then extract the archive into the folder of MO2. Its author recommends the ACCELERATE mode of Cached Recursive Directory Walk with it. MO2 crashes when it starts if you also have MO2-DownloadManager-Fix v1.
+    - id: parallel-usvfs
+      name: Parallel USVFS
+      url: https://www.nexusmods.com/site/mods/2690
+      tags: [files]
+      released: 2026-12
+      backup: "If you copy the usvfs files of MO2 first, you can go back. To go back, close MO2 and put your copies back."
+      checked: 2026-12-23
+      gain: my save is loaded in 1 min 56 s instead of 4 min 17 s, with 3,454 mods
+      versions: only with Mod Organizer 2, and some of its speedups need version 2.5.2
+      text: Faster USVFS with more speedups, for very big modlists. With Nolvus, its author saves 24 to 35 seconds more than with Faster USVFS. It replaces the same files, so you can only have one of the two. To install it, close MO2, then extract the four files of the archive into the folder of MO2, over the ones that are there. My times below go from the click on Run in MO2 until I'm in the game, with Start On Save loading my last save.
     - id: faster-decompression
       name: Faster Decompression
       mod: 174643
-      tier: recent
-      text: Skyrim unpacks its files with old libraries. This replaces them with modern, faster ones.
+      tags: [unknown]
+      released: 2026-03
+      checked: 2026-12-27
+      text: Skyrim unpacks its files with old code. This replaces it with modern, faster code.
     - id: faster-cell-lookup
       name: Faster Cell Lookup
       mod: 178777
-      tier: recent
-      text: Most plugins lack a small index that helps the game find its cells. This builds it for you, so your first load is longer and the next ones shorter.
+      tags: [unknown, crash]
+      released: 2026-04
+      checked: 2026-12-27
+      text: Most plugins lack a small index that helps the game find its cells. This builds it for you, so your first load is longer and the next ones shorter. Some players had crashes, or a loading screen that never ended. Version 1.7.3 fixes a crash and an endless loading screen.
     - id: loadaccel
       name: LoadAccel
       mod: 193880
-      tier: recent
+      tags: [undo]
+      released: 2026-10
       gain: up to 80 seconds less at startup, with 3,500 plugins
       versions: 1.5.97, 1.6.640, 1.6.1170 and 1.7.104
-      text: For load orders with thousands of plugins. Its author says that a normal one doesn't need it.
+      text: For load orders with thousands of plugins. Its author says that you don't need it with a normal load order.
     - id: faster-startup
       name: Faster Save and Startup Loading
       mod: 201627
-      tier: experimental
+      tags: [unknown]
+      released: 2026-12
       gain: 8 to 12 seconds less for its author, with the Nolvus and LoreRim modlists
-      text: Speeds up many small steps of the startup and of the loading of saves. It's for big modlists. It works with LoadAccel. If your game is on a hard disk, its page tells you which setting to turn off. It came out in December 2026.
+      text: Speeds up many small steps of the startup and of the loading of saves. It's for big modlists. It works with LoadAccel. If your game is on a hard disk, its page tells you which setting to turn off.
     - id: asset-prefetcher
       name: Asset Prefetcher
       mod: 202056
-      tier: experimental
+      tags: [undo]
+      released: 2026-12
       gain: about 20 seconds less for its author, with a big modlist
-      text: Remembers which files the game reads when you load a save in a place, and reads them ahead of time when you load a save there again. It changes nothing for fast travel or doors. It's by the author of Faster Save and Startup Loading, and you can use both. It came out in December 2026.
+      text: Remembers which files the game reads when you load a save in a place, and reads them ahead of time when you load a save there again. It changes nothing for fast travel or doors. It's by the author of Faster Save and Startup Loading, and you can use both.
     - id: faster-loadscreens
       name: Faster Loadscreens
       mod: 182852
-      tier: recent
-      text: Shorter loading screens and fades. It also starts loading what's behind a city gate when you get close to it.
+      tags: [baked, crash]
+      released: 2026-06
+      text: Shorter loading screens and fades. It also starts loading what's behind a city gate when you get close to it. Some players report a crash at startup, or a freeze.
     - id: faster-textures
       name: Faster Textures
       mod: 198583
-      tier: recent
+      tags: [undo]
+      released: 2026-11
       gain: loading screens 32% to 53% shorter
       cost: textures can take a moment to get sharp
       text: Loads a small version of the large textures first, and the details afterwards.
     - id: faster-archives
       name: Faster Archives
       mod: 197523
-      tier: experimental
+      tags: [files, feature]
+      released: 2026-10
+      checked: 2026-12-27
+      backup: "If you copy your archives somewhere else first, you can go back even if the backup that it makes is damaged."
       gain: big files unpack 2 to 4 times faster
       cost: it rewrites your archives, and they take more disk space
-      text: Repacks your archives so that the game can use all your CPU cores to open them. Someone on Reddit ended up with corrupted archives, corrupted backups, and about 300 mods to download again, so make your own copy somewhere else first. Put the originals back before you use Wabbajack or a downgrade patcher.
+      text: Repacks your archives so that the game can use all your CPU cores to open them. Someone on Reddit ended up with corrupted archives, corrupted backups, and about 300 mods to download again. Wabbajack and the downgrade patchers need the original archives. Some players also got broken textures or lost mod features after repacking, so a copy of your archives is useful until you've checked your game.
     - id: faster-file-copy
       name: Faster File Copy
       mod: 175531
-      tier: recent
+      tags: [unknown, feature]
+      released: 2026-03
+      checked: 2026-12-27
       cost: a quarter of your RAM by default, and some disk space
-      text: Keeps files unpacked, on disk and in RAM. It's for slow CPUs with plenty of RAM. It leaves your archives as they are, so it's the safer choice of the two. If you have Faster Archives, you don't need it.
+      text: Keeps files unpacked, on disk and in RAM. It's for slow CPUs with plenty of RAM. Unlike Faster Archives, it leaves your archives as they are. Faster Archives turns it off, so you can only use one of the two. On Linux with Proton, some players report that it prevents other SKSE plugins from loading.
     - id: special-k
       name: Special K
       url: https://www.special-k.info/
-      tier: established
+      tags: [unknown]
       text: Its texture cache saves some time when you fast travel or change zones. It doesn't work with ENB, and Display Tweaks already has some of its other features.
     - id: start-on-save
       name: Start On Save
       mod: 50054
-      tier: established
+      tags: [unknown]
+      released: 2021-05
       text: Loads your last save when the game starts, so you don't have to wait for the main menu.
     - id: get-on-with-it
       name: Get On With It
       mod: 1125
-      tier: established
-      text: Skips the animation of doors opening, and goes directly to the loading screen.
+      tags: [undo, feature]
+      released: 2016-10
+      text: Skips the animation of doors opening, and goes directly to the loading screen. With Glorious Doors of Skyrim, some players report doors without handles. There is a newer [patch](https://www.nexusmods.com/skyrimspecialedition/mods/178937) for the two together.
     - id: quickloot
       name: QuickLoot IE
       mod: 120075
-      tier: established
+      tags: [baked, crash]
+      released: 2024-05
       versions: 1.5.97 to 1.6.1179, and you need BEES before 1.6.1130
-      text: Shows what's in a chest and lets you take it without opening the menu. If you prefer the normal menu, [Instant Container Access](https://www.nexusmods.com/skyrimspecialedition/mods/6851) only skips the opening animation.
+      text: Shows what's in a chest and lets you take it without opening the menu. If you prefer the normal menu, [Instant Container Access](https://www.nexusmods.com/skyrimspecialedition/mods/6851) only skips the opening animation. Some players report crashes when they look at certain bodies.
     - id: no-fade
       name: Remove Loading Fade to Black
       mod: 23743
-      tier: established
-      text: Removes the slow fades to black around loading screens. It comes as a SkyrimCustom.ini, so if you already have one, copy the lines into it instead of replacing it. Faster Loadscreens shortens the fades too.
+      tags: [undo]
+      released: 2019-02
+      text: Removes the slow fades to black around loading screens. It comes as a SkyrimCustom.ini, so if you already have one, you can copy the lines into it instead of replacing it. Faster Loadscreens shortens the fades too.
 
   scripts:
     - id: open-papyrus
       name: Open Papyrus
       mod: 202134
-      tier: experimental
-      gain: hundreds of times more script calls per frame in a test, but it all depends on your scripts and CPU
-      text: Replaces the whole script engine of the game, and removes most of the old limit that tied scripts to your frame rate. Many players say that their scripts are much faster. A few others crash more often, and some scripts can break, for example some that wait for a menu to open. It came out on 14 December 2026, so new problems may still turn up. Back up your saves, and read its list of incompatible mods. It replaces Papyrus Tweaks NG and Recursion Monitor, so uninstall them first. Don't use it with Script Latency Fix NG, or with Seamless Saving, because your saves would be missing data.
+      tags: [undo, crash, feature]
+      released: 2026-12
+      gain: in a test, scripts did hundreds of times more work in each frame, but it all depends on your scripts and CPU
+      text: Replaces the whole script engine of the game. The speed of scripts then depends much less on your frame rate. Many players say that their scripts are much faster. Some players report crashes, and some scripts can break, for example some that wait for a menu to open. According to its page, you can install or remove it at any time, and it changes nothing in your save. Its page lists the incompatible mods. It replaces Papyrus Tweaks NG and Recursion Monitor, which have to be uninstalled first. With Script Latency Fix NG, or with Seamless Saving, your saves would be missing data.
     - id: uosc
       name: Ultimate Optimized Scripts Compilation
       short: [UOSC]
       mod: 122999
-      tier: established
-      text: Optimized and fixed scripts from many mods, all in one. It already has Vanilla Script (micro)Optimizations, Vanilla Scripting Enhancements and CritterSpawn Congestion Fix, so you can remove those. Load it after USSEP. If you're in the middle of a playthrough, read the installation steps of [CritterSpawn Congestion Fix](https://www.nexusmods.com/skyrimspecialedition/mods/67276) first.
+      tags: [baked]
+      released: 2024-06
+      text: Optimized and fixed scripts from many mods, all in one. It already has Vanilla Script (micro)Optimizations, Vanilla Scripting Enhancements and CritterSpawn Congestion Fix, so you can remove those. It goes after USSEP in your load order. If you're in the middle of a playthrough, the installation steps to follow are those of [CritterSpawn Congestion Fix](https://www.nexusmods.com/skyrimspecialedition/mods/67276).
     - id: scrote
       name: SCROTE - Simply Optimized Scripts AIO
       short: [SCROTE]
       mod: 97155
-      tier: established
-      text: Many of the game's own scripts, rewritten to run faster. If you also have UOSC, load SimplyOptimizedScripts.esl after UOSC.esl. If you have USMP, you already have it.
+      tags: [baked]
+      released: 2023-07
+      text: Many of the game's own scripts, rewritten to run faster. With UOSC, SimplyOptimizedScripts.esl goes after UOSC.esl. USMP already has SCROTE in it.
     - id: critter-master
       name: Critter Master
       mod: 141745
-      tier: established
-      text: Butterflies and other critters cost this game a lot of script time. This runs all the critters with a single script. Its critter scripts have to win over all the others, including UOSC's. If another of your mods changes critters, keep UOSC instead.
-    - id: campfire-scripts
-      name: Campfire - Script Optimization
-      mod: 149913
-      tier: established
-      text: Faster scripts for Campfire, if you use it. The same author made [one for Wet and Cold](https://www.nexusmods.com/skyrimspecialedition/mods/150763), which mostly removes error messages. Its gain is minimal, according to its author.
-    - id: borgut
-      name: Optimised Scripts, by Borgut1337
-      mod: 82774
-      tier: established
-      text: Optimized scripts for [XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/82774), [SPERG](https://www.nexusmods.com/skyrimspecialedition/mods/81597), [Summermyst](https://www.nexusmods.com/skyrimspecialedition/mods/78781), [Ordinator](https://www.nexusmods.com/skyrimspecialedition/mods/77433), [Vokrii](https://www.nexusmods.com/skyrimspecialedition/mods/77356), [Apocalypse](https://www.nexusmods.com/skyrimspecialedition/mods/77161), [Enhanced Blood Textures](https://www.nexusmods.com/skyrimspecialedition/mods/76767), [Arcanum](https://www.nexusmods.com/skyrimspecialedition/mods/93437), [Read the Room](https://www.nexusmods.com/skyrimspecialedition/mods/96309), [OBIS](https://www.nexusmods.com/skyrimspecialedition/mods/123047) and [Archery Gameplay Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/134699).
-    - id: valdr
-      name: Optimized USSEP Valdr Quest
-      mod: 69346
-      tier: established
-      text: USSEP added a script to Valdr's quest that keeps running after the quest is over. This fixes it.
+      tags: [baked]
+      released: 2025-02
+      text: Butterflies and other critters keep the game's scripts very busy. This runs all the critters with a single script. Its critter scripts have to overwrite all the others, including UOSC's. If another of your mods changes critters, UOSC is the safer choice, because it has CritterSpawn Congestion Fix in it.
     - id: frameworks
       name: Mods built on SKSE frameworks
       url: https://www.nexusmods.com/skyrimspecialedition/mods/36869
-      tier: established
-      text: When Papyrus has too much to do, scripts run late or don't run at all. Mods built on [SPID](https://www.nexusmods.com/skyrimspecialedition/mods/36869), [KID](https://www.nexusmods.com/skyrimspecialedition/mods/55728), [Base Object Swapper](https://www.nexusmods.com/skyrimspecialedition/mods/60805) or [Skyrim Platform](https://www.nexusmods.com/skyrimspecialedition/mods/54909) do the same work with fewer Papyrus scripts, or none. The Nexus pages of these four list the mods that require them, so you can look there for replacements of your mods with many scripts.
+      tags: []
+      text: When Papyrus has too much to do, scripts run late or don't run at all. Mods built on [SPID](https://www.nexusmods.com/skyrimspecialedition/mods/36869), [KID](https://www.nexusmods.com/skyrimspecialedition/mods/55728), [Base Object Swapper](https://www.nexusmods.com/skyrimspecialedition/mods/60805) or [Skyrim Platform](https://www.nexusmods.com/skyrimspecialedition/mods/54909) do the same work with fewer Papyrus scripts, or none. The Nexus pages of these four list the mods that require them, so you can look there for mods that do the same as yours with fewer scripts.
     - id: fallrimtools
       name: FallrimTools
+      short: [ReSaver]
       mod: 5031
-      tier: established
+      tags: [saves]
+      released: 2016-11
       cost: it can break a save if you clean the wrong thing
-      text: Cleans the leftover scripts out of your save, as they can slow things down. Work on a copy of the save.
+      text: Its ReSaver tool cleans the leftover scripts out of your save, as they can slow things down. If you work on a copy of the save, you can go back. ReSaver++ does the same and gives you more help to find what is wrong.
+    - id: resaver-plus-plus
+      name: ReSaver++
+      mod: 196293
+      tags: [saves]
+      released: 2026-10
+      kind: tool
+      checked: 2026-12-27
+      cost: it can break a save if you clean the wrong thing
+      text: ReSaver, rewritten with AI by another author. According to its page, it does everything that ReSaver does and cleans by the same rules. It also helps you understand your save. One list shows how many scripts each of your mods has in the save and which ones are running now, so you see which mod keeps Papyrus busy. It explains the problems it finds, such as a script that never stops. ReSaver can remove the data of a mod too, but ReSaver++ first checks if another mod needs that data. Here too, you can go back if you work on a copy of the save.
     - id: sexlab-p
       name: SexLab P+ (adult)
       short: [SexLab P+]
       url: https://www.loverslab.com/files/file/25318-sexlab-p/
-      tier: established
+      tags: [baked]
       versions: 1.6.1170, and 1.5.97 with limited support, but not 1.6.640
-      text: A complete rewrite of SexLab, which replaces it. Scenes start faster, and the animations no longer have to be registered in each save. Install SexLab first, then SexLab P+ over it. Your SLAL animation packs each need a conversion, and [its list of incompatible mods](https://slp-community.github.io/SexLab-Wiki/slp/incompatible-mods/) tells you what to remove. Try it on a new save first. If you need one of the incompatible mods, keep the original SexLab, and add SLAS to speed up its animation search.
+      text: A complete rewrite of SexLab. Scenes start faster, and the animations no longer have to be registered in each save. It's installed over SexLab, so you need both. Your SLAL animation packs each need a conversion, and [the list of mods that don't work with SexLab P+](https://slp-community.github.io/SexLab-Wiki/slp/incompatible-mods/) tells you what to remove. You can try it on a new save first. If you need one of the incompatible mods, there's still the original SexLab, with SLAS to speed up its animation search.
       checked: 2026-12-23
 
   content:
@@ -535,132 +727,173 @@ sections:
       name: Skyrim Project Optimization SE
       short: [SPO]
       mod: 14084
-      tier: established
-      text: When you're in a house, the game also draws what's behind the walls. This prevents it in almost all interiors. If you have mods that change interiors, look for a patch.
+      tags: [baked, crash, feature]
+      released: 2017-12
+      text: When you're in a house, the game also draws what's behind the walls. This prevents it in almost all interiors. Mods that change interiors may need a patch. Without the patch, some players report crashes, or walls and objects that disappear.
     - id: efps
       name: eFPS - Exterior FPS boost
       short: [eFPS]
       mod: 54907
-      tier: established
+      tags: [baked, crash, feature]
+      released: 2021-09
       gain: 5 to 20 FPS in some critical areas
-      text: Hides what's behind walls and buildings outdoors, which means fewer draw calls. SPS is a newer mod that also reduces them, without changing any game file, so try it first, except in VR, where it doesn't have this feature. eFPS is incompatible with mods that move or remove buildings, so if you choose it, check the [official patches](https://www.nexusmods.com/skyrimspecialedition/mods/54998) and the [unofficial ones](https://www.nexusmods.com/skyrimspecialedition/mods/70176), and there's [a version for the Anniversary content](https://www.nexusmods.com/skyrimspecialedition/mods/58727). Its authors recommend starting a new game.
+      text: Hides what's behind walls and buildings outdoors, so the game has less to draw. SPS is a newer mod that also does this, without changing any game file, so it's simpler to try, except in VR, where SPS doesn't have this feature. eFPS is incompatible with mods that move or remove buildings, so if you choose it, you need patches for those. These patches are in the next entry. The authors of eFPS recommend starting a new game. Without the patches, buildings can disappear, and the game can crash when you open the map in a city.
+    - id: efps-patches
+      name: eFPS - Official Patch Hub, and other eFPS patches
+      mod: 54998
+      tags: [baked, crash, feature]
+      released: 2021-10
+      checked: 2026-12-23
+      text: "What to add to eFPS. If objects disappear when you turn around in a place that a mod changes, a patch is missing. The places to look are this page, then [Unofficial eFPS patches](https://www.nexusmods.com/skyrimspecialedition/mods/70176), then [eFPS - Miscellaneous Patches](https://www.nexusmods.com/skyrimspecialedition/mods/64421), which is for several smaller towns. [eFPS - Anniversary Edition](https://www.nexusmods.com/skyrimspecialedition/mods/58727) has one file if you bought the Anniversary Edition, and another if you only have the free Creation Club content. [eFPS - Falkreath Wilderness hotfix](https://www.nexusmods.com/skyrimspecialedition/mods/91585) is for a landscape that disappears near Falkreath. There are also separate patches for [The Great Town of Ivarstead](https://www.nexusmods.com/skyrimspecialedition/mods/136804), [JK's Riverwood](https://www.nexusmods.com/skyrimspecialedition/mods/170553), [JK's Nightgate Inn](https://www.nexusmods.com/skyrimspecialedition/mods/163901) and [Grand Solitude](https://www.nexusmods.com/skyrimspecialedition/mods/162597), and two corrections of official patches, for [Capital Whiterun Expansion](https://www.nexusmods.com/skyrimspecialedition/mods/134346), where opening the map could crash the game, and for [Cities of the North - Falkreath](https://www.nexusmods.com/skyrimspecialedition/mods/117094). Some players report crashes with a few of these patches, mostly when they open the map."
     - id: quest-occlusion
       name: FPS Boost for Quest Mods
       mod: 122050
-      tier: established
+      tags: [baked]
+      released: 2024-07
       gain: marginal
       text: Hides what's behind the walls in places added by popular quest mods. Its author recommends a new game.
     - id: hoa
       name: H.O.A. - Hyperspecific Occlusion Addon
       short: [H.O.A.]
       mod: 149004
-      tier: established
-      text: Hides what's behind the walls in cities and villages changed by other mods, like Capital Whiterun Expansion. Each file is for an exact combination of mods. If yours is different, objects disappear or the game crashes, so read the list on its page. Don't use it with eFPS.
+      tags: [baked]
+      released: 2025-05
+      text: Hides what's behind the walls in cities and villages changed by other mods, like Capital Whiterun Expansion. Each file is for an exact combination of mods. The page lists these combinations. If yours is different, objects disappear or the game crashes. With eFPS, the game crashes.
     - id: lightened
       name: Lightened Skyrim - Base Object Swapper edition
       mod: 111475
-      tier: established
+      tags: [undo]
+      released: 2024-02
       text: Removes objects so there's less to draw, with no visual difference according to its author. You need [Base Object Swapper](https://www.nexusmods.com/skyrimspecialedition/mods/60805). If you use JK's mods, the same author has made lighter versions of several, like [Dragonsreach](https://www.nexusmods.com/skyrimspecialedition/mods/152031) and [The Bannered Mare](https://www.nexusmods.com/skyrimspecialedition/mods/152198).
     - id: meshes-project
       name: Meshes Optimization Project
       mod: 160495
-      tier: established
-      text: Meshes that need fewer draw calls, with a minimal loss of quality according to its author. Take the files for ENB or for Community Shaders, depending on what you use. There are similar mods for [Cities of the North](https://www.nexusmods.com/skyrimspecialedition/mods/85242), [Blary's books](https://www.nexusmods.com/skyrimspecialedition/mods/159303) (they're in lots of mods) and [Mihail's creatures](https://www.nexusmods.com/skyrimspecialedition/mods/176688).
+      tags: [undo]
+      released: 2025-10
+      checked: 2026-12-27
+      text: Meshes that give the game less to draw, with a minimal loss of quality according to its author. There are files for ENB and files for Community Shaders. There are similar mods for [Cities of the North](https://www.nexusmods.com/skyrimspecialedition/mods/85242) and [Mihail's creatures](https://www.nexusmods.com/skyrimspecialedition/mods/176688).
+    - id: blary-books
+      name: Blary's Booksets - Optimized
+      mod: 159303
+      tags: [undo]
+      released: 2025-09
+      checked: 2026-12-23
+      text: Many mods that decorate houses, inns and palaces use the same books, made by Blary. In these mods, every book is a separate object. This optimized version groups the books, so the game has fewer objects to draw. Its files have to overwrite those of the mods that contain these books. Some mods keep these books in another folder, and this version changes nothing for them.
     - id: heavy-mods
       name: Opulent Thieves Guild - FPS Fix, and other repairs of heavy mods
       mod: 41309
-      tier: established
+      tags: [baked]
+      released: 2020-10
       gain: up to 50 FPS in the Thieves Guild
-      text: Some mods make the FPS drop in one place, and another mod fixes it. This one is for Opulent Thieves Guild, and [Grand Solitude Lite](https://www.nexusmods.com/skyrimspecialedition/mods/158028) takes more than 650 objects out of Grand Solitude. There's also one for [Distinct Interiors](https://www.nexusmods.com/skyrimspecialedition/mods/41150), and one for [the large wooden bridge of Valhalla Bridges](https://www.nexusmods.com/skyrimspecialedition/mods/197544). If one of your mods changes a city, search Nexus for its name with "FPS" or "optimized".
+      text: Some mods make the FPS drop in one place, and another mod fixes it. This one is for Opulent Thieves Guild, and [Grand Solitude Lite](https://www.nexusmods.com/skyrimspecialedition/mods/158028) takes more than 650 objects out of Grand Solitude. There's also one for [Distinct Interiors](https://www.nexusmods.com/skyrimspecialedition/mods/41150), and one for [the large wooden bridge of Valhalla Bridges](https://www.nexusmods.com/skyrimspecialedition/mods/197544). If one of your mods changes a city, you can search Nexus for the name of that mod with "FPS" or "optimized".
     - id: water-mesh
       name: FYX - Water Mesh Optimization
       mod: 97713
-      tier: established
-      text: The water around you is made of meshes of 2,048 triangles. This replaces them with meshes of 32, with no visual difference according to its author. If you see a square around you in fog, take the 72 or the 128 version.
+      tags: [undo]
+      released: 2023-08
+      text: The water around you is made of meshes of 2,048 triangles. This replaces them with meshes of 32, with no visual difference according to its author. If you see a square around you in fog, there are the 72 and the 128 versions.
     - id: z-fixes
       name: Rob's Bug Fixes - Our xEdit Scripts
       mod: 66652
-      tier: established
-      gain: one user reported 20 FPS
-      cost: it edits your plugins, so back them up
+      tags: [files]
+      released: 2022-04
+      backup: "If you copy your plugins first, you can go back."
+      gain: one user reported 20 FPS more
       text: Finds what your mods have moved far below the map, and corrects your plugins. You need to know how to use xEdit. There's also [a Synthesis version](https://github.com/Wolfman5750/Z-Floor-Patcher), and [the author's page](https://next.nexusmods.com/profile/robertgk2017/mods?gameId=1704) has many mods already fixed. Disabled Reference Integrity Fix does it while you play, without editing your plugins.
     - id: navigator
       name: Navigator - Navmesh Fixes
       mod: 52641
-      tier: established
+      tags: [baked]
+      released: 2021-07
       text: Navmeshes define where NPCs can walk, and bad ones can cause crashes and slowness. This fixes those of many places in the game.
     - id: slawf
       name: Skyrim Landscape and Water Fixes
       mod: 26138
-      tier: established
+      tags: [baked, feature]
+      released: 2019-05
       gain: slight, in several areas
-      text: Fixes for the landscape and the water. It also removes some duplicate and buried objects. [Snowy Surfaces Sound Collision and Aesthetics](https://www.nexusmods.com/skyrimspecialedition/mods/76257) is a similar collection.
+      text: Fixes for the landscape and the water. It also removes some duplicate and buried objects. [Snowy Surfaces Sound Collision and Aesthetics](https://www.nexusmods.com/skyrimspecialedition/mods/76257) is a similar collection. With some mods that change the same places, like Grand Solitude or Blackthorn, a building can float or an entrance can be blocked.
     - id: texture-downscaler
       name: Texture Downscaler
       mod: 187049
-      tier: recent
+      tags: [undo]
+      released: 2026-08
       cost: some texture detail
-      text: Loads your textures in a smaller size to free VRAM, and your files stay as they are. There are four presets, from a small reduction to a strong one. Don't combine it with the texture streaming of SPS.
+      text: Loads your textures in a smaller size to free VRAM, and your files stay as they are. There are four presets, from a small reduction to a strong one. It doesn't go with the texture streaming of SPS.
     - id: vramr
       name: VRAMr
       mod: 90557
-      tier: established
+      tags: [undo, feature]
+      released: 2023-05
       cost: some texture detail
-      text: Makes smaller copies of most of the textures in your load order, and leaves the originals alone. You have to run it again when your textures change. Texture Downscaler works while the game loads them, so it has nothing to run again. If you also use PGPatcher, which makes parallax and PBR textures work, run it first, and leave its output enabled when you run VRAMr.
+      text: Makes smaller copies of most of the textures in your load order, and leaves the originals alone. You have to run it again when your textures change. Texture Downscaler works while the game loads the textures, so you never have to run it again. If you also use PGPatcher, which makes parallax and PBR textures work, PGPatcher has to run first, and its output has to stay enabled when you run VRAMr. Some players get flickering water with Community Shaders and water mods, or textures that turn red.
     - id: cao
       name: Cathedral Assets Optimizer
       mod: 23316
-      tier: established
-      text: Some authors only offer very large textures. With this, you can shrink and optimize a mod yourself. It changes the mod's files, so back them up first. [This CAO 64 guide](https://www.nexusmods.com/skyrimspecialedition/mods/50494) shows how.
+      tags: [files]
+      released: 2019-02
+      backup: "If you work on a copy of the mod, you can go back."
+      text: Some authors only offer very large textures. With this, you can shrink and optimize a mod yourself. [This CAO 64 guide](https://www.nexusmods.com/skyrimspecialedition/mods/50494) shows how.
     - id: cleaned-textures
       name: Cleaned Skyrim SE Textures
       short: [Cleaned Skyrim]
       mod: 38775
-      tier: established
-      text: The original textures without their compression artifacts, in a more modern format. Its author says that they improve performance too. For low-end PCs there's [UPOT](https://www.nexusmods.com/skyrimspecialedition/mods/21166), which loses a little quality. [Base Coat](https://www.nexusmods.com/skyrimspecialedition/mods/46850) cleans the textures too, but it also enlarges most of them, so it needs more VRAM. It replaces the game's archives, so back those up first. [Valzryk](https://www.nexusmods.com/skyrimspecialedition/users/54003512?tab=user+files) cleaned the textures of some mods. The sticky post of Cleaned Skyrim helps you choose.
+      tags: [undo, feature]
+      released: 2020-07
+      gain: about 490 MB less VRAM than with the original textures, in a test by its author with an ENB
+      text: All the original textures, without their compression artifacts and in a more modern format, so they look cleaner and need less VRAM. For low-end PCs there's [UPOT](https://www.nexusmods.com/skyrimspecialedition/mods/21166), which loses a little quality. [Base Coat](https://www.nexusmods.com/skyrimspecialedition/mods/46850) cleans the textures too, but it also enlarges most of them, so it needs more VRAM. [Valzryk](https://www.nexusmods.com/skyrimspecialedition/users/54003512?tab=user+files) cleaned the textures of some mods. The sticky post of Cleaned Skyrim helps you choose. With mods that replace the children, some faces can turn dark, because Cleaned Skyrim contains loose facetint files, which color the faces.
     - id: paramount
       name: Paramount - FPS Galore
       short: [Paramount]
       mod: 36208
-      tier: established
+      tags: [baked]
+      released: 2020-05
       cost: some visual quality
-      text: A collection of mods that gain FPS, often by lowering the visual quality, with [addons](https://www.nexusmods.com/skyrimspecialedition/mods/69366). It hasn't been updated since 2022. Its author recommends using the page as a list, and getting each mod from its own page.
+      text: A collection of mods that give you more FPS, often by lowering the visual quality, with [addons](https://www.nexusmods.com/skyrimspecialedition/mods/69366). Its author recommends using the page as a list, and getting each mod from its own page.
     - id: city-lod
       name: Major City FPS Boost
       mod: 75128
-      tier: established
-      cost: no more distant landscape from four cities
+      tags: [baked]
+      released: 2022-09
+      cost: from inside these four cities, you no longer see the distant landscape
       text: Turns off distant LOD in Whiterun, Riften, Solitude and Windhelm. The gain is biggest in Riften, according to its author.
     - id: dyndolod
       name: DynDOLOD 3
       short: [DynDOLOD, TexGen]
       mod: 68518
-      tier: established
-      text: Builds distant objects for all your mods. One user reports more FPS with the low or medium preset than without it, and less stutter. Version 3 is still called an alpha by its author.
+      tags: [baked]
+      released: 2022-05
+      text: Builds the simpler objects that you see in the distance, for all your mods. One user reports more FPS with the low or medium preset than without it, and less stutter. Version 3 is still called an alpha by its author.
     - id: grass-booster
       name: Grass FPS Booster
       mod: 20082
-      tier: established
-      text: Can make grass cost less FPS. A higher iMinGrassSize in its ini file gives more FPS, a lower one gives more grass. Turn it off before you run TexGen or DynDOLOD, and don't use it to build a grass cache.
+      tags: [undo]
+      released: 2018-09
+      text: Can make grass cost less FPS. A higher iMinGrassSize in its ini file gives more FPS, a lower one gives more grass. It has to be off when you run TexGen or DynDOLOD, and when you build a grass cache.
     - id: ngio
       name: No Grass In Objects
       mod: 42161
-      tier: established
-      text: Keeps grass from growing through objects, and saves it in a cache. You need it if you want grass in your DynDOLOD LODs. Take [Grass Cache Helper NG](https://www.nexusmods.com/skyrimspecialedition/mods/101095) with it so you don't have to rename files, and [Faster NGIO Grass Cache](https://www.nexusmods.com/skyrimspecialedition/mods/194151) to build the cache in seconds instead of hours. If you build the cache without it, [this script](https://www.nexusmods.com/skyrimspecialedition/mods/55152) at least finds which worldspaces have grass.
+      tags: [undo, crash]
+      released: 2020-11
+      checked: 2026-12-27
+      text: Keeps grass from growing through objects, and saves it in a cache. You need it if you want grass in your DynDOLOD LODs. With [Grass Cache Helper NG](https://www.nexusmods.com/skyrimspecialedition/mods/101095), you don't have to rename files, and [Faster NGIO Grass Cache](https://www.nexusmods.com/skyrimspecialedition/mods/194151) builds the cache in seconds instead of hours. If you build the cache without Faster NGIO Grass Cache, [this script](https://www.nexusmods.com/skyrimspecialedition/mods/55152) at least finds which worldspaces (the separate maps of the game) have grass.
     - id: grass-landscape
       name: Landscape Fixes For Grass Mods
       mod: 9005
-      tier: established
+      tags: [baked]
+      released: 2017-03
       text: Removes grass in places where you can't see it, and clears some overgrown roads. If your grass is dense, you can add [Complementary Grass Fixes](https://www.nexusmods.com/skyrimspecialedition/mods/71562) just after it.
     - id: grass-places
       name: No grass in caves, no grass in cities
       mod: 12431
-      tier: established
+      tags: [baked]
+      released: 2017-09
       text: Dense grass mods can put grass in caves, where it can turn black. [No grass in caves](https://www.nexusmods.com/skyrimspecialedition/mods/12431) removes it from a few caves, and [No grass in cities](https://www.nexusmods.com/skyrimspecialedition/mods/18768) removes it from cities you enter through a loading screen. The second doesn't work with Open Cities.
     - id: no-grassias
       name: No Grassias
       mod: 35639
-      tier: established
+      tags: [baked]
+      released: 2020-05
       gain: small
       text: Fixes most of the overgrown and clipping grass that comes with grass mods.
 
@@ -668,148 +901,277 @@ sections:
     - id: crash-logger
       name: Crash Logger SSE AE VR
       mod: 59818
-      tier: established
-      text: Writes a log when the game crashes, which helps to find the cause. It has to be installed before the crash, and people who help you will ask for this log.
+      tags: [unknown]
+      released: 2021-12
+      checked: 2026-12-27
+      text: Writes a log when the game crashes, which helps to find the cause. It has to be installed before the crash, and people who help you will ask for this log. It names the game objects involved in the crash when it can. Its page says that you can only have one crash logger active at a time.
     - id: dump-diver
       name: Dump Diver
       mod: 199309
-      tier: recent
+      tags: [undo]
+      released: 2026-11
+      kind: tool
+      checked: 2026-12-27
       text: For when the game freezes or a loading screen never ends, and there's no crash log. It writes a report, and tries to name the mod that caused the problem.
     - id: ussep
       name: Unofficial Skyrim Special Edition Patch (USSEP)
       short: [USSEP]
       mod: 266
-      tier: established
+      tags: [baked]
+      released: 2016-10
       versions: 1.7.99 or newer
       text: Fixes many bugs of the game, its quests and its items. Many mods require it.
     - id: usmp
       name: Unofficial Skyrim Modder's Patch (USMP)
       short: [USMP]
       mod: 49616
-      tier: established
+      tags: [baked, feature]
+      released: 2021-05
       versions: you need BEES on older versions of the game
-      text: More fixes, gathered by the community. It already has SCROTE in it, and UOSC goes before it in your load order. Its author recommends a new game. If you update it mid-playthrough, go inside a house or an inn first.
+      text: More fixes, gathered by the community. It already has SCROTE in it, and UOSC goes before it in your load order. Its author recommends a new game. To update it mid-playthrough, go inside a house or an inn first. Together with Scrambled Bugs and Bug Fixes SSE, some players have to press the sprint key several times. Sprint Trigger Fix is made for this.
     - id: memory-leak
       name: GOG and 1.7 Memory Leak Fix
       mod: 169302
-      tier: recent
+      tags: [unknown]
+      released: 2026-01
+      patch: true
       versions: for 1.6.1179 (GOG), 1.7.99 and 1.7.104
-      text: On these versions, the game doesn't free its textures when you leave a place, and your VRAM fills up. Other versions don't have the problem.
+      text: On the game versions below, the game doesn't free its textures when you leave a place, and your VRAM fills up. Other versions don't have the problem.
     - id: bug-fixes
       name: Bug Fixes SSE
       mod: 33261
-      tier: established
+      tags: [unknown]
+      released: 2020-03
       text: "Fixes four bugs of the engine: spells and effects that stop updating after days of play, movement speed that changes too late, and two mistakes in the Speech experience you get when you sell things."
     - id: actor-limit
       name: Actor Limit Fix
       mod: 32349
-      tier: established
+      tags: [unknown]
+      released: 2020-02
       text: Lets more actors move, change expression and move their lips at the same time.
     - id: pointer-handle
       name: Pointer Handle Limit Fix
       mod: 187869
-      tier: recent
+      tags: [unknown]
+      released: 2026-08
+      checked: 2026-12-27
+      patch: true
       versions: 1.5.97, 1.6.640, 1.6.1179 (GOG), 1.7.104 and VR, but its page doesn't list 1.6.1170
       text: The game can only keep track of about a million objects, and above that it crashes or objects stop loading. This doubles the limit. According to its author, you only get there with about 1,500 mods or more. With it, the warning of Engine Fixes about this limit is no longer right.
     - id: scrambled-bugs
       name: Scrambled Bugs
       mod: 43532
-      tier: established
-      text: Fixes and patches for the engine, which you can turn on or off one by one in its settings.
+      tags: [unknown, crash, feature]
+      released: 2021-03
+      text: Fixes and patches for the engine, which you can turn on or off one by one in its settings. For some players, the game crashes, or the inventory shows a negative weight. Both stopped when they set modArmorWeightPerkEntryPoint to false. With USMP and Bug Fixes SSE installed too, some players have to press the sprint key several times. Sprint Trigger Fix is made for this.
     - id: crash-compendium
       name: Crash Fix Compendium
       mod: 198155
-      tier: recent
+      tags: [undo]
+      released: 2026-11
+      kind: fix
+      checked: 2026-12-27
       text: Many crash fixes in a single plugin. Its page shows what each crash looks like in your log, so you can check if yours is there. It replaces the single fixes that its author released before.
     - id: chicken-soup
       name: Chicken Soup
       mod: 198862
-      tier: recent
+      tags: [unknown]
+      released: 2026-11
+      kind: fix
+      checked: 2026-12-27
       text: More crash fixes, for crashes that no other mod covered according to its author. Its page lists the address that each crash leaves in your log, so you can check if yours is there.
     - id: cell-freeze
       name: Skyrim Cell load Freeze fix NG
       mod: 160704
-      tier: established
+      tags: [undo]
+      released: 2025-10
       text: Fixes one cause of freezes that never end. If your game doesn't freeze, you don't need it.
     - id: freeze-fixes
       name: Three more fixes for freezes that never end
       url: https://www.nexusmods.com/skyrimspecialedition/mods/202750
-      tier: experimental
-      text: Each one fixes a single cause, so find yours with Dump Diver first. [Quest Alias Freeze Fix](https://www.nexusmods.com/skyrimspecialedition/mods/202750) is for load orders with many quest mods, [Fix - NPC Loading Freeze](https://www.nexusmods.com/skyrimspecialedition/mods/201305) (1.6.1170 and 1.7.104 only) for freezes when many NPCs load at once, and [FaceMorphLock Fix](https://www.nexusmods.com/skyrimspecialedition/mods/203632) for freezes that often happen at the same spot, near an NPC who talks. They came out in November and December 2026.
+      tags: [unknown]
+      released: 2026-12
+      patch: true
+      text: Each one fixes a single cause, and Dump Diver helps you find yours. [Quest Alias Freeze Fix](https://www.nexusmods.com/skyrimspecialedition/mods/202750) is for load orders with many quest mods, [Fix - NPC Loading Freeze](https://www.nexusmods.com/skyrimspecialedition/mods/201305) (1.6.1170 and 1.7.104 only) for freezes when many NPCs load at once, and [FaceMorphLock Fix](https://www.nexusmods.com/skyrimspecialedition/mods/203632) for freezes that often happen at the same spot, near an NPC who talks. They came out in November and December 2026.
     - id: remove-items
       name: RemoveAllItems Freeze Fix
       mod: 90734
-      tier: established
+      tags: [unknown]
+      released: 2023-05
       versions: not for VR
-      text: Jail and some quests take all your items, and this can leave the game in a bad state that freezes it at random. This fix is meant to prevent it.
+      text: Jail and some quests take all your items, and after that, the game can freeze at random. This fix is meant to prevent it.
     - id: pathing-freeze
       name: AI Pathing Freeze Fix
       mod: 190049
-      tier: recent
+      tags: [unknown]
+      released: 2026-08
+      patch: true
       versions: not for VR
-      text: One kind of error in the movement of an NPC can freeze the whole game. This prevents that one.
+      text: One kind of error in the movement of an NPC can freeze the whole game. This prevents that freeze.
     - id: block-condition
       name: Block Condition Freeze CTD Fix
       mod: 193168
-      tier: recent
+      tags: [unknown]
+      released: 2026-09
+      patch: true
       text: Some mods check whether someone is blocking, and according to the author of this fix, that check can cause freezes, FPS drops or crashes. This is meant to prevent them.
     - id: havok-solver
       name: Havok Solver Crash Fix
       mod: 194392
-      tier: recent
-      text: For the crashes that come with big fights and lots of ragdolls. Two people on Reddit say that it solved theirs.
+      tags: [undo]
+      released: 2026-10
+      patch: true
+      text: For the crashes that come with big fights and lots of ragdolls. Two people on Reddit say that this mod stopped their crashes.
     - id: shadow-scene
       name: Shadow Scene Node Crash Fix
       mod: 193863
-      tier: recent
+      tags: [undo]
+      released: 2026-10
+      patch: true
       versions: tested on 1.6.1170
       text: For crashes when you change cells, with ShadowSceneNode in the crash log.
     - id: portal-strict
       name: Portal Strict Lights Patcher Framework
       mod: 190892
-      tier: recent
-      text: Keeps each light inside its room, so it no longer shines through the walls. According to its author, this prevents most of the crashes with ShadowSceneNode in the crash log.
+      tags: [undo, crash, feature]
+      released: 2026-09
+      kind: fix
+      text: Keeps each light inside its room, so it no longer shines through the walls. According to its author, this prevents most of the crashes with ShadowSceneNode in the crash log. Two players report a freeze or a crash, one of them together with ShadowLimitFix. In Dragonsreach, the light from Window Shadows Ultimate can also disappear from the floor.
     - id: water-collision
       name: Water Collision Crash Fix NG
       mod: 190886
-      tier: recent
-      text: For crashes caused by the collisions of water. It's open source, and it fixes the cause of the crash. BGSWaterCollision - CrashFix is for the same crash, so use only one of them. With this crash, the crash log of the Anniversary Edition shows SkyrimSE.exe+051E220 or SkyrimSE.exe+051E253.
+      tags: [unknown]
+      released: 2026-09
+      patch: true
+      text: For crashes caused by the collisions of water. It's open source, and it fixes the cause of the crash. BGSWaterCollision - CrashFix is for the same crash, so you can choose one of the two. With this crash, the crash log of the Anniversary Edition shows SkyrimSE.exe+051E220 or SkyrimSE.exe+051E253.
     - id: collision-sentinel
       name: Collision Sentinel
       mod: 181445
-      tier: recent
-      text: Prevents one kind of crash caused by a broken collision mesh, and tells you which file it was.
+      tags: [undo, crash]
+      released: 2026-06
+      patch: true
+      text: Prevents one kind of crash caused by a broken collision mesh, and tells you which file it was. Two players report freezes or crashes that stopped when they removed it.
     - id: lod-refresh
       name: LOD Refresh Bug Fix
       mod: 187070
-      tier: recent
+      tags: [unknown]
+      released: 2026-08
+      patch: true
       versions: Anniversary Edition
       text: Sometimes the distant landscape of the place you left stays loaded. This removes it.
     - id: leveled-list
       name: LeveledList Crash Fix
       mod: 129136
-      tier: established
-      text: The game crashes when a script puts more than 255 things in a leveled list. This prevents it.
+      tags: [unknown]
+      released: 2024-09
+      text: The game crashes when a script puts more than 255 things in a leveled list, one of the lists that the game picks loot and enemies from. This prevents it.
     - id: waccf
       name: Weapons Armor Clothing and Clutter Fixes
       mod: 18994
-      tier: established
+      tags: [baked, feature]
+      released: 2018-08
       cost: it changes values and balance too
       versions: 1.6.1170 or newer, or 1.5.97 with Best of Both Worlds
-      text: Fixes the game's weapons, armors, clothes and clutter, and makes their values more consistent.
+      text: Fixes the game's weapons, armors, clothes and clutter, and makes their values more consistent. If you play in another language, its SkyPatcher option replaces the translated names of the items.
     - id: mesh-fixes
       name: Assorted mesh fixes
       mod: 32117
-      tier: established
+      tags: [undo]
+      released: 2020-01
       text: Repairs meshes with wrong shadows, collisions or textures.
     - id: ctd-places
       name: Fixes for places that crash
       url: https://www.nexusmods.com/skyrimspecialedition/mods/43188
-      tier: established
+      tags: [baked]
+      released: 2020-12
       text: Fixes for two crashes, [one near dragon mounds](https://www.nexusmods.com/skyrimspecialedition/mods/43188) when it rains with Wonders of Weather, and [one in Chillwind Depths](https://www.nexusmods.com/skyrimspecialedition/mods/44249).
     - id: papyrusutil
       name: PapyrusUtil SE, if you have Campfire or Simply Knock
       short: [PapyrusUtil SE, PapyrusUtil]
       mod: 13048
-      tier: established
-      text: Campfire and [Simply Knock](https://www.nexusmods.com/skyrimspecialedition/mods/14098) come with their own copy of PapyrusUtil. If you use one of them, install PapyrusUtil SE and let its files win, so that you have the latest version.
+      tags: [needed, crash]
+      released: 2017-10
+      text: Campfire and [Simply Knock](https://www.nexusmods.com/skyrimspecialedition/mods/14098) come with their own copy of PapyrusUtil. If you use one of them, you have the latest version when the files of PapyrusUtil SE overwrite theirs. In VR, some players report crashes with mods that use its ScanCellNPCs function.
+
+  ai:
+    - id: mcp-mo2
+      name: MCP - MO2
+      mod: 197975
+      tags: [files]
+      released: 2026-11
+      kind: tool
+      backup: "If you copy the folder of your MO2 profile first, you can go back to your previous mod list and load order."
+      checked: 2026-12-23
+      text: Connects an assistant to Mod Organizer 2 while it's open. It can list your mods, show which mod wins a file, read the logs, find missing masters and search Nexus. It can also turn mods on or off, change their order and install archives, but it can't delete anything. If you only want the assistant to read, you can turn off allow_write in the settings of MCP - MO2. Any program on your computer can connect to MCP - MO2, unless you set a token in these settings, which works like a password. It works with Claude, Codex, Gemini, Cursor, LM Studio and others.
+    - id: housecarl
+      name: houseCARL - A Skyrim Modding MCP
+      short: [houseCARL]
+      mod: 181738
+      tags: [files]
+      released: 2026-06
+      kind: tool
+      backup: "It keeps no backup, so you can only go back with your own copy of a plugin."
+      checked: 2026-12-23
+      text: Lets Claude Code or Codex read what's inside your plugins, not only their names. When several mods change the same sword or character, it can find which mod's change ends up in your game, and make a patch. It reads your MO2 profile, and MO2 can stay closed. Normally it writes to a new plugin, but it can overwrite one of yours if you ask for it, and it can't undo that.
+    - id: mo2-agent
+      name: MO2 Agent Control
+      mod: 196723
+      tags: [files]
+      released: 2026-10
+      kind: tool
+      backup: "It copies your mod list and your load order before each change, so you can go back."
+      checked: 2026-12-23
+      text: "Also lets an assistant use MO2. It can turn mods and plugins on or off, change profile, start a tool or the game, and click the buttons and menus of MO2. While you're using MO2 yourself, it refuses changes until the assistant says that you approved them."
+    - id: mo2-bridge
+      name: MO2 ApI Bridge
+      mod: 194799
+      tags: [files]
+      released: 2026-10
+      kind: tool
+      backup: "If you copy the folder of your MO2 profile first, you can go back to your previous mod list and load order."
+      checked: 2026-12-27
+      versions: tested with Skyrim VR
+      text: For an assistant that can use files and web requests on your computer, without MCP. The page has a text to paste, which explains to the assistant how to connect. It can also remove mods, and its page advises against connecting an assistant that you don't trust.
+    - id: mo2-llm
+      name: MO2 LLM All-in-One
+      mod: 203621
+      tags: [files]
+      released: 2026-12
+      kind: tool
+      backup: "If you copy the folder of your MO2 profile first, you can go back to your previous mod list and load order."
+      checked: 2026-12-23
+      text: Puts a chat with an assistant inside MO2. You choose the model, online or on your own computer with Ollama. It lists your mods, looks for conflicts and prepares patches for xEdit. It asks for your confirmation before each change.
+    - id: concord
+      name: Concord
+      mod: 204041
+      tags: [files]
+      backup: "It backs up your lists and ini files before it changes them, and its repairs go into a new mod."
+      released: 2026-12
+      kind: tool
+      checked: 2026-12-27
+      versions: 1.5.97, 1.6 and 1.7, with MO2. Not tested in VR
+      text: A program that reads all your crash logs at once, groups them by crash, and names a mod that fixes the crash, if Concord knows one. It also checks your plugins, SKSE plugins and conflicts. A check changes nothing. It can also repair some of the problems. It shows you each change first, and you can undo it. It works without AI, and it can give what it found to Claude Code or Codex.
+    - id: skylink
+      name: SkyLink AI
+      mod: 175682
+      tags: [baked]
+      released: 2026-03
+      kind: tool
+      checked: 2026-12-23
+      text: "Connects an assistant to the game while you play. You can ask it why a quest is stuck, which scripts are late, or what a crash log means. It can also change the game: give items, move characters, finish quests. It can write plugins and install them in your mod manager too. With a save made just before, you can go back. For VR there's [SkyLink VR](https://www.nexusmods.com/skyrimspecialedition/mods/195413), a beta version by another author."
+    - id: ai-toolkit
+      name: Skyrim AI Assistant Toolkit
+      mod: 176043
+      tags: [undo]
+      released: 2026-03
+      kind: tool
+      checked: 2026-12-23
+      text: A folder of instructions and safety checks for Claude Code or Codex, for people who want to make or repair mods. It teaches the assistant how to read plugins, find script errors and adapt a mod to another version of the game. You still have to install the modding tools.
+    - id: devbench
+      name: DevBench
+      mod: 181326
+      tags: [unknown]
+      released: 2026-06
+      kind: tool
+      checked: 2026-12-27
+      text: "For testing mods. It lets an assistant or a script load a save, walk the same path again, measure and take screenshots, so you can compare before and after. It has no password, so any program on your computer can control the game while it's installed. You can turn it off when you don't use it."

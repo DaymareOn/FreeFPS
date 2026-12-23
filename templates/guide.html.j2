@@ -1,3 +1,9 @@
+{% macro mine() %}
+<svg class="mine" viewBox="0 0 16 16" role="img" aria-label="{{ setup.label }}"><circle cx="8" cy="8" r="8"/><circle class="me" cx="8" cy="5.8" r="2.7"/><path class="me" d="M3.2 13a4.9 4.4 0 0 1 9.6 0z"/></svg>
+{% endmacro %}
+{% macro gauge(entry) %}
+<p class="gauge"><span class="share">{{ entry.endorsed | percent }} endorsed</span><span class="kind">{{ kinds[entry.kind] | capitalize }}</span><span class="scale"><i class="line" style="left:{{ 100 * entry.range.low / share_scale }}%;width:{{ 100 * (entry.range.high - entry.range.low) / share_scale }}%"></i><i class="median" style="left:{{ 100 * entry.range.median / share_scale }}%"></i><i class="notch" style="left:{{ 100 * entry.endorsed / share_scale }}%"></i><em class="low" style="right:{{ 100 - 100 * entry.range.low / share_scale }}%">{{ entry.range.low | percent }}</em><em class="high" style="left:{{ 100 * entry.range.high / share_scale }}%">{{ entry.range.high | percent }}</em></span></p>
+{% endmacro %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,11 +31,13 @@
 {% for line in intro %}<p>{{ line | html }}</p>
 {% endfor %}
 <h3>What the labels mean</h3>
-<table>
-{% for name, meaning in tiers.items() %}
-<tr><td><span class="tier {{ name }}">{{ name }}</span></td><td>{{ meaning | html }}</td></tr>
+<table class="labels">
+{% for id, tag in tags.items() %}
+<tr><td><span class="tag {{ id }}">{{ tag.label }}</span></td><td>{{ tag.meaning | html }}</td></tr>
 {% endfor %}
+<tr><td>{{ mine() }} {{ setup.label }}</td><td>{{ setup.note | html }}</td></tr>
 </table>
+<p class="after">{{ dates_note | html }}</p>
 </div>
 <div>
 <figure class="panel">
@@ -46,8 +54,39 @@
 {% endfor %}
 <figcaption>{{ start_note | html }}</figcaption>
 </figure>
+<h3>The percentage</h3>
+<p>{{ tags_note | html }}</p>
+<p>{{ gauge_note | html }}</p>
 </div>
 </div>
+</section>
+
+<section class="sheet" id="changes">
+<p class="kicker">If you have read version {{ changes.since }}</p>
+<h2>What's new in {{ version }}</h2>
+<ul class="general">{% for line in changes.general %}<li>{{ line | html }}</li>{% endfor %}</ul>
+<h3><span class="mark">New</span> New mods <small>{{ changes.new_text }}</small></h3>
+<div class="changes">
+{% for section in sections if section.entries | selectattr("mark", "defined") | selectattr("mark", "equalto", "New") | list %}
+<p><b>{{ section.title }}:</b> {% for entry in section.entries if entry.mark | default("") == "New" %}<a href="#{{ entry.id }}">{{ entry.name }}</a>{{ "" if loop.last else ", " }}{% endfor %}</p>
+{% endfor %}
+</div>
+{% if changes.conflicts %}
+<h3>New incompatibilities</h3>
+<div class="changes">
+{% for conflict in changes.conflicts %}
+<p><b>{{ conflict.mods | html }}:</b> {{ conflict.effect | html }}</p>
+{% endfor %}
+</div>
+{% endif %}
+{% if changes.updated %}
+<h3><span class="mark">Updated</span> Mods with new advice <small>{{ changes.updated_text }}</small></h3>
+<div class="changes">
+{% for id, text in changes.updated.items() %}
+<p><b><a href="#{{ id }}">{{ entries[id].name }}</a>:</b> {{ text | html }}</p>
+{% endfor %}
+</div>
+{% endif %}
 </section>
 
 <section class="sheet" id="quick-start">
@@ -75,7 +114,7 @@
 </section>
 
 <section class="sheet" id="conflicts">
-<p class="kicker">Read this before you install anything</p>
+<p class="kicker">Useful before you install anything</p>
 <h2>{{ conflicts_title }}</h2>
 <div class="halves">
 {% for half in conflicts | slice(2) %}
@@ -92,7 +131,7 @@
 </section>
 
 {% for section in sections %}
-<section class="{{ "follow" if section.id in ("content", "stability") else "sheet" }}" id="section-{{ section.id }}">
+<section class="{{ "sheet" if loop.first else "follow" }}" id="section-{{ section.id }}">
 <div class="banner" style="background-position:50% {{ banners[section.id] }}%"><p class="kicker">Section {{ loop.index }}</p><h2>{{ section.title }}</h2><p>{{ section.summary | html }}</p></div>
 {% if section.text %}
 <div class="lead{% if section.text | length > 2 %} wide{% endif %}">
@@ -103,8 +142,9 @@
 <div class="cards">
 {% for entry in section.entries %}
 <article class="card" id="{{ entry.id }}">
-<h3><a href="{{ entry.url }}">{{ entry.name }}</a></h3>
-<span class="tier {{ entry.tier }}">{{ entry.tier }}</span>
+<h3>{% if entry.mark is defined %}<span class="mark">{{ entry.mark }}</span> {% endif %}{% if entry.mine %}{{ mine() }}{% endif %}<a href="{{ entry.url }}">{{ entry.name }}</a></h3>
+<p class="tags">{% for id, text in entry | labels(tags) %}<span class="tag {{ id }}">{{ text }}</span> {% endfor %}</p>
+{% if entry.endorsed is defined %}{{ gauge(entry) }}{% endif %}
 <p>{{ entry.text | html }}</p>
 {% for label, value in entry | facts %}
 <p class="fact {{ label | lower }}"><b>{{ label }}</b><span>{{ value | html }}</span></p>
@@ -112,6 +152,20 @@
 </article>
 {% endfor %}
 </div>
+{% if section.table is defined %}
+<div class="listing">
+<h3>{{ section.table.title }}</h3>
+<p>{{ section.table.text | html }}</p>
+<table class="dark">
+<thead><tr>{% for column in section.table.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in section.table.rows %}
+<tr>{% for cell in row %}<td>{{ cell | html }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
 </section>
 {% endfor %}
 
