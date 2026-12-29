@@ -163,7 +163,7 @@ def findings(guide, mods, today):
         out += name_findings(mod_id, mods.get(mod_id), [name])
     for mod_id, labels in linked.items():
         mod = mods.get(mod_id)
-        out += availability(mod_id, mod, labels[0] if labels else "an entry with several mods")
+        out += availability(mod_id, mod, labels[0] if labels else "a mod that no text names")
         if mod is None:
             continue
         out += name_findings(mod_id, mod, labels)

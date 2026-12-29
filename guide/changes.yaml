@@ -1,40 +1,47 @@
 # What the PDF shows as changed since the version that players have on Nexus.
 # The new mods and the new incompatibilities are found by comparing the data with the git tag of that version.
+# "general" holds the lines on the left of the three sections of the page: added, updated and removed.
+# "removed" lists the mods that left the guide, for the last section.
 # "updated" is written by hand: one sentence for each entry whose advice changed so that a player can act differently.
 # A reworded text, or a label alone, does not count. docs/PUBLISHING.md says when to empty this file.
-since: "2.0"
-new_text: These mods weren't in version 2.0.
+since: "2.1"
+new_text: These mods weren't in version 2.1.
 updated_text: For these mods, there's something new to know.
+removed_text: These mods are no longer in these notes.
 general:
-  - Each mod now has labels, explained on the page before. A label alone doesn't count as a change here.
-  - There's a list of optimized scripts for popular mods, at the end of the section Scripts.
-  - The section Modding with an AI assistant is new.
+  added:
+    - A summary, a warning about AI, why I call this performance notes, and the mods I use and how they combine.
+    - A status circle for each mod, which replaces most of the labels. The page "One status circle per mod" explains it. In Chrome, its answers show when your mouse is over it.
+    - The list "Considered but not included", with the mods that I left out, and why.
+    - The section General advice.
+    - The list "Fixes for popular mods", in the section Stability.
+    - The page "Measured gains", with the gains in FPS and in loading time.
+  updated:
+    - The label "Changes your files" is now red, like the other warnings about damage.
+    - The introduction now says what these notes are for.
+    - The section Stability now says how its mods are chosen.
+    - Almost every text is rewritten to be easier to read.
+    - The entries now say more about other mods, when there's something to do, such as a setting, a load order or a mod to turn off.
+    - The texts now link their sources, for example the comment, the bug report or the changelog where I found a problem.
+    - My example file for SSE FPS Stabilizer is now in the download with the other files.
+  removed:
+    - The last page says why the mods of Asciim0v are no longer in these notes.
+    - The list "No longer in these notes" gives the reasons for EVLaS, Open Animation Replacer, Special K and Unofficial Performance Optimized Textures.
+removed:
+  - The 12 mods of [Asciim0v](https://www.nexusmods.com/users/86202768)
+  - EVLaS
+  - Open Animation Replacer
+  - Special K
+  - Unofficial Performance Optimized Textures
 updated:
-  atlas: It needs a new installation of Windows 11, and the only way to remove it is to reinstall Windows.
-  sse-fixes: If your game freezes, you can turn off the ReplaceMutex setting of SSE Fixes.
-  animation-queue: Open Animation Replacer needs Animation Queue Fix, unless you use the experimental loading of animations in Open Animation Replacer.
-  inventory-lag: For VR, or for a slow magic menu, there's Menus Lag Fix.
-  community-shaders: If shadows flicker, you can turn off Local Light Contact Shadows. Dynamic Terrain Deformation doesn't work with Community Shaders.
-  faster-lighting: Since its version 2.1, Community Shaders turns itself off when Faster Lighting is installed.
-  fsmp: Your CPU needs the SSE 4.1 instructions, even if you choose No AVX in the installer.
-  open-shaders: The tan of DCMF - Dynamic Sun Exposure doesn't show with it.
-  bottled-shaders: You can't use Faster Lighting and Faster Shadows with it. Since its version 2.0.21, the ground is black or missing for some players.
-  cs-upscaling: Some players report crashes, or a main menu that freezes.
-  trp: It stops working if DLSS or frame generation is forced for Skyrim in the NVIDIA App.
-  puredark: The free version makes Community Shaders turn itself off, and many players report crashes at startup.
-  evlas: Community Shaders turns itself off when EVLaS is installed.
-  ini-redirector: The overlay of MSI Afterburner and RivaTuner doesn't work with it.
-  crdw: With Faster USVFS or Parallel USVFS, you can use its ACCELERATE mode, which has no list of files to rebuild.
-  faster-cell-lookup: Version 1.7.3 fixes a crash and an endless loading screen.
-  faster-archives: Some players got broken textures or lost mod features after repacking.
-  faster-file-copy: On Linux with Proton, it can prevent other SKSE plugins from loading.
-  get-on-with-it: With Glorious Doors of Skyrim, it needs the patch for the two together.
-  open-papyrus: According to its page, you can install or remove it at any time.
-  efps: Without the patches, buildings can disappear, and the game can crash when you open the map in a city.
-  slawf: With Grand Solitude or Blackthorn, a building can float or an entrance can be blocked.
-  vramr: Some players get flickering water with Community Shaders and water mods.
-  cleaned-textures: Its author measured about 490 MB less VRAM. With mods that replace the children, some faces can turn dark.
-  usmp: With Scrambled Bugs and Bug Fixes SSE, some players have to press the sprint key several times. Sprint Trigger Fix is made for this.
-  scrambled-bugs: If your game crashes, or if your inventory shows a negative weight, you can set modArmorWeightPerkEntryPoint to false in the settings of Scrambled Bugs.
-  portal-strict: Some players have problems when they also use ShadowLimitFix or Window Shadows Ultimate.
-  waccf: If you play in another language, its SkyPatcher option replaces the translated names of the items.
+  hitch-hunter: It's no longer marked for crashes. The crashes that players reported were with versions before 1.2.0, and the options that its author blames [are off or removed](https://www.nexusmods.com/skyrimspecialedition/mods/194231?tab=logs) since.
+  crowd-engine: With "maxSubSteps" at 1, FSMP costs less CPU, because it calculates the physics [once per frame at most](https://github.com/DaymareOn/hdtSMP64/blob/e52ad960048c14e637d14fcbd65314ca017fc3b8/src/hdtSkyrimPhysicsWorld.cpp#L116-L123).
+  crdw: In VR, [two](https://www.nexusmods.com/skyrimspecialedition/mods/186434?tab=posts&comment_id=173322750) [players](https://www.nexusmods.com/skyrimspecialedition/mods/186434?tab=posts&comment_id=181317417) say that the game freezes when the mod asks to rebuild its list. With ShowPopUp set to false in CRDW.ini, it doesn't ask, and [the game starts](https://www.nexusmods.com/skyrimspecialedition/mods/186434?tab=posts&comment_id=173362032).
+  goats-helper: By default, RaceMenu gives overlay slots [to you and to the NPCs that already have overlays](https://github.com/expired6978/SKSE64Plugins/blob/479ecabf8e1208a31dae1e492dae3b851ec26fa2/skee64/OverlayInterface.cpp#L1013), not to every NPC.
+  animation-limit: With Pandora and more than 17,000 animations, [it fixed the crash](https://www.nexusmods.com/skyrimspecialedition/mods/31146?tab=posts&comment_id=180737691) of one player.
+  integrity-fix: It's now for [Skyrim 1.6.640 to 1.7.104](https://www.nexusmods.com/skyrimspecialedition/mods/175062?tab=logs) too.
+  scrote: You can keep it with USMP, because [its author adds new scripts](https://www.nexusmods.com/skyrimspecialedition/mods/97155?tab=description) to it.
+  disk-cache-enabler: Many players say that it [stopped their stutter](https://www.nexusmods.com/skyrimspecialedition/mods/100975?tab=posts&comment_id=131545931) or [reduced it](https://www.nexusmods.com/skyrimspecialedition/mods/100975?tab=posts&comment_id=133243157). A few others [had more stutter](https://www.nexusmods.com/skyrimspecialedition/mods/100975?tab=posts&comment_id=130922498) with it. It's for PCs with [RAM to spare](https://www.nexusmods.com/skyrimspecialedition/mods/100975?tab=posts&comment_id=161985283).
+  vramr: If you also use PGPatcher, the page of VRAMr [says to disable the output](https://www.nexusmods.com/skyrimspecialedition/mods/90557?tab=posts&comment_id=151596491) of PGPatcher while VRAMr runs, and the wiki of PGPatcher [says to keep it enabled](https://github.com/hakasapl/PGPatcher/wiki/Basic-Usage-%28PGPatcher%29).
+  skyui-optimizer: It [hasn't been updated for Skyrim 1.7.104](https://www.nexusmods.com/skyrimspecialedition/mods/192791?tab=posts&comment_id=176502534), and on that version [the game stops at startup](https://www.nexusmods.com/skyrimspecialedition/mods/192791?tab=posts&comment_id=176598999).
+  papyrusutil: "[The old copy that comes with them](https://www.nexusmods.com/skyrimspecialedition/mods/13048?tab=description) [doesn't work with the MCM menu](https://www.nexusmods.com/skyrimspecialedition/mods/57339?tab=description) of FSMP 3.5.0."

@@ -1,15 +1,20 @@
-Before you recommend something from this guide:
+Before you recommend something from these notes:
 
 - Ask for the list of mods, the game version (1.5.97, 1.6.640, 1.6.1170, 1.7 or VR), the graphics card, the processor, and whether the player uses Community Shaders, ENB or neither. Many entries work with only some of them.
 - Find out if the CPU, the GPU, the video memory or the scripts are the limit. The quick start has one list of mods for each case.
 - Compare the list of mods with "{{ conflicts_title }}". One of these pairs makes saves lose data.
-- Quote the guide for each recommendation. If something doesn't come from the guide, say so and link its source.
-- This version of the guide is from {{ date }}. Read the page of a mod before you recommend it, because it can be newer than the guide.
+- Quote the notes for each recommendation. If something doesn't come from the notes, say so and link its source.
+- This version of the notes is from {{ date }}. Read the page of a mod before you recommend it, because it can be newer than the notes.
 - The gains come from the authors of the mods unless another source is given, and they depend on the computer.
 - If you can change the player's files or mods, ask first, make a backup, and change one mod at a time so the player can compare the FPS.
-- Each entry has labels. Tell the player about them before they install or remove the mod:
-{% for tag in tags.values() %}
+- The line under the name of each entry answers {{ circle.slices | length }} questions about the mod, then shows its labels. Tell the player what it says before they install or remove the mod:
+{% for name, part in circle.slices.items() %}
+{% for state, text in part.states.items() if state in rated | shown_states(name) %}
+  - "{{ part.title }}: {{ text.word }}": {{ text.meaning }}.
+{% endfor %}
+{% endfor %}
+{% for tag in labels.values() %}
   - {{ tag.label }}: {{ tag.meaning }}
 {% endfor %}
-  - {{ setup.label }}: {{ setup.note }} "I" is the author of the guide, not the player.
+  - {{ setup.label }}: {{ setup.note }} "I" is the author of the notes, not the player.
 - {{ dates_note }} {{ tags_note }} {{ range_note }}

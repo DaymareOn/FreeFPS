@@ -4,6 +4,7 @@ import configparser
 import datetime
 import html
 import re
+import struct
 import sys
 import tempfile
 import tomllib
@@ -11,6 +12,10 @@ import unittest
 import zipfile
 from pathlib import Path
 from unittest import mock
+from urllib.parse import unquote
+
+from pypdf import PdfReader, PdfWriter
+from pypdf.annotations import Link
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -19,13 +24,24 @@ import build
 import check
 import endorsements
 import guide_data
+import pages as pages_tool
+import plugins
 import requirements
 import updates
 
 GUIDE = """
 paths: [{title: Start, ids: [%s]}]
-sections: [{id: engine, title: Engine}]
-tags: {undo: a, baked: b, unknown: c, needed: h, saves: d, crash: e, feature: f, files: g}
+sections: [{id: engine, title: Engine%s}]
+labels: {needed: a, saves: b, files: c}
+circle:
+  examples: [alpha]
+  slices:
+    stability: {states: {good: a, bad: b, unknown: c}}
+    effects: {states: {good: a, bad: b, unknown: c}}
+    removal: {states: {good: a, warn: b, changed: c, unknown: d, none: e}}
+    tests: {states: {good: a, bad: b, unknown: c, none: d}}
+    source: {states: {good: a, bad: b, unknown: c, none: d}}
+    plugins: {states: {good: a, bad: b, unknown: c, none: d}}
 kinds: {speed: a, fix: b, tool: c}
 setup: {label: a, note: "Checked on {date}."}
 """
@@ -46,20 +62,28 @@ names: [{name: Omega Water, short: [OW], mod: 44}]
 ENDORSED = "{date: 2026-06-20, mods: {skyrimspecialedition/77: {endorsements: 30, downloads: 400}}}"
 
 
+CIRCLE = "{reports: {}, source: {good: [alpha], none: [gamma]}, tests: {bad: [alpha], none: [gamma]}, plugins: {none: [alpha], good: [gamma]}}"
+
+
+SETUP = '{date: 2026-06-20, title: t, intro: ["On {date}."], groups: [{title: a, ids: [%s], text: b}, {title: c, ids: [], text: d}]}'
+
+
 UPDATED = "{date: 2026-06-20, mods: {%s}}"
 MONTHS = "skyrimspecialedition/11: 2020-03, skyrimspecialedition/77: 2026-06, skyrimspecialedition/78: 2026-05"
 
 
-def load_sample(ids="alpha", gamma="tags: [baked], gain: none, text: words", names=NAMES, months=MONTHS, active="gamma"):
+def load_sample(ids="alpha", gamma="tags: [baked], gain: none, text: words", names=NAMES, months=MONTHS, active="gamma", circle=CIRCLE, table="", addons="addons: []"):
     """Loads a guide of two entries and one other name, written to a temporary folder."""
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
-        (folder / "guide.yaml").write_text(GUIDE % ids, encoding="utf-8")
+        (folder / "guide.yaml").write_text(GUIDE % (ids, table), encoding="utf-8")
         (folder / "mods.yaml").write_text(MODS % gamma, encoding="utf-8")
         (folder / "names.yaml").write_text(names, encoding="utf-8")
         (folder / "endorsements.yaml").write_text(ENDORSED, encoding="utf-8")
         (folder / "updates.yaml").write_text(UPDATED % months, encoding="utf-8")
-        (folder / "setup.yaml").write_text(f"{{date: 2026-06-20, active: [{active}]}}", encoding="utf-8")
+        (folder / "circle.yaml").write_text(circle, encoding="utf-8")
+        (folder / "addons.yaml").write_text(addons, encoding="utf-8")
+        (folder / "setup.yaml").write_text(SETUP % active, encoding="utf-8")
         return guide_data.load(folder)
 
 
@@ -84,6 +108,7 @@ class DataRules(unittest.TestCase):
         for fields, part in (
             ("kind: speed", "needs one tag of undo, baked, unknown, needed"),
             ("tags: [crash]", "needs one tag of undo, baked, unknown, needed"),
+            ("tags: [saves]", "needs one tag of undo, baked, unknown, needed"),
             ("tags: [undo, baked]", "needs one tag of undo, baked, unknown, needed"),
             ("tags: [unknown, needed]", "needs one tag of undo, baked, unknown, needed"),
             ("tags: [files]", "'files' and the field 'backup' go together"),
@@ -97,8 +122,8 @@ class DataRules(unittest.TestCase):
             self.assertIn(f"gamma: {part}" if part[0] != "'" else part, str(caught.exception))
             self.assertEqual(len(str(caught.exception).split("\n")), 1)
 
-    def test_files_and_saves_and_an_empty_list_need_no_removal_tag(self):
-        for fields in ("tags: []", "tags: [files], backup: Copy it.", "tags: [saves]"):
+    def test_files_and_an_empty_list_need_no_removal_tag(self):
+        for fields in ("tags: []", "tags: [files], backup: Copy it."):
             self.assertIn("gamma", load_sample(gamma=f"{fields}, text: words")["entries"])
 
     def test_only_a_recent_mod_that_is_not_a_patch_shows_its_endorsements(self):
@@ -125,8 +150,10 @@ class DataRules(unittest.TestCase):
         guide = load_sample()
         self.assertEqual({i: e["mine"] for i, e in guide["entries"].items()}, {"alpha": False, "gamma": True})
         self.assertEqual(guide["setup"]["note"], "Checked on June 20, 2026.")
-        with self.assertRaisesRegex(guide_data.GuideError, "setup.yaml: unknown id 'delta'"):
-            load_sample(active="gamma, delta")
+        self.assertEqual(guide["my_setup"]["intro"], ["On June 20, 2026."])
+        for active, problem in (("gamma, delta", "unknown id 'delta'"), ("gamma, alpha, gamma", "'gamma' is listed twice")):
+            with self.subTest(active), self.assertRaisesRegex(guide_data.GuideError, f"^setup.yaml: {problem}$"):
+                load_sample(active=active)
 
     def test_an_unknown_kind_is_refused(self):
         with self.assertRaisesRegex(guide_data.GuideError, "gamma: 'kind' is not one of speed, fix, tool"):
@@ -174,10 +201,77 @@ class DataRules(unittest.TestCase):
     def test_the_unique_downloads_are_read_and_not_the_total(self):
         self.assertEqual(endorsements.unique_downloads("7,900,400,5000\n8,20,10,30\n"), {7: 400, 8: 10})
 
-    def test_a_tag_without_an_explanation_is_refused(self):
-        with mock.patch.object(guide_data, "TAGS", (*guide_data.TAGS, "extra")):
-            with self.assertRaisesRegex(guide_data.GuideError, "the tags explained in guide.yaml"):
+    def test_a_label_without_an_explanation_is_refused(self):
+        with mock.patch.object(guide_data, "LABELS", (*guide_data.LABELS, "extra")):
+            with self.assertRaisesRegex(guide_data.GuideError, "the labels explained in guide.yaml"):
                 load_sample()
+
+    def test_the_tags_and_the_reports_color_the_first_three_slices(self):
+        read, unread, setting = CIRCLE, CIRCLE.replace("reports: {}", "reports: {unknown: [gamma]}"), CIRCLE.replace("reports: {}", "reports: {none: [gamma]}")
+        for tags, circle, expected in (
+            ("undo", read, ("good", "good", "good")),
+            ("undo", unread, ("unknown", "unknown", "good")),
+            ("undo, crash", unread, ("bad", "unknown", "good")),
+            ("undo, feature", read, ("good", "bad", "good")),
+            ("unknown, saves", read, ("good", "bad", "unknown")),
+            ("baked, files", read, ("good", "good", "warn")),
+            ("files", read, ("good", "good", "changed")),
+            ("needed", read, ("good", "good", "none")),
+        ):
+            with self.subTest(tags=tags, circle=circle):
+                backup = ", backup: Copy it." if "files" in tags else ""
+                found = load_sample(gamma=f"tags: [{tags}], text: words{backup}", circle=circle)["entries"]["gamma"]["circle"]
+                self.assertEqual((found["stability"], found["effects"], found["removal"]), expected)
+        with self.assertRaisesRegex(guide_data.GuideError, "the slice 'effects' doesn't explain 'none'"):
+            load_sample(circle=setting)
+
+    def test_each_entry_has_one_answer_about_its_source_its_tests_and_its_plugins(self):
+        for before, after, part in (
+            ("source: {good: [alpha], none: [gamma]}", "source: {good: [alpha]}", "gamma: listed 0 times under 'source'"),
+            ("tests: {bad: [alpha], none: [gamma]}", "tests: {bad: [alpha, gamma], none: [gamma]}", "gamma: listed 2 times under 'tests'"),
+            ("plugins: {none: [alpha], good: [gamma]}", "plugins: {none: [alpha]}", "gamma: listed 0 times under 'plugins'"),
+            ("good: [gamma]", "bad: [gamma]", "gamma: its text doesn't say which plugin has the error"),
+            ("source: {good: [alpha]", "source: {bad: [alpha]", "alpha: circle.yaml judges its tests"),
+            ("source: {good: [alpha]", "source: {good: [alpha, delta]", "circle.yaml: unknown id 'delta'"),
+            ("tests: {bad: [alpha]", "tests: {maybe: [alpha]", "'maybe' is not one of good, bad, unknown, none"),
+        ):
+            with self.subTest(part), self.assertRaises(guide_data.GuideError) as caught:
+                self.assertIn(before, CIRCLE)
+                load_sample(circle=CIRCLE.replace(before, after))
+            self.assertIn(part, str(caught.exception))
+
+    TABLE = ", table: {rows: [{use: Alpha, add: [quick, small], text: words}]}"
+    ADDONS = "addons: [{id: quick, name: Quick Alpha, mod: 55, tags: [baked]}, {id: small, name: Small Alpha, mod: 66, tags: [undo, crash]}]"
+    ADDON_CIRCLE = "{reports: {unknown: [quick]}, source: {good: [alpha, quick], none: [gamma, small]}, tests: {bad: [alpha, quick], none: [gamma, small]}, plugins: {none: [alpha, small], good: [gamma, quick]}}"
+
+    def test_the_mods_of_a_table_are_rated_by_the_rules_of_the_entries(self):
+        guide = load_sample(table=self.TABLE, addons=self.ADDONS, circle=self.ADDON_CIRCLE)
+        quick, small = guide["sections"][0]["table"]["rows"][0]["add"]
+        self.assertEqual(list(quick["circle"].values()), ["unknown", "unknown", "warn", "good", "bad", "good"])
+        self.assertEqual(list(small["circle"].values()), ["bad", "good", "good", "none", "none", "none"])
+        self.assertEqual(guide_data.nexus_ids(guide)[55], ["Quick Alpha"])
+
+    def test_a_table_and_the_list_of_its_mods_that_disagree_are_refused(self):
+        for table, addons, part in (
+            (self.TABLE.replace("small", "other"), self.ADDONS, "other: a table names it, but it isn't in addons.yaml"),
+            (self.TABLE.replace(", small", ""), self.ADDONS, "small: it is in 0 rows of the tables instead of one"),
+            (self.TABLE.replace("small", "quick"), self.ADDONS, "quick: it is in 2 rows of the tables instead of one"),
+            (self.TABLE, self.ADDONS.replace("id: small", "id: alpha"), "alpha: the id is used twice"),
+            (self.TABLE, self.ADDONS.replace("mod: 66, ", ""), "small: 'mod' is missing"),
+            (self.TABLE, self.ADDONS.replace("[baked]", "[]").replace("[undo, crash]", "[crash]"), "small: needs one tag of"),
+        ):
+            with self.subTest(part), self.assertRaises(guide_data.GuideError) as caught:
+                load_sample(table=table, addons=addons, circle=self.ADDON_CIRCLE)
+            self.assertIn(part, str(caught.exception))
+
+    def test_a_plugin_error_that_the_text_names_is_accepted(self):
+        found = load_sample(gamma="tags: [baked], text: One link of the plugin leads nowhere.", circle=CIRCLE.replace("good: [gamma]", "bad: [gamma]"))
+        self.assertEqual(found["entries"]["gamma"]["circle"]["plugins"], "bad")
+
+    def test_an_entry_with_a_red_stability_slice_says_that_it_crashes_or_freezes(self):
+        crashing = [entry for entry in guide_data.load()["rated"] if entry["circle"]["stability"] == "bad"]
+        self.assertGreater(len(crashing), 0)
+        self.assertEqual([e["id"] for e in crashing if not re.search(r"crash|freez|unstable", e["text"], re.I)], [])
 
     def test_ids_come_from_entries_and_from_links_in_texts(self):
         self.assertEqual(guide_data.nexus_ids(load_sample()), {11: ["Alpha Lighting"], 22: ["Beta Shadows"]})
@@ -249,12 +343,111 @@ class Rendering(unittest.TestCase):
         self.assertEqual(build.facts({"text": "x", "versions": "1.7", "gain": "big"}), [("Gain", "big"), ("Versions", "1.7")])
 
     def test_the_month_follows_the_tags(self):
-        tags = {"undo": {"label": "Easy"}, "crash": {"label": "Crashes"}}
-        entry = {"tags": ["undo", "crash"], "released": "2026-12"}
-        self.assertEqual(build.labels(entry, tags), [("undo", "Easy"), ("crash", "Crashes"), ("month", "December 2026")])
-        entry = {"tags": ["undo"], "released": "2021-03", "updated": "2023-04"}
-        self.assertEqual(build.labels(entry, tags), [("undo", "Easy"), ("month", "March 2021, updated April 2023")])
-        self.assertEqual(build.labels({"tags": ["undo"]}, tags), [("undo", "Easy")])
+        texts = {"needed": {"label": "Needed"}, "saves": {"label": "Saves"}}
+        entry = {"tags": ["needed", "crash", "saves"], "released": "2026-12"}
+        self.assertEqual(build.labels(entry, texts), [("needed", "Needed"), ("saves", "Saves"), ("month", "December 2026")])
+        entry = {"tags": ["needed"], "released": "2021-03", "updated": "2023-04"}
+        self.assertEqual(build.labels(entry, texts), [("needed", "Needed"), ("month", "March 2021, updated April 2023")])
+        self.assertEqual(build.labels({"tags": ["needed"]}, texts), [("needed", "Needed")])
+
+    def test_the_columns_of_the_summary_hold_every_entry_once_and_in_order(self):
+        sections = [{"title": title, "entries": [f"{title}{n}" for n in range(size)]} for title, size in (("a", 9), ("b", 1), ("c", 14), ("d", 5))]
+        columns = build.columns(sections, 3)
+        self.assertEqual(len(columns), 3)
+        self.assertEqual([e for column in columns for block in column for e in block["entries"]], [e for s in sections for e in s["entries"]])
+        self.assertEqual([[block["title"] for block in column] for column in columns], [["a"], ["b", "c"], ["c", "d"]])
+
+    def test_the_pdf_draws_the_circle_of_each_entry_on_its_card_and_in_the_summary(self):
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2")
+        summary = page.split('id="summary">')[1].split("</section>")[0]
+        rows = {i: svg for svg, i in re.findall(r'<li>\s*(<a class="answers".*?</svg>).*?<a href="#([^"]+)">', summary, re.S)}
+        self.assertEqual(list(rows), [e["id"] for s in guide["sections"] for e in s["entries"]])
+        for entry in guide["entries"].values():
+            card = page.split(f'<article class="card" id="{entry["id"]}">')[1].split("</article>")[0]
+            words = ". ".join(f"{title}: {word}" for title, word in build.circle_words(entry, guide["circle"]["slices"]))
+            needed = "needed" in entry["tags"]
+            words += f". {guide['labels']['needed']['label']}" if needed else ""
+            saves = "saves" in entry["tags"]
+            words += f". {guide['labels']['saves']['label']}" if saves else ""
+            note = "\n".join([entry["name"], *words.split(". ")])
+            for svg in (re.search(r'<a class="answers".*?</svg>', card, re.S)[0], rows[entry["id"]]):
+                self.assertEqual(unquote(re.search(r'href="status-circle:([^"]+)"', svg)[1]), note)
+                self.assertEqual(re.findall(r'<path class="(\w+)"', svg), list(entry["circle"].values()), entry["id"])
+                self.assertIn(f'aria-label="{build.escape(words)}"', svg)
+                self.assertEqual(svg.count('class="ring"'), int(needed), entry["id"])
+                self.assertEqual(svg.count('class="dot"'), int(saves), entry["id"])
+
+    def test_the_pdf_gathers_every_gain_in_fps_and_in_startup_time(self):
+        guide = build.read_guide()
+        lists = [part.split("</ul>")[0] for part in build.render(guide, "guide.html.j2").split('<ul class="figures">')[1:]]
+        self.assertEqual(len(lists), 2)
+        for panel, bars, words in zip(lists, ("fps", "start"), (r"FPS|frame rate|per frame", r"\b(start|load(s|ed|ing)\b)")):
+            given = {i for i, entry in guide["entries"].items() if re.search(words, entry.get("gain", ""))}
+            more = guide[f"{bars}_more"]
+            self.assertEqual({row["id"] for row in guide[bars]} | set(more), given)
+            for i in more:
+                self.assertIn(f': {build.to_html(guide["entries"][i]["gain"])}</li>', panel)
+
+    def test_the_footer_of_the_pdf_shows_the_version(self):
+        guide = {**build.read_guide(), "version": "9.87"}
+        self.assertIn('@bottom-left { content: "Free FPS 9.87 | ', build.render(guide, "guide.html.j2"))
+
+    def test_the_page_of_the_gains_holds_both_figures_and_says_that_other_mods_can_help(self):
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2").split('id="gains"')[1].split("</section>")[0]
+        self.assertIn(f"<h2>{guide['gains_title']}</h2>\n<p>{build.to_html(guide['gains_note'])}</p>", page)
+        self.assertEqual(page.count('<ul class="figures">'), 2)
+
+    def test_each_mod_of_the_gains_has_a_bar_without_it_and_a_bar_with_it(self):
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2").split('id="gains"')[1].split("</section>")[0]
+        bars = re.findall(r'<i( class="before")? style="width:([\d.]+)%"></i><em style="left:([\d.]+)%">(.*?)</em>', page)
+        rows = guide["fps"] + guide["start"]
+        words = [word for row in rows for word in (f"{row['before_label']} without", f"{row['after_label']} with it")]
+        self.assertEqual([bar[3] for bar in bars], words)
+        self.assertEqual([bool(bar[0]) for bar in bars], [True, False] * len(rows))
+        for before, after, row in zip(bars[::2], bars[1::2], rows):
+            self.assertAlmostEqual(float(after[1]) / float(before[1]), row["after"] / row["before"], msg=row["id"])
+            self.assertEqual((before[1], after[1]), (before[2], after[2]))
+
+    def test_a_bar_of_fps_ends_in_the_middle_of_its_label(self):
+        for row in build.read_guide()["fps"]:
+            for bar in ("before", "after"):
+                figures = [int(n) for n in re.findall(r"\d+", row[f"{bar}_label"])]
+                self.assertEqual(row[bar], sum(figures) / len(figures), row)
+
+    def test_the_circle_page_explains_each_mark_beside_its_drawing(self):
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2").split('id="circle"')[1].split("</section>")[0]
+        marks = page.split('<div class="marks">')[1].split(guide["circle"]["examples_title"])[0].split("<svg")[1:]
+        self.assertEqual(len(marks), 2)
+        for block, drawing, mark in zip(marks, ("ring", "dot"), ("needed", "saves")):
+            self.assertIn(f'class="{drawing}"', block)
+            self.assertIn(guide["circle"]["marks"][mark]["title"], block)
+            self.assertIn(guide["circle"]["marks"][mark]["meaning"], block)
+
+    def test_the_outputs_explain_only_the_answers_that_an_entry_has(self):
+        guide = build.read_guide()
+        guide["entries"] = {i: guide["entries"][i] for i in guide["circle"]["examples"]}
+        guide["rated"] = list(guide["entries"].values())
+        guide["sections"] = guide["my_setup"]["groups"] = []
+        for path in guide["paths"]:
+            path["ids"] = []
+        guide.update(fps=[], fps_more=[], start=[], start_more=[])
+        guide["changes"]["updated"] = {}
+        page = build.render(guide, "guide.html.j2").split('<div class="large">')[0]
+        advice = build.render(guide, "llms-advice.md.j2")
+        shown = 0
+        for name, part in guide["circle"]["slices"].items():
+            states = {entry["circle"][name] for entry in guide["entries"].values()}
+            for state, text in part["states"].items():
+                line = f'"{part["title"]}: {text["word"]}": {text["meaning"]}.'
+                self.assertEqual(line in advice, state in states, line)
+                shown += state in states
+            block = page.split(f'<div class="slice at-{name}">')[1].split("</div>")[0]
+            self.assertEqual(set(re.findall(r'class="key (\w+)"', block)), states)
+        self.assertLess(shown, sum(len(part["states"]) for part in guide["circle"]["slices"].values()))
 
     def test_the_pdf_draws_each_percentage_in_the_range_of_its_kind(self):
         guide = build.read_guide()
@@ -287,17 +480,21 @@ class Rendering(unittest.TestCase):
         wiki = build.render_wiki(guide)
         whole = "\n".join(wiki.values())
         for entry in guide["entries"].values():
-            shown = build.labels(entry, guide["tags"])
+            shown = build.labels(entry, guide["labels"])
             card = page.split(f'<article class="card" id="{entry["id"]}">')[1].split("</article>")[0]
-            self.assertEqual(re.findall(r'<span class="tag (\w+)">([^<]+)</span>', card), shown)
-            words = [text for _, text in shown] + ([build.endorsements(entry, guide["kinds"])] if "endorsed" in entry else [])
+            self.assertEqual(re.findall(r'<span class="tag (\w+)">([^<]+)</span>', card), [label for label in shown if label[0] != "needed"])
+            words = [f"{title}: {word}" for title, word in build.circle_words(entry, guide["circle"]["slices"])]
+            words += [text for _, text in shown] + ([build.endorsements(entry, guide["kinds"])] if "endorsed" in entry else [])
             words += [guide["setup"]["label"]] if entry["mine"] else []
             self.assertEqual(card.count('<svg class="mine"'), int(entry["mine"]), entry["id"])
             line = " · ".join(f"*{text}*" for text in words)
             self.assertIn(f"### [{entry['name']}]({entry['url']})\n{line}\n\n", whole)
         css = (ROOT / "templates/guide.css").read_text(encoding="utf-8")
-        for tag, texts in guide["tags"].items():
-            self.assertRegex(css, rf"\.{tag}\b")
+        states = {state for part in guide["circle"]["slices"].values() for state in part["states"]}
+        for state in states:
+            self.assertRegex(css, rf"\.{state}\b")
+        for tag, texts in guide["labels"].items():
+            self.assertRegex(css, r"\.ring\b" if tag == "needed" else rf"\.{tag}\b")
             self.assertIn(f"*{texts['label']}*: {texts['meaning']}", wiki["Home.md"])
             self.assertIn(build.to_html(texts["meaning"]), page)
 
@@ -358,11 +555,21 @@ class Rendering(unittest.TestCase):
         tables = [(section["title"], section["table"]) for section in guide["sections"] if "table" in section]
         self.assertGreater(len(tables), 0)
         for title, table in tables:
-            for row in [table["columns"], *table["rows"]]:
-                self.assertEqual(len(row), len(table["columns"]))
-                self.assertIn("| " + " | ".join(row) + " |\n", wiki[f"{build.file_name(title)}.md"])
+            shown = wiki[f"{build.file_name(title)}.md"]
+            printed = page.split(f"<h3>{table['title']}</h3>")[1].split("</table>")[0]
+            self.assertEqual(len(table["columns"]), 3)
+            self.assertIn("| " + " | ".join(table["columns"]) + " |\n", shown)
             for row in table["rows"]:
-                self.assertIn("<tr>" + "".join(f"<td>{build.to_html(cell)}</td>" for cell in row) + "</tr>", page)
+                line = next(line for line in shown.splitlines() if line.startswith(f"| {row['use']} | "))
+                self.assertTrue(line.endswith(f" | {row['text']} |"), line)
+                cells = printed.split(f"<tr><td>{build.to_html(row['use'])}</td><td>")[1].split("</tr>")[0]
+                self.assertTrue(cells.endswith(f"<td>{build.to_html(row['text'])}</td>"), row["use"])
+                self.assertEqual(re.findall(r'<a href="([^"]+)">([^<]+)</a></span>', cells), [(a["url"], str(build.escape(a["name"]))) for a in row["add"]])
+                self.assertEqual(re.findall(r'<path class="(\w+)"', cells), [state for a in row["add"] for state in a["circle"].values()])
+                self.assertEqual(cells.split("</td>")[0].count("then <a"), len(row["add"]) - 1)
+                for addon in row["add"]:
+                    words = " · ".join(f"*{title}: {word}*" for title, word in build.circle_words(addon, guide["circle"]["slices"]))
+                    self.assertIn(f"[{addon['name']}]({addon['url']})<br>{words}", line)
 
     def test_a_page_that_no_longer_exists_leaves_the_wiki_folder(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -371,6 +578,84 @@ class Rendering(unittest.TestCase):
             build.write_wiki(build.read_guide(), Path(folder))
             self.assertFalse(old.exists())
             self.assertTrue((Path(folder) / "Home.md").is_file())
+
+
+class Pages(unittest.TestCase):
+    TEXT = "Alpha needs [Beta](https://a.org) to draw " + "the lights of each house " * 5 + "and nothing else at the end of the day"
+
+    def test_a_page_with_the_end_of_a_long_text_is_nearly_empty_but_the_two_opening_pages_are_not(self):
+        footer = [0.04] * 10
+        full, short = ("a" * 40, [0.9] * 20 + [0.3] * 10 + footer), ("b" * 900, [0.9] * 500 + [0.72] * 390 + footer)
+        just_enough, empty = ("c" * 40, [0.9] * 20 + [0.6] * 10 + footer), ("d" * 10, footer)
+        self.assertEqual(pages_tool.thin_pages([short, empty, full, short, just_enough, empty]), [4, 6])
+
+    def cut(self, *pages):
+        """Returns the cut cards of pages given as lists of (line, height)."""
+        read = [("".join(pages_tool.letters(line) for line, _ in page), [y for line, y in page for _ in pages_tool.letters(line)]) for page in pages]
+        return pages_tool.cut_cards(read, [{"id": "alpha", "text": self.TEXT}])
+
+    def test_a_card_is_whole_only_in_one_column_of_one_page(self):
+        lines = re.findall(r".{1,30}(?: |$)", self.TEXT.replace("[", "").replace("](https://a.org)", ""))
+        column = [(line, 500 - 10 * n) for n, line in enumerate(lines)]
+        next_column = [(line, y if n < 4 else y + 200) for n, (line, y) in enumerate(column)]
+        self.assertEqual(self.cut([("Before", 700)], column), [])
+        self.assertEqual(self.cut(column[:4], column[4:]), ["alpha"])
+        self.assertEqual(self.cut(next_column), ["alpha"])
+
+
+class Printing(unittest.TestCase):
+    def print_over_an_old_pdf(self, folder, numbers, circles=0, notes=0):
+        """Prints over an existing PDF with a stand-in for Chrome. Returns the PDF and every state it had while printing."""
+        pdf, seen = Path(folder) / "guide.pdf", []
+        pdf.write_bytes(b"old")
+
+        def chrome(_html, target):
+            """Writes the new PDF where it is asked to, then notes what a reader of the old one sees."""
+            target.write_bytes(b"new")
+            seen.append(pdf.read_bytes())
+
+        with (
+            mock.patch.object(build, "print_pdf", side_effect=chrome),
+            mock.patch.object(build, "page_numbers", side_effect=numbers),
+            mock.patch.object(build, "render", return_value='<a href="status-circle:a">' * circles),
+            mock.patch.object(build, "add_notes", return_value=notes),
+        ):
+            try:
+                build.print_guide({}, Path(folder) / "guide.html", pdf)
+            except RuntimeError:
+                seen.append("refused")
+        return pdf, seen
+
+    def test_an_open_pdf_is_never_deleted_and_gets_the_new_content_at_the_end(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with mock.patch.object(Path, "unlink", side_effect=AssertionError("deleted")), mock.patch("os.replace", side_effect=AssertionError("replaced")):
+                pdf, seen = self.print_over_an_old_pdf(folder, [{"a": 1}, {"a": 1}])
+            self.assertEqual((seen, pdf.read_bytes()), ([b"old", b"old"], b"new"))
+
+    def test_a_print_that_fails_leaves_the_previous_pdf(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pdf, seen = self.print_over_an_old_pdf(folder, [{"a": 1}, {"a": 2}])
+            self.assertEqual((seen, pdf.read_bytes()), ([b"old", b"old", "refused"], b"old"))
+
+    def test_a_pdf_where_a_status_circle_has_no_note_is_refused(self):
+        numbers = [{"a": 1}, {"a": 1}]
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(self.print_over_an_old_pdf(folder, list(numbers), circles=3, notes=3)[1], [b"old", b"old"])
+            self.assertEqual(self.print_over_an_old_pdf(folder, list(numbers), circles=3, notes=2)[1], [b"old", b"old", "refused"])
+
+    def test_the_link_of_a_status_circle_becomes_a_hidden_note_and_the_other_links_stay(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pdf, writer = Path(folder) / "guide.pdf", PdfWriter()
+            for address in ("https://example.org/", "status-circle:Goat%27s%20Helper%0AStability%3A%20no%20crash%0ASource%3A%20public"):
+                writer.add_blank_page(200, 100)
+                writer.add_annotation(len(writer.pages) - 1, Link(rect=(10, 20, 30, 40), url=address))
+            writer.write(pdf)
+            self.assertEqual(build.add_notes(pdf), 1)
+            link, note = (page["/Annots"][0].get_object() for page in PdfReader(pdf).pages)
+        self.assertEqual((link["/Subtype"], link["/A"]["/URI"]), ("/Link", "https://example.org/"))
+        self.assertEqual((note["/Subtype"], note["/T"], note["/Contents"]), ("/Circle", "Goat's Helper", "Stability: no crash\nSource: public"))
+        self.assertEqual((note["/F"], [int(n) for n in note["/Rect"]]), (2, [10, 20, 30, 40]))
+        self.assertNotIn("/A", note)
 
 
 class NexusPage(unittest.TestCase):
@@ -422,12 +707,28 @@ class NexusPage(unittest.TestCase):
         self.assertEqual(set(guide["nexus"]["not_mods"]) - known, set())
 
     def test_each_link_outside_the_skyrim_mods_is_a_requirement_or_a_known_page(self):
-        """A mod linked by hand in a text must also be in names.yaml, or the requirements would miss it."""
-        pages = re.compile(r"patreon\.com/|reddit\.com/|raw\.githubusercontent\.com/|slp-community\.github\.io/|/profile/|/users/")
+        """A mod linked by hand in a text must also be in names.yaml, or the requirements would miss it.
+
+        The documentation of a tool or of Windows is a source, not a requirement.
+
+        A line of public code is linked at a full commit, because a branch moves and its line numbers with it.
+        """
+        pages = re.compile(r"patreon\.com/|reddit\.com/|raw\.githubusercontent\.com/|slp-community\.github\.io/|/profile/|/users/"
+                           r"|github\.com/[^/]+/[^/]+/(blob/[0-9a-f]{40}/|wiki(/|$)|(pull|issues)/\d+$|releases$)|tes5edit\.github\.io/docs/"
+                           r"|//(learn|support)\.microsoft\.com/|//(www|developer)\.nvidia\.com/|//www\.amd\.com/|//gpuopen\.com/|//enbdev\.com/"
+                           r"|//store\.steampowered\.com/|docs\.atlasos\.net/|romexsoftware\.com/|code\.claude\.com/docs/")
         guide = build.read_guide()
         known = {item["url"] for item in [*guide["entries"].values(), *guide["names"]]}
-        missed = [url for url in guide_data.other_links(guide) if url not in known and not pages.search(url)]
+        missed = [url for url in guide_data.other_links(guide) if url.split("?tab=")[0] not in known and not pages.search(url)]
         self.assertEqual(missed, [])
+
+    def test_a_link_to_a_source_counts_the_mod_without_naming_it(self):
+        page = guide_data.NEXUS_MOD.format(123)
+        guide = guide_data.load()
+        guide["advice"] = [f"[Some Mod]({page}) is [twice as fast]({page}?tab=posts&comment_id=5)."]
+        self.assertEqual(guide_data.nexus_ids(guide)[123], ["Some Mod"])
+        guide["advice"] = [f"It's [twice as fast]({page}?tab=description)."]
+        self.assertEqual(guide_data.nexus_ids(guide)[123], [])
 
     def test_no_link_goes_to_a_single_version(self):
         """A post or a release about one version is out of date at the next one."""
@@ -444,9 +745,11 @@ class NexusPage(unittest.TestCase):
 
     def test_the_live_list_is_read_to_its_end_and_a_short_answer_is_refused(self):
         def node(i, external=False):
+            """Returns a requirement as Nexus gives it; an external one has an address and no page on Nexus."""
             return {"modId": str(i), "modName": f"M{i}", "url": "https://x.org" if external else "", "externalRequirement": external}
 
         def answers(total, *pages):
+            """Returns one answer of Nexus for each page of requirements, all with the same total."""
             found = [{"totalCount": total, "nodes": page} for page in pages]
             return [{"legacyModsByDomain": {"nodes": [{"modRequirements": {"nexusRequirements": a}}]}} for a in found]
 
@@ -490,6 +793,65 @@ class AgentFiles(unittest.TestCase):
             self.assertIn(f'<a href="{address}">{name}</a>', page)
             self.assertIn(f"[{name}]({address})", wiki)
 
+    def test_the_first_page_after_the_cover_and_the_wiki_home_say_how_the_guide_relates_to_ai(self):
+        """The PDF page holds this text and nothing else, so that a reader who objects to AI sees it before the rest."""
+        guide = build.read_guide()
+        lines = [str(build.to_html(line)) for line in guide["ai_note"]]
+        self.assertGreater(len(lines), 0)
+        first = build.render(guide, "guide.html.j2").split("<main>")[1].split("</section>")[0]
+        self.assertRegex(first, r'^\s*<section class="sheet" id="about-ai">')
+        self.assertEqual(re.findall(r"<p>(.*?)</p>", first), lines)
+        self.assertEqual(re.sub(r"<(h2|p)>.*?</\1>|<section[^>]*>", "", first).strip(), "")
+        home = build.render_wiki(guide)["Home.md"]
+        self.assertLess(home.index(guide["ai_note"][-1]), home.index(guide["intro"][0]))
+
+    def test_the_pdf_and_the_wiki_home_say_why_these_are_notes(self):
+        guide = build.read_guide()
+        self.assertGreater(len(guide["no_guide"]["text"]), 3)
+        page = build.render(guide, "guide.html.j2").split('id="no-guide">')[1].split("</section>")[0]
+        self.assertEqual(re.findall(r"<p>(.*?)</p>", page), [str(build.to_html(line)) for line in guide["no_guide"]["text"]])
+        home = build.render_wiki(guide)["Home.md"]
+        places = [home.index(line) for line in [guide["ai_note"][-1], *guide["no_guide"]["text"], guide["intro"][0]]]
+        self.assertEqual(places, sorted(places))
+
+    def test_the_pdf_the_wiki_and_the_whole_guide_give_the_whole_explanation_after_the_list_of_removed_mods(self):
+        guide = build.read_guide()
+        explanation = guide["explanation"]
+        lines = [*explanation["before"], *explanation["examples"], *explanation["after"]]
+        self.assertGreater(len(lines), 5)
+        wiki = build.render_wiki(guide)[f"{build.file_name(guide['retired_title'])}.md"]
+        outputs = {"pdf": (build.render(guide, "guide.html.j2"), build.to_html), "wiki": (wiki, str), "whole guide": (build.render_llms(guide)["llms-full.txt"], str)}
+        for name, (text, written) in outputs.items():
+            with self.subTest(name):
+                places = [text.rindex(str(written(line))) for line in [guide["retired"][-1]["reason"], *lines]]
+                self.assertEqual(places, sorted(places))
+
+    def test_the_pdf_the_wiki_and_the_whole_guide_give_each_considered_mod_with_its_reason(self):
+        guide = build.read_guide()
+        wiki = build.render_wiki(guide)[f"{build.file_name(guide['considered_title'])}.md"]
+        page, whole = build.render(guide, "guide.html.j2"), build.render_llms(guide)["llms-full.txt"]
+        self.assertGreater(len(guide["considered"]), 0)
+        for text in [guide["considered_note"], *(item[key] for item in guide["considered"] for key in ("name", "reason"))]:
+            self.assertIn(str(build.to_html(text)), page)
+            self.assertIn(text, wiki)
+            self.assertIn(text, whole)
+
+    def test_no_considered_mod_has_an_entry_in_the_guide(self):
+        guide = build.read_guide()
+        names = {entry["name"] for entry in guide["entries"].values()}
+        for item in guide["considered"]:
+            self.assertNotIn(re.sub(r"\[(.+?)\]\(.+?\)", r"\1", item["name"]), names)
+
+    def test_the_pdf_the_wiki_and_the_whole_guide_give_the_general_advice(self):
+        guide = build.read_guide()
+        wiki = build.render_wiki(guide)[f"{build.file_name(guide['advice_title'])}.md"]
+        page, whole = build.render(guide, "guide.html.j2"), build.render_llms(guide)["llms-full.txt"]
+        self.assertGreater(len(guide["advice"]), 0)
+        for item in guide["advice"]:
+            self.assertIn(str(build.to_html(item["text"])), page)
+            self.assertIn(item["text"], wiki)
+            self.assertIn(item["text"], whole)
+
     def test_the_whole_guide_holds_every_entry_and_incompatibility(self):
         guide = build.read_guide()
         whole = build.render_llms(guide)["llms-full.txt"]
@@ -499,19 +861,26 @@ class AgentFiles(unittest.TestCase):
 
 class Changes(unittest.TestCase):
     def sample(self, updated):
-        """Marks a guide of three entries, of which a and b were published, with one old and one new incompatibility."""
+        """Marks a guide of three entries, of which a and b were published, with an old and a new add-on, and an old, a new and a merged incompatibility."""
         guide = {
             "entries": {i: {"id": i} for i in ("a", "b", "c")},
-            "conflicts": [{"mods": "a + b"}, {"mods": "a + c"}],
+            "addons": {"old": {"mod": 11}, "new": {"mod": 12}},
+            "conflicts": [{"mods": "a + b"}, {"mods": "a + c"}, {"mods": "a, b or d", "merges": ["a + d", "b + d"]}],
             "changes": {"updated": updated},
         }
-        build.add_changes(guide, {"a", "b", "gone"}, {"a + b"})
+        build.add_changes(guide, {"a", "b", "gone"}, {"a + b", "a + d", "b + d"}, {11})
         return guide
 
     def test_an_entry_is_new_updated_or_unmarked(self):
         guide = self.sample({"b": "text"})
         self.assertEqual({i: e.get("mark") for i, e in guide["entries"].items()}, {"a": None, "b": "Updated", "c": "New"})
         self.assertEqual(guide["changes"]["conflicts"], [{"mods": "a + c"}])
+        self.assertEqual({i: addon.get("mark") for i, addon in guide["addons"].items()}, {"old": None, "new": "New"})
+
+    def test_the_published_mods_are_those_of_the_entries_and_tables_but_not_the_ones_left_out(self):
+        """Version 2.1 links Optimised Scripts for OBIS in a table, and has Art Object Leak Fix nowhere. 2.2 has addons.yaml, and leaves out Door Preloader."""
+        self.assertEqual({123047, 203286} & build.published_mods("2.1"), {123047})
+        self.assertEqual({204127, 198717} & build.published_mods("2.2"), {204127})
 
     def test_a_sentence_about_an_entry_that_no_card_can_mark_is_refused(self):
         for wrong in ("c", "gone", "unknown"):
@@ -522,17 +891,92 @@ class Changes(unittest.TestCase):
         with self.assertRaisesRegex(guide_data.GuideError, "0.0-none"):
             build.published_data("0.0-none", "mods.yaml")
 
+    def test_the_pages_about_ai_the_contents_the_notes_and_the_changes_come_first(self):
+        page = build.render(build.read_guide(), "guide.html.j2")
+        self.assertEqual(re.findall(r'<section class="sheet"(?: id="([^"]+)")?>', page)[:4], ["about-ai", "contents", "no-guide", "changes"])
+
+    def test_the_page_about_the_setup_links_each_marked_card_once(self):
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2").split('<section class="sheet" id="my-setup">')[1].split("</section>")[0]
+        linked = re.findall(r'href="#([^"]+)"', page)
+        self.assertEqual(sorted(linked), sorted(i for i, entry in guide["entries"].items() if entry["mine"]))
+
+    def test_the_page_about_the_setup_names_no_entry_that_is_not_active(self):
+        """Looks at the words of each link, because every known name gets one when the page is built."""
+        guide = build.read_guide()
+        page = build.render(guide, "guide.html.j2").split('<section class="sheet" id="my-setup">')[1].split("</section>")[0]
+        shown = {html.unescape(words) for words in re.findall(r"<a [^>]*>(.*?)</a>", page)}
+        inactive = {name for entry in guide["entries"].values() if not entry["mine"] for name in (entry["name"], *entry.get("short", ()))}
+        self.assertIn("SPS", shown)
+        self.assertEqual(shown & inactive, set())
+
+    def contents(self, page):
+        """Returns the (id, title, page number) rows of the page of contents, in its order."""
+        return re.findall(r'<a class="row" href="#([^"]+)"><b>(.+?)</b><span class="number">(.*?)</span>', page)
+
+    def test_the_contents_list_every_part_with_its_title_in_the_order_of_the_guide(self):
+        page = build.render(build.read_guide(), "guide.html.j2")
+        parts = [part for part in re.split(r'<(?:section|div)(?=[^>]* id=")', page) if "<h2>" in part]
+        shown = [(re.search(r' id="([^"]+)"', part)[1], re.search(r"<h2>(.+?)</h2>", part)[1]) for part in parts]
+        self.assertEqual(page.count("<h2>"), len(shown))
+        listed = [row[:2] for row in self.contents(page)]
+        self.assertEqual(listed, [part for part in shown if part[0] != "contents"])
+
+    def test_the_contents_show_the_page_where_each_part_was_printed(self):
+        guide = build.read_guide()
+        numbers = {row[0]: n for n, row in enumerate(self.contents(build.render(guide, "guide.html.j2")), 40)}
+        rows = self.contents(build.render({**guide, "page_numbers": numbers}, "guide.html.j2"))
+        self.assertEqual({row[0]: row[2] for row in rows}, {name: str(n) for name, n in numbers.items()})
+
     def test_the_page_of_changes_names_exactly_the_marked_cards(self):
         guide = build.read_guide()
         page = build.render(guide, "guide.html.j2")
         changes = page.split('<section class="sheet" id="changes">')[1].split("</section>")[0]
         marked = {"New": set(), "Updated": set()}
-        for card_id, mark in re.findall(r'<article class="card" id="([^"]+)">\s*<h3><span class="mark">(\w+)</span>', page):
+        for card_id, mark in re.findall(r'<article class="card" id="([^"]+)">\s*<h3>\s*<a class="answers".*?</svg>\s*</a>\s*<span class="mark">(\w+)</span>', page):
             marked[mark].add(card_id)
+        rows = set(re.findall(r'<div class="addon" id="([^"]+)">\s*<a class="answers".*?</svg>\s*</a>\s*<span><span class="mark">New</span>', page))
+        self.assertLess({"missives-timer", "skyclimb-nl", "skee-leak"}, rows)
+        self.assertNotIn("obis-scripts", rows)
+        marked["New"] |= rows
         self.assertEqual(marked["Updated"], set(guide["changes"]["updated"]))
         self.assertEqual(marked["New"] | marked["Updated"], set(re.findall(r'href="#([^"]+)"', changes)))
         for conflict in guide["changes"]["conflicts"]:
             self.assertIn(str(build.to_html(conflict["effect"])), changes)
+
+    def change_sections(self, guide):
+        """Returns {heading: HTML} for the sections of the page of changes, in the order of the page."""
+        page = build.render(guide, "guide.html.j2")
+        changes = page.split('<section class="sheet" id="changes">')[1].split("</section>")[0]
+        parts = re.split(r"<h3>(.+?)</h3>", changes)
+        return dict(zip(parts[1::2], parts[2::2]))
+
+    def test_the_page_of_changes_has_a_section_for_what_is_added_updated_and_removed(self):
+        guide = build.read_guide()
+        new, old = list(guide["entries"].values())[:2]
+        new["mark"] = "New"
+        guide["changes"].update(general={"added": ["A page."], "updated": ["A label."], "removed": ["A reason."]}, updated={old["id"]: "A risk."}, removed=["A mod."])
+        shown = self.change_sections(guide)
+        self.assertEqual(list(shown), ["Added", "Updated", "Removed"])
+        for heading, texts in {"Added": ["A page.", new["name"]], "Updated": ["A label.", "A risk."], "Removed": ["A reason.", "A mod."]}.items():
+            for text in texts:
+                self.assertEqual([name for name, html in shown.items() if str(build.escape(text)) in html], [heading])
+
+    def test_a_section_of_changes_without_content_has_no_heading(self):
+        guide = build.read_guide()
+        guide["changes"].update(general={"added": [], "updated": [], "removed": ["Gone."]}, updated={}, removed=[], conflicts=[])
+        for entry in guide["rated"]:
+            entry.pop("mark", None)
+        self.assertEqual(list(self.change_sections(guide)), ["Removed"])
+
+    def test_the_list_of_new_mods_only_shows_when_there_is_one(self):
+        guide = build.read_guide()
+        sentence = str(build.escape(guide["changes"]["new_text"]))
+        for entry in guide["rated"]:
+            entry.pop("mark", None)
+        self.assertNotIn(sentence, build.render(guide, "guide.html.j2"))
+        next(iter(guide["entries"].values()))["mark"] = "New"
+        self.assertIn(sentence, build.render(guide, "guide.html.j2"))
 
 
 class Wording(unittest.TestCase):
@@ -550,8 +994,10 @@ class Wording(unittest.TestCase):
             self.assertRegex(text, self.REFUSED)
 
     def test_the_texts_the_player_reads_have_no_refused_wording(self):
-        """Reads the guide and the texts of the Nexus page in the form the player gets."""
+        """Reads the guide and the texts of the Nexus page in the form the player gets, without the two pages in the author's own words."""
         guide = build.read_guide()
+        guide["no_guide"] = {"title": "", "text": []}
+        guide["explanation"] = {"title": "", "before": [], "examples": [], "after": []}
         texts = {name: build.render(guide, name) for name in ("nexus-page.bbcode.j2", "guide.html.j2")}
         texts.update(guide["nexus"])
         del texts["not_mods"]
@@ -561,6 +1007,19 @@ class Wording(unittest.TestCase):
         self.assertGreater(len(texts), 3)
         for name, text in texts.items():
             self.assertEqual(self.REFUSED.findall(text), [], name)
+
+    # Guides by other authors, and the word as the kind of an entry.
+    OTHER_GUIDES = re.compile(r"DXVK guide|CAO 64 guide|setup guide|guide (?:of RHI|for Skyrim|to choosing|to follow)|\bThis guide makes the game draw|a setting, a guide, models|call this (?:document )?a (?:performance )?guide anymore|isn't any other guide")
+
+    def test_no_text_calls_these_notes_a_guide(self):
+        """Reads every output without its link addresses. The page "Performance notes" names the word to refuse it."""
+        guide = build.read_guide()
+        texts = {"pdf": build.render(guide, "guide.html.j2").split("</style>")[1], "nexus": build.render(guide, "nexus-page.bbcode.j2")}
+        texts.update({"summary": guide["nexus"]["summary"], "note": guide["nexus"]["requirement_note"]}, **build.render_wiki(guide), **build.render_llms(guide))
+        texts["footer"] = (ROOT / "templates/guide.css").read_text(encoding="utf-8").split("content: ")[1].split(";")[0]
+        for name, text in texts.items():
+            plain = self.OTHER_GUIDES.sub("", re.sub(r"<[^>]*>|\]\([^)]*\)|\[/?url[^\]]*\]", "", html.unescape(text)))
+            self.assertEqual(re.findall(r".{0,40}\bguides?\b.{0,40}", plain, re.I), [], name)
 
     VERBS = (
         r"(?:add|avoid|back up|check|choose|combine|compare|connect|copy|delete|do not|don't|expect|go back|install|keep|leave|load|pick|put|read"
@@ -608,12 +1067,14 @@ class Wording(unittest.TestCase):
         """Reads each text of the guide with its links, so that a mod whose name starts with a verb is no order."""
         guide = build.read_guide()
         texts = [entry[key] for entry in guide["entries"].values() for key in build.LINKED_ENTRY_KEYS if key in entry]
-        texts += [*guide["changes"]["updated"].values(), *guide["changes"]["general"], *guide["intro"], *guide["modders"]]
-        texts += [tag["meaning"] for tag in guide["tags"].values()] + [conflict["effect"] for conflict in guide["conflicts"]]
+        texts += [*guide["changes"]["updated"].values(), *[line for lines in guide["changes"]["general"].values() for line in lines], *[text for part in guide["contents"] for text in part["texts"].values()], *guide["ai_note"], *guide["intro"], *guide["modders"]]
+        texts += [text["meaning"] for part in guide["circle"]["slices"].values() for text in part["states"].values()]
+        texts += [guide["circle"]["intro"]] + [label["meaning"] for label in guide["labels"].values()] + [conflict["effect"] for conflict in guide["conflicts"]]
         texts += [path[key] for path in guide["paths"] for key in ("title", "hint") if key in path]
         texts += [text for section in guide["sections"] for text in [section["summary"], *section["text"]]]
-        texts += [cell for section in guide["sections"] if "table" in section for row in section["table"]["rows"] for cell in row]
-        texts += [item["text"] for item in [*guide["assistant"], *guide["files"]]]
+        texts += [cell for section in guide["sections"] if "table" in section for row in section["table"]["rows"] for cell in (row["use"], row["text"])]
+        texts += [item["text"] for item in [*guide["advice"], *guide["assistant"], *guide["files"]]]
+        texts += [*guide["my_setup"]["intro"], *[group["text"] for group in guide["my_setup"]["groups"]]]
         self.assertGreater(len(texts), 300)
         self.assertEqual([sentence for text in texts for sentence in self.orders(text)], [])
 
@@ -721,6 +1182,83 @@ class Settings(unittest.TestCase):
         [text] = [file["text"] for file in guide_data.load()["files"] if file["name"] == "SSEDisplayTweaks.ini"]
         for key in expected:
             self.assertIn(key, text)
+
+    def test_the_example_for_fps_stabilizer_has_ten_full_levels_and_the_announced_target(self):
+        parser = configparser.ConfigParser(delimiters=("=",), inline_comment_prefixes=("#",), allow_no_value=True)
+        parser.read_string((ROOT / "settings/SKSE/Plugins/SSEFpsStabilizer.ini").read_text(encoding="utf-8"))
+        levels = [dict(parser[f"Level{number}"]) for number in range(10)]
+        self.assertGreater(len(levels[0]), 0)
+        for level in levels:
+            self.assertEqual(set(level), set(levels[0]))
+            self.assertTrue(all(float(value) > 0 for value in level.values()))
+        [text] = [file["text"] for file in guide_data.load()["files"] if file["name"] == "SSEFpsStabilizer.ini"]
+        self.assertIn(f"{parser['Settings']['TargetFps']} FPS (TargetFps)", text)
+
+
+def plugin_bytes(masters=("Skyrim.esm",), records=()):
+    """Returns the bytes of a small plugin, whose records are all in one group."""
+    fields = b"".join(b"MAST" + struct.pack("<H", len(name) + 1) + name.encode() + b"\0" for name in masters)
+    body = b"".join(kind + struct.pack("<III", len(data), flag, form) + bytes(8) + data for kind, flag, form, data in records)
+    group = b"GRUP" + struct.pack("<I", 24 + len(body)) + b"CELL" + bytes(12) + body
+    return b"TES4" + struct.pack("<III", len(fields), 0, 0) + bytes(8) + fields + (group if records else b"")
+
+
+FAULTY = """<00:00:01.000> [Skyrim.esm] Processing completed
+    FULL - Name -> <Error: No strings file for lstring ID 000020E6>
+    NAME - Base -> [00FFFFF1] <Error: Could not be resolved>
+  Above errors were found in: REFR - Placed Object [0500083C] (places [00FFFFF1] <Error: Could not be resolved> in GRUP Cell)
+  Above errors were found in: GRUP Top "WRLD"
+    XLKR - Link -> Found a NULL reference, expected: REFR
+    XOWN - Owner -> Found a STAT reference, expected: FACT "<Error: No strings file for lstring ID 000020E6>"
+  Above errors were found in: ACHR - Placed NPC [0500083D]
+<00:00:02.000> All Done."""
+
+
+class Plugins(unittest.TestCase):
+    """What the tool says of a plugin, with the answers of xEdit written by hand."""
+
+    def verdict(self, data, output="All Done.", others=("Skyrim.esm",)):
+        """Returns the verdict on a plugin that is alone with the other files in its folder."""
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "Mine.esp").write_bytes(data)
+            for name in others:
+                (Path(folder) / name).write_bytes(b"")
+            with mock.patch.object(plugins.subprocess, "run", return_value=mock.Mock(stdout=output.encode("cp1252"), returncode=3)):
+                return plugins.check("xedit", Path(folder), "Mine.esp")
+
+    def test_a_plugin_without_an_error_is_clean(self):
+        self.assertEqual(self.verdict(plugin_bytes(records=[(b"REFR", 0, 0x01000801, b"abc")])), ("clean", []))
+
+    def test_a_reference_to_nothing_is_an_error_and_an_empty_one_is_a_note(self):
+        verdict, lines = self.verdict(plugin_bytes(records=[(b"REFR", 0, 0x01000801, b"")]), FAULTY)
+        self.assertEqual(verdict, "errors")
+        self.assertEqual(lines, [
+            "NAME - Base -> [00FFFFF1] <Error: Could not be resolved>   in REFR - Placed Object [0500083C]",
+            'XOWN - Owner -> Found a STAT reference, expected: FACT "<Error: No strings file for lstring ID 000020E6>"   in ACHR - Placed NPC [0500083D]',
+            "note: XLKR - Link -> Found a NULL reference, expected: REFR   in ACHR - Placed NPC [0500083D]",
+        ])
+
+    def test_a_deleted_navigation_mesh_counts_only_when_it_comes_from_a_master(self):
+        for form, expected in ((0x000A1234, ("errors", ["deleted navigation mesh 000A1234"])), (0x01000801, ("clean", []))):
+            with self.subTest(form=form):
+                self.assertEqual(self.verdict(plugin_bytes(records=[(b"CELL", 0, 0x3C, b"x"), (b"NAVM", 0x20, form, b"")])), expected)
+
+    def test_a_check_that_did_not_finish_is_never_clean(self):
+        record = [(b"REFR", 0, 0x01000801, b"abc")]
+        for data, output, others, reason in (
+            (plugin_bytes(records=record), "Loading file\r\nUnexpected Error\r\n", ("Skyrim.esm",),
+             "xEdit stopped before the end, with the exit code 3. Its last line: Unexpected Error"),
+            (plugin_bytes(records=record), "", ("Skyrim.esm",),
+             "xEdit stopped before the end, with the exit code 3. Its last line: nothing"),
+            (plugin_bytes(records=record),
+             "      FormID -> Access violation at address 00000000009AC1A1 in module 'SSEDump64.exe'.\r\n<00:00:00.040> All Done.\r\n",
+             ("Skyrim.esm",), "xEdit crashed on a record"),
+            (plugin_bytes(records=record), "All Done.", (), "missing in the folder: Skyrim.esm"),
+            (plugin_bytes(records=record)[:-1], "All Done.", ("Skyrim.esm",), "the file is cut"),
+            (b"<html>", "All Done.", ("Skyrim.esm",), "this isn't a plugin"),
+        ):
+            with self.subTest(reason):
+                self.assertEqual(self.verdict(data, output, others), ("not checked", [reason]))
 
 
 if __name__ == "__main__":

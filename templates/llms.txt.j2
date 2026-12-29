@@ -1,16 +1,18 @@
 # {{ title }}
 
-> A performance guide for Skyrim Special Edition, Anniversary Edition and VR: the mods, tools and settings that raise the frame rate, remove stutters and shorten loading, with their requirements and incompatibilities.
+> Performance notes for Skyrim Special Edition, Anniversary Edition and VR: the mods, tools and settings that raise the frame rate, remove stutters, and shorten loading and other waiting, with their requirements and incompatibilities.
 
-Version {{ version }}, {{ date }}, by DaydreamingDay. The guide is also a PDF, in the [download]({{ repository }}/releases/latest) with the settings files, and on [Nexus Mods]({{ nexus_page }}).
+Version {{ version }}, {{ date }}, by DaydreamingDay. The notes are also a PDF, in the [download]({{ repository }}/releases/latest) with the settings files, and on [Nexus Mods]({{ nexus_page }}).
 
 {% include "llms-advice.md.j2" %}
 
-## Guide
+## Notes
 
-- [The whole guide in one file]({{ raw_repository }}/main/llms-full.txt)
+- [All the notes in one file]({{ raw_repository }}/main/llms-full.txt)
 - [Quick start]({{ raw_page("Quick start") }}): the mods for each problem.
+- [{{ advice_title }}]({{ raw_page(advice_title) }}): what is true of every mod.
 - [{{ conflicts_title }}]({{ raw_page(conflicts_title) }}): the mods that can't be used together, and which one to keep.
+- [{{ my_setup.title }}]({{ raw_page(my_setup.title) }}): the mods of the notes that the author uses, and how they are combined.
 {% for section in sections %}
 - [{{ section.title }}]({{ raw_page(section.title) }}): {{ section.summary }}
 {% endfor %}
@@ -20,4 +22,5 @@ Version {{ version }}, {{ date }}, by DaydreamingDay. The guide is also a PDF, i
 
 - [{{ assistant_title }}]({{ raw_page(assistant_title) }}): what the player reads about you.
 - [{{ modders_title }}]({{ raw_page(modders_title) }}): advice for mod authors.
-- [{{ retired_title }}]({{ raw_page(retired_title) }}): the mods that left the guide, with the reasons.
+- [{{ considered_title }}]({{ raw_page(considered_title) }}): the mods that were left out, and why.
+- [{{ retired_title }}]({{ raw_page(retired_title) }}): what was removed from the notes, and why.

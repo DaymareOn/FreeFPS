@@ -10,19 +10,26 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from urllib.parse import unquote
 
 import jinja2
 import yaml
 from markupsafe import Markup, escape
+from pypdf import PdfReader, PdfWriter
+from pypdf.generic import NameObject, NumberObject, TextStringObject
 
 import guide_data
 
 BOLD = re.compile(r"\*\*(.+?)\*\*")
+MOD_NUMBER = re.compile(r"(?:skyrimspecialedition/mods/|\bmod: )(\d+)")
 PDF_TIMEOUT_SECONDS = 60
 SUMMARY_LIMIT = 350
+# The start of the links that the PDF template puts around the status circles. add_notes turns them into notes.
+NOTE_SCHEME = "status-circle:"
+HIDDEN = 2
 FACTS = ("Gain", "Cost", "Backup", "Versions")
 # The texts where a mod name gets a link. Titles of entries and lists are left out: the templates link them.
-LINKED_KEYS = ("intro", "tags", "setup", "dates_note", "tags_note", "range_note", "conflicts", "files", "assistant", "assistant_example", "modders", "retired", "method", "fps_note", "start_note")
+LINKED_KEYS = ("intro", "labels", "setup", "dates_note", "tags_note", "range_note", "advice", "conflicts", "files", "assistant", "assistant_example", "modders", "explanation", "retired", "considered", "considered_note", "method", "gains_note", "fps_note", "start_note")
 LINKED_ENTRY_KEYS = ("text", "gain", "cost", "backup", "versions")
 
 
@@ -33,13 +40,18 @@ def to_html(text):
     return Markup(BOLD.sub(r"<strong>\1</strong>", text))
 
 
+def plain(text):
+    """Returns a data text with the words of its links and without their addresses."""
+    return guide_data.LINK.sub(r"\1", text)
+
+
 def facts(entry):
     """Returns the (label, value) pairs to show under an entry, without the ones it does not have."""
     return [(label, entry[label.lower()]) for label in FACTS if label.lower() in entry]
 
 
 def month_name(month):
-    """Returns a month such as 2026-01 in words."""
+    """Returns the words for a month written as a year, a hyphen and a number."""
     year, number = month.split("-")
     return f"{calendar.month_name[int(number)]} {year}"
 
@@ -49,9 +61,12 @@ def percent(share):
     return f"{share:.1f}%"
 
 
-def labels(entry, tags):
-    """Returns the (tag id, text) pairs to show for an entry, then its months under the id "month"."""
-    shown = [(tag, tags[tag]["label"]) for tag in entry["tags"]]
+def labels(entry, texts):
+    """Returns the (tag id, text) pairs to show for an entry, then its months under the id "month".
+
+    Only the tags that have a label in the texts are shown, because the circle says the others.
+    """
+    shown = [(tag, texts[tag]["label"]) for tag in entry["tags"] if tag in texts]
     if "released" in entry:
         updated = f", updated {month_name(entry['updated'])}" if "updated" in entry else ""
         shown.append(("month", month_name(entry["released"]) + updated))
@@ -64,6 +79,37 @@ def endorsements(entry, kinds):
     return f"{percent(entry['endorsed'])} endorsed ({kinds[entry['kind']]}: {low} to {high}, median {median})"
 
 
+def circle_words(entry, slices):
+    """Returns the (title, short answer) pairs of the circle of an entry, for the outputs that cannot draw it."""
+    return [(part["title"], part["states"][entry["circle"][name]]["word"]) for name, part in slices.items()]
+
+
+def shown_states(entries, name=None):
+    """Returns the states that at least one entry has, in one slice or in any of them."""
+    return {state for entry in entries for slice_name, state in entry["circle"].items() if name in (None, slice_name)}
+
+
+def columns(sections, count):
+    """Shares the entries of all sections between the columns of the summary page, in the order of the guide.
+
+    A section title takes the room of two entries. A section that doesn't fit is cut, and its title is repeated in the
+    next column. The last column takes everything that is left. Returns a list of {"title", "entries"} for each column.
+    """
+    room = -(-sum(len(section["entries"]) + 2 for section in sections) // count) + 1
+    result, used = [[]], 0
+    for section in sections:
+        rows = section["entries"]
+        while rows:
+            if used + 4 > room and len(result) < count:
+                result.append([])
+                used = 0
+            take = len(rows) if len(result) == count else room - used - 2
+            result[-1].append({"title": section["title"], "entries": rows[:take]})
+            used += len(rows[:take]) + 2
+            rows = rows[take:]
+    return result
+
+
 def published_data(version, file):
     """Returns the data of a guide file as it was in a published version, read from the git tag of that version."""
     shown = subprocess.run(["git", "show", f"{version}:guide/{file}"], cwd=guide_data.ROOT, capture_output=True)
@@ -72,11 +118,27 @@ def published_data(version, file):
     return yaml.safe_load(shown.stdout.decode("utf-8"))
 
 
-def add_changes(guide, old_ids, old_conflicts):
+def published_mods(version):
+    """Returns the numbers of the Skyrim mods that the entries and the tables of a published version name or link.
+
+    A mod that was only in the list "Considered but not included" isn't among them. A version without addons.yaml
+    links the add-on mods in its tables. Raises GuideError when the version cannot be read.
+    """
+    tables = [section["table"] for section in published_data(version, "guide.yaml")["sections"] if "table" in section]
+    data = [published_data(version, "mods.yaml"), tables]
+    listed = subprocess.run(["git", "ls-tree", "--name-only", version, "guide/addons.yaml"], cwd=guide_data.ROOT, capture_output=True, check=True)
+    if listed.stdout.strip():
+        data.append(published_data(version, "addons.yaml"))
+    return {int(number) for number in MOD_NUMBER.findall(yaml.safe_dump(data))}
+
+
+def add_changes(guide, old_ids, old_conflicts, old_mods):
     """Marks what changed since the published version, for the PDF.
 
     An entry whose id is not in old_ids gets the mark "New", and one with a sentence in changes["updated"] gets
-    "Updated". changes["conflicts"] receives the incompatibilities whose pair of mods is not in old_conflicts.
+    "Updated". An add-on whose mod number is not in old_mods gets "New" too.
+    changes["conflicts"] receives the incompatibilities whose mods are not in old_conflicts. A row that joins rows
+    of the published version names them in "merges", and is not new.
     Raises GuideError for a sentence about an entry that is new or does not exist, because no card could show it.
     """
     changes = guide["changes"]
@@ -89,7 +151,10 @@ def add_changes(guide, old_ids, old_conflicts):
             entry["mark"] = "New"
         elif entry["id"] in updated:
             entry["mark"] = "Updated"
-    changes["conflicts"] = [c for c in guide["conflicts"] if c["mods"] not in old_conflicts]
+    for addon in guide["addons"].values():
+        if addon["mod"] not in old_mods:
+            addon["mark"] = "New"
+    changes["conflicts"] = [c for c in guide["conflicts"] if old_conflicts.isdisjoint([c["mods"], *c.get("merges", [])])]
 
 
 def read_guide():
@@ -100,8 +165,9 @@ def read_guide():
     since = guide["changes"]["since"]
     old_sections = published_data(since, "mods.yaml")["sections"]
     old_ids = {item["id"] for items in old_sections.values() for item in items}
-    add_changes(guide, old_ids, {conflict["mods"] for conflict in published_data(since, "guide.yaml")["conflicts"]})
+    add_changes(guide, old_ids, {conflict["mods"] for conflict in published_data(since, "guide.yaml")["conflicts"]}, published_mods(since))
     link_texts(guide)
+    guide["page_numbers"] = {}
     return guide
 
 
@@ -109,9 +175,14 @@ def link_texts(guide):
     """Puts a link on each mod name of the displayed texts, in place."""
     urls = guide_data.name_urls(guide)
     pattern = guide_data.name_pattern(urls)
-    targets = [(guide, LINKED_KEYS), (guide["changes"], ("general", "updated", "conflicts"))]
-    targets += [(section, ("summary", "text", "table")) for section in guide["sections"]]
+    targets = [(guide, LINKED_KEYS), (guide["changes"], ("general", "updated", "removed", "conflicts"))]
+    tables = [section["table"] for section in guide["sections"] if "table" in section]
+    targets += [(section, ("summary", "text")) for section in guide["sections"]]
+    targets += [(table, ("text",)) for table in tables]
+    targets += [(row, ("use", "text")) for table in tables for row in table["rows"]]
     targets += [(path, ("hint",)) for path in guide["paths"]]
+    targets += [(row, ("where",)) for row in guide["fps"]]
+    targets += [(part, ("intro", "text")) for part in (guide["my_setup"], *guide["my_setup"]["groups"])]
     targets += [(entry, LINKED_ENTRY_KEYS) for entry in guide["entries"].values()]
     for holder, keys in targets:
         for key in keys:
@@ -127,11 +198,14 @@ def file_name(title):
 def wiki_pages(guide):
     """Returns {title: (template, section or None)} for each wiki page, in the order of the side bar."""
     pages = {"Home": ("home", None), "Quick start": ("quick-start", None)}
+    pages[guide["advice_title"]] = ("advice", None)
     pages[guide["conflicts_title"]] = ("conflicts", None)
+    pages[guide["my_setup"]["title"]] = ("my-setup", None)
     pages.update({section["title"]: ("section", section) for section in guide["sections"]})
     pages[guide["assistant_title"]] = ("assistant", None)
     pages[guide["files_title"]] = ("files", None)
     pages[guide["modders_title"]] = ("modders", None)
+    pages[guide["considered_title"]] = ("considered", None)
     pages[guide["retired_title"]] = ("retired", None)
     return pages
 
@@ -196,11 +270,15 @@ def render(guide, template_name):
         keep_trailing_newline=True,
     )
     env.filters["html"] = to_html
+    env.filters["plain"] = plain
     env.filters["facts"] = facts
     env.filters["labels"] = labels
     env.filters["percent"] = percent
     env.filters["endorsements"] = endorsements
-    return env.get_template(template_name).render(**guide)
+    env.filters["circle_words"] = circle_words
+    env.filters["shown_states"] = shown_states
+    env.filters["columns"] = columns
+    return env.get_template(template_name).render(note_scheme=NOTE_SCHEME, **guide)
 
 
 def nexus_texts(guide, changelog):
@@ -216,7 +294,7 @@ def nexus_texts(guide, changelog):
     changes = re.findall(r"^- (.+)$", section[1], re.M) if section else []
     if not changes:
         raise guide_data.GuideError(f"CHANGELOG.md has no change for the version {guide['version']}")
-    return {"summary": summary + "\n", "changelog": guide_data.LINK.sub(r"\1", "\n".join(changes)) + "\n"}
+    return {"summary": summary + "\n", "changelog": plain("\n".join(changes)) + "\n"}
 
 
 def find_chrome():
@@ -251,6 +329,60 @@ def print_pdf(html, pdf):
         raise RuntimeError("Chrome ended without writing the PDF")
 
 
+def page_numbers(pdf):
+    """Returns {id: page number} for the parts and entries of a printed guide that a link of the guide leads to."""
+    reader = PdfReader(pdf)
+    return {name.removeprefix("/"): reader.get_destination_page_number(place) + 1 for name, place in reader.named_destinations.items()}
+
+
+def add_notes(pdf):
+    """Turns each link around a status circle into a note with the answers of the circle, and returns how many there are.
+
+    The address of the link holds the name of the mod, then one answer per line. Chrome shows the text of a note when the
+    mouse is over it, even when the note is marked as hidden. Hidden, it adds no comment icon in Edge.
+    """
+    writer = PdfWriter(clone_from=pdf)
+    count = 0
+    for page in writer.pages:
+        for reference in page.get("/Annots", []):
+            note = reference.get_object()
+            address = note.get("/A", {}).get("/URI", "")
+            if not address.startswith(NOTE_SCHEME):
+                continue
+            name, answers = unquote(address.removeprefix(NOTE_SCHEME)).split("\n", 1)
+            del note["/A"]
+            note[NameObject("/Subtype")] = NameObject("/Circle")
+            note[NameObject("/F")] = NumberObject(HIDDEN)
+            note[NameObject("/T")] = TextStringObject(name)
+            note[NameObject("/Contents")] = TextStringObject(answers)
+            count += 1
+    writer.write(pdf)
+    return count
+
+
+def print_guide(guide, html, pdf):
+    """Prints the guide twice, because the page of contents needs the page numbers that only a printed guide has.
+
+    The printing happens in a temporary folder, and only a finished guide is written over the previous PDF, which is never
+    deleted: the PDF viewer of VS Code closes its tab when the file is deleted, but reloads it when the content changes.
+    Raises RuntimeError when the numbers moved the parts to other pages, since the page of contents would then be wrong.
+    Raises it too when a status circle has no note. The previous PDF then stays as it was.
+    """
+    with tempfile.TemporaryDirectory() as folder:
+        printed = Path(folder) / pdf.name
+        print_pdf(html, printed)
+        numbers = page_numbers(printed)
+        html.write_text(render({**guide, "page_numbers": numbers}, "guide.html.j2"), encoding="utf-8", newline="\n")
+        print_pdf(html, printed)
+        if page_numbers(printed) != numbers:
+            raise RuntimeError("the parts of the PDF moved when the page numbers were added")
+        circles = html.read_text(encoding="utf-8").count(f'href="{NOTE_SCHEME}')
+        notes = add_notes(printed)
+        if notes != circles:
+            raise RuntimeError(f"{circles} status circles were drawn, but {notes} have a note in the PDF")
+        shutil.copyfile(printed, pdf)
+
+
 def write_archive(archive, documents, settings_dir):
     """Packs the documents, at the root, and the settings files. The settings folder already has the layout of the archive."""
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
@@ -262,9 +394,10 @@ def write_archive(archive, documents, settings_dir):
 
 
 def main():
-    """Builds everything into dist, and the files for AI agents at the root. Returns 1 when the data breaks a rule."""
+    """Builds everything into the output folder, and the files for AI agents at the root. Returns 1 when the data breaks a rule."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-pdf", action="store_true", help="write only the text files")
+    parser.add_argument("--output", type=Path, default=guide_data.ROOT / "dist", help="the folder to write into, for a draft that leaves dist as it is")
     args = parser.parse_args()
     try:
         guide = read_guide()
@@ -272,7 +405,7 @@ def main():
     except guide_data.GuideError as error:
         print(error, file=sys.stderr)
         return 1
-    dist = guide_data.ROOT / "dist"
+    dist = args.output.resolve()
     dist.mkdir(exist_ok=True)
     stem = f"Free FPS {guide['version']}"
     outputs = {
@@ -295,7 +428,7 @@ def main():
     shutil.copyfile(guide_data.ROOT / "templates" / "cover.jpg", dist / "cover.jpg")
     if not args.no_pdf:
         pdf = dist / f"{stem}.pdf"
-        print_pdf(outputs["guide.html.j2"], pdf)
+        print_guide(guide, outputs["guide.html.j2"], pdf)
         archive = dist / f"{stem}.zip"
         write_archive(archive, [pdf, guide_data.ROOT / "llms-full.txt"], guide_data.ROOT / "settings")
         print(pdf, archive, sep="\n")

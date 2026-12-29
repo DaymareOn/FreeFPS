@@ -1,3 +1,18 @@
 {% for item in retired %}
 - **{{ item.name }}**: {{ item.reason }}
 {% endfor %}
+
+## {{ explanation.title }}
+
+{% for line in explanation.before %}
+{{ line }}
+
+{% endfor %}
+{% for line in explanation.examples %}
+- {{ line }}
+{% endfor %}
+
+{% for line in explanation.after %}
+{{ line }}
+
+{% endfor %}

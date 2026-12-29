@@ -1,102 +1,169 @@
 # Everything of the guide that is not a mod entry: titles, linking texts, quick start lists,
 # incompatibilities and appendices. Every id refers to an entry of mods.yaml.
 title: Free FPS
-version: "2.1"
-date: 2026-12-28
+version: "2.2"
+date: 2027-01-02
 repository: https://github.com/DaymareOn/FreeFPS
 nexus_page: https://www.nexusmods.com/skyrimspecialedition/mods/51229
 
 # What only the Nexus page needs. Nexus accepts at most 350 characters in the summary.
 # not_mods: the names that have a link but are a setting, a driver or a service, so they are no requirement.
 nexus:
-  summary: "Hello, this is a guide to make Skyrim run faster. Nothing here introduces unstability, disables functionality, or change your play in any way. Only one change: less waiting, more CPU, more GPU. Enjoy, DaydreamingDay The 2.0 version is fully reworked!"
-  requirement_note: Mentioned in the guide. You don't need it to read the guide.
+  summary: "Hello, these are my notes on making Skyrim run faster. Nothing here introduces unstability, disables functionality, or change your play in any way. Only one change: less waiting, more CPU, more GPU. Enjoy, DaydreamingDay The 2.0 version is fully reworked!"
+  requirement_note: Mentioned in the notes. You don't need it to read them.
   not_mods: ["XMP or EXPO, in the BIOS", Resizable BAR (AMD Smart Access Memory), GPU drivers and their settings, Atlas OS, Antivirus exclusions, NVIDIA Image Scaling, Wabbajack]
 
-intro:
-  - Skyrim can run a lot faster with the right mods and settings. This guide lists them for SE, AE and VR. You don't need them all. The quick start goes from your problem to the mods that can help.
-  - A mod that helps on one computer can do nothing on another, or cost FPS. If you add it alone and compare your FPS in the same spot before and after, you see what it does on yours. With several mods at once, you can't tell which one helped and which one caused a problem.
-  - The numbers come from the authors of the mods, unless another source is given. Yours will depend on your computer and your other mods. The information about VR comes from the pages of the mods and wasn't tested with a headset. If you find an error, please report it in the comments on Nexus :)
+# The page after the cover, about nothing else. The wiki shows it on its home page.
+ai_title: These notes and AI
+ai_note:
+  - These notes are made with heavy assistance from AI.
+  - They mention mods made with AI.
+  - And I, their author, am sincerely pro-AI in the adaptation of all our white-collar jobs.
+  - I mention this so that people don't lose time on something they wouldn't like, and can ignore it instead.
 
-# The labels of the entries, by the id that mods.yaml uses. Each entry has undo, baked, unknown or needed, except when
-# the tag files or saves already says what to do.
-tags:
-  undo:
-    label: Easy to undo
-    meaning: You can remove it in the middle of a playthrough. Its page says so, or it adds nothing that a save could keep, like a program or a texture.
-  baked:
-    label: Baked in saves
-    meaning: It adds a plugin or scripts, and your saves keep traces of them. Removing it can damage those saves. A save from before you installed it isn't affected.
-  unknown:
-    label: Removal documentation not found
-    meaning: I didn't find what happens to your saves if you remove it. With a save from before you installed it, you can go back.
+# The page that says why this is no guide, in the author's own words. The wiki shows it on its home page.
+no_guide:
+  title: Performance notes
+  text:
+    - "I don't call this document a performance guide anymore, but performance notes, because it began as notes for my own setup, which I thought could help others, and it's how I have viewed this work."
+    - I've since been told, implicitly, that there isn't any other guide, and that people rely on this document, especially new players. Of course, I'm quite thankful that my work is recognized and useful. But it has led to some regrettable misunderstandings and consequences.
+    - First, I don't claim to have better information or judgement than others. What I do is collect public information, test part of it, and use it for my own game. If you dig deep into a subject, you WILL be better informed than me, INCLUDING on the mods that I maintain myself. It only depends on how deep you dig into a specific subject.
+    - "Second, I don't earn money from this. Oh, there are some Donation Points, but they probably don't even pay for the light I use while I work on it. What do I get that is valuable to me? Feedback, that's all: a way to improve my own game, in a document that is kept up to date."
+    - "Now, the consequences. Some people berated me for what I include, as if I were a business and had broken a contract that they had paid for. Part of what made this possible is that I value feedback over everything else, and that I didn't react to verbal abuse as long as some feedback came with it. I've done this ever since I began to publish my works, AND my fellow developers have advised me against it several times over the years."
+    - "So, from now on, I have a rule for my interactions: I might take the feedback, but interactions that aren't meant in a positive mindset (and note that I'm quite tolerant about this) will be ignored, or blocked."
+
+intro:
+  - "These notes are about time: more FPS, shorter loading, and less waiting while you play. That's why they also have mods like QuickLoot IE, which saves you the time of opening each chest."
+  - You don't need everything in here. The quick start goes from your problem to the mods that can help. These notes cover SE, AE and VR.
+  - Unless I name another source, the numbers come from the authors of the mods. Yours will depend on your computer and your other mods. I haven't tested anything in VR myself. What I write about it comes from the pages of the mods and from the comments of players. If you find an error, please report it in the comments on Nexus :)
+
+# The circle of each entry: six slices, clockwise from the top, each with one color for its answer. The answers come from the
+# tags of mods.yaml and from circle.yaml. "word" is the short answer, for the outputs without a drawing. "meaning" explains the
+# color, and is shown only when an entry has it. unknown is for what I didn't find, none for a question that has no object, and changed has
+# the color of warn.
+circle:
+  title: One status circle per mod
+  intro: Each slice answers one question about the mod. A red slice means a problem. In Chrome, the six answers show when your mouse is over a status circle.
+  marks:
+    needed: {title: Gold ring, meaning: Many mods need this mod}
+    saves: {title: Red dot in the center, meaning: It can damage your saves}
+  examples_title: Four examples
+  examples: [devbench, fsmp, collision-sentinel, efps]
+  colors:
+    good: Good
+    warn: Something stays behind
+    bad: Problem
+    unknown: I didn't find the answer
+    none: The question doesn't apply
+  slices:
+    stability:
+      title: Stability
+      states:
+        good: {word: no confirmed crash, meaning: No confirmed crash or freeze in the comments and bug reports I read}
+        bad: {word: crashes or freezes reported, meaning: Players report crashes or freezes}
+        unknown: {word: no comments read, meaning: "I didn't read any comments or bug reports about it"}
+        none: {word: doesn't apply, meaning: "It's a setting of your PC, or an entry about several mods"}
+    effects:
+      title: Side effects
+      states:
+        good: {word: none confirmed, meaning: No confirmed side effect in the comments and bug reports I read}
+        bad: {word: breaks something, meaning: "Players report that it breaks something in the game, in another mod or in their saves. Its entry says what"}
+        unknown: {word: no comments read, meaning: "I didn't read any comments or bug reports about it"}
+        none: {word: doesn't apply, meaning: "It's a setting of your PC, or an entry about several mods"}
+    removal:
+      title: Removal
+      states:
+        good: {word: safe, meaning: "You can remove it in the middle of a playthrough: its page says so, or it leaves nothing in your saves"}
+        warn: {word: baked in saves, meaning: "It adds a plugin or scripts, and your saves keep traces of them. Removing it can damage those saves"}
+        changed: {word: files stay changed, meaning: "It changes files, and removing it doesn't always put them back"}
+        unknown: {word: documentation not found, meaning: "I didn't find what happens to your saves if you remove it. With a save from before you installed it, you can go back"}
+        none: {word: doesn't apply, meaning: "Other mods need it, or it's an entry about several mods"}
+    plugins:
+      title: Plugins
+      states:
+        good: {word: no serious error found, meaning: "I checked its plugins, and found no serious error, such as a link to something that isn't in the game"}
+        bad: {word: serious error, meaning: "At least one of its plugins has a serious error. Its entry says which one"}
+        unknown: {word: not checked, meaning: "I haven't checked all its plugins yet, or I didn't find out whether it has one"}
+        none: {word: no plugin, meaning: "It has no plugin, so no esp, esm or esl file"}
+    tests:
+      title: Tests
+      states:
+        good: {word: added or changed, meaning: Automated tests of its code were added or changed in the released version}
+        bad: {word: none added or changed, meaning: "The code changed in the released version, but no automated test was added or changed"}
+        unknown: {word: not found, meaning: "I didn't find the code of the released version, or of the one before it"}
+        none: {word: nothing to test, meaning: "The released version changed no code, or the mod has none"}
+    source:
+      title: Source
+      states:
+        good: {word: public, meaning: Anyone can read the source code of the released version}
+        bad: {word: released version not public, meaning: "You can't read the source code of the released version. For some mods, you can read the source code of an older version"}
+        unknown: {word: not found, meaning: "I didn't find its source code"}
+        none: {word: no code, meaning: "It has no code of its own: a setting, a guide, models, textures or places"}
+summary_title: Everything on one page
+
+# The labels of the entries, for what the circle doesn't say. The other tags of mods.yaml only color the circle.
+labels:
   needed:
     label: Needed by other mods
     meaning: Many mods don't work without it.
   saves:
     label: Can damage saves
-    meaning: Saves can break or lose data with it, and its entry says when. If you copy your saves first, you can go back.
-  crash:
-    label: Crashes reported
-    meaning: Some players report crashes with it.
-  feature:
-    label: Breaks a feature
-    meaning: Something in the game or in another mod can stop working, and its entry says what.
+    meaning: Your saves can break or lose data because of it, and its entry says when. If you copy your saves first, you can go back.
   files:
     label: Changes your files
-    meaning: Removing it doesn't always put your files back. Its entry says what to copy first.
+    meaning: Removing it doesn't always put your files or your saves back.
 # The icon of the entries listed in setup.yaml. {date} is the date of that file.
 setup:
   label: Active in my own setup
-  note: Checked on {date}. I use ENB.
+  note: Checked on {date}.
 # The groups of mods that the endorsements are compared in, by the kind that mods.yaml uses.
 kinds:
   speed: speed mods
   fix: fixes
   tool: tools
 dates_note: The dates are when the mod came out and when it was last updated.
-tags_note: "The percentage is how many of the players who downloaded the mod endorsed it. Few people endorse a mod that crashes or breaks their saves, so a low percentage can be a warning. It's usually lower for the most downloaded mods. Fixes for a single bug don't show it. Mods older than a year don't either, because people who get them in a modlist rarely endorse them."
-range_note: "Each percentage comes with the lowest, the highest and the median percentage shown in the mod's group: the speed mods, the fixes, or the tools, which include the AI assistants. Half of the percentages shown in the group are higher than the median, and half are lower."
+tags_note: How many of the players who downloaded the mod endorsed it, in percent. Few people endorse a mod that crashes or breaks their saves, so a low percentage can be a warning. However, the most downloaded mods usually have a lower one, and mods older than a year don't show it, because players who get them in a modlist rarely endorse them. Fixes for a single bug don't show it either, because what matters for them is whether they crash or break something, and their entries say so when players report it.
+range_note: "Next to each percentage, you see the lowest, the highest and the median one of the mod's group: the speed mods, the fixes, or the tools, which include the AI assistants. Half of the percentages shown in the group are above the median, and half are below."
 
 paths:
   - title: Useful whatever your problem
-    hint: SSE Fixes is only for Skyrim 1.5.97 and VR. Goat's FPS Helper is for RaceMenu users. Skyrim CPU Optimizations hasn't been fully tested with Community Shaders yet.
-    ids: [skse, address-library, engine-fixes, po3-tweaks, sse-fixes, display-tweaks, crash-logger, bethini, xmp, animation-queue, goats-helper, faster-objects, sps, cpu-optimizations, survival-skse, crdw, faster-decompression, uosc, scrote, critter-master]
+    hint: SSE Fixes is only for Skyrim 1.5.97 and VR. Goat's FPS Helper [is for](https://www.nexusmods.com/skyrimspecialedition/mods/199063?tab=description) RaceMenu users. Skyrim CPU Optimizations [hasn't been fully tested](https://www.nexusmods.com/skyrimspecialedition/mods/203289?tab=description) with Community Shaders yet.
+    ids: [skse, address-library, engine-fixes, po3-tweaks, sse-fixes, display-tweaks, crash-logger, bethini, xmp, animation-queue, goats-helper, sps, cpu-optimizations, survival-skse, crdw, uosc, scrote, critter-master]
   - title: My CPU is the limit
-    hint: Without any FPS limit, your GPU usage is far below 100%, and lowering the resolution doesn't help. Except in VR, SPS is simpler to try than eFPS, because eFPS needs patches with some mods and its authors recommend a new game. Grass Optimizations is for Community Shaders, Goat's FPS Helper for RaceMenu users, GPU SMP Physics NG for FSMP, and Crowd Engine for big battles.
-    ids: [lightened, spo, sps, efps, faster-objects, multithreaded-physics, gpu-smp, goats-helper, crowd-engine, cs-grass, faster-shadows, frameworks]
+    hint: Without any FPS limit, your GPU usage is far below 100%, and lowering the resolution doesn't help. Except in VR, SPS is simpler to try than eFPS, because eFPS [needs patches with some mods](https://www.nexusmods.com/skyrimspecialedition/mods/54907?tab=description) and its authors [recommend a new game](https://www.nexusmods.com/skyrimspecialedition/mods/54907?tab=description). Grass Optimizations [is for](https://www.nexusmods.com/skyrimspecialedition/mods/188628?tab=description) Community Shaders, Goat's FPS Helper for RaceMenu users, GPU SMP Physics NG for FSMP, and Crowd Engine for big battles.
+    ids: [lightened, spo, sps, efps, multithreaded-physics, gpu-smp, goats-helper, crowd-engine, cs-grass, frameworks]
   - title: My GPU is the limit
-    hint: Your GPU usage is close to 100%, and lowering the resolution helps. You can choose one of the first four. The first is for Community Shaders. The second replaces Community Shaders, and adds FSR 4 and upscaling for VR. The third is for RTX 40 and 50 cards, with or without ENB. The fourth is for ENB with other cards. SSE FPS Stabilizer and Dynamic Settings don't go together. For multi frame generation on an RTX 40, there's Theo's Render Pipeline - DLSS - Frame Gen - Neural Rendering, installed over the third, or the paid version of PureDark's upscaler. Faster Lighting doesn't go with Community Shaders.
-    ids: [cs-upscaling, open-shaders, trp, enb-framegen, bethini, faster-lighting, grass-booster, fps-stabilizer, dynamic-settings]
+    hint: Your GPU usage is close to 100%, and lowering the resolution helps. The first four are upscalers or frame generation, and you can choose one. [The first is for](https://www.nexusmods.com/skyrimspecialedition/mods/156952?tab=description) Community Shaders. The second replaces Community Shaders and [adds FSR 4 and VR upscaling](https://www.nexusmods.com/skyrimspecialedition/mods/180419?tab=description). The third is for RTX cards, [with or without](https://www.nexusmods.com/skyrimspecialedition/mods/192113?tab=logs) ENB. The fourth is for ENB [with other cards](https://www.nexusmods.com/skyrimspecialedition/mods/144507?tab=description). For multi frame generation on an RTX 40, there's Theo's Render Pipeline - DLSS - Frame Gen - Neural Rendering, [installed over the third](https://www.nexusmods.com/skyrimspecialedition/mods/191382?tab=description), or the paid version of PureDark's upscaler. The author of Dynamic Settings says that it [might not go well with](https://www.nexusmods.com/skyrimspecialedition/mods/185412?tab=description) SSE FPS Stabilizer.
+    ids: [cs-upscaling, open-shaders, trp, enb-framegen, bethini, grass-booster, fps-stabilizer, dynamic-settings]
   - title: My video memory is full
-    hint: The game stutters when you turn around, and your VRAM is nearly full. Texture Downscaler doesn't go with the texture streaming of SPS. VRAM Texture Analyzer shows which mods need the most VRAM.
+    hint: You turn around and the game stutters, and your VRAM is nearly full. VRAM Texture Analyzer shows which mods need the most VRAM. Texture Downscaler [doesn't go with the texture streaming](https://www.nexusmods.com/skyrimspecialedition/mods/194164?tab=description) of SPS.
     ids: [vram-analyzer, texture-downscaler, sps, vramr, cleaned-textures]
   - title: My scripts are late
-    hint: You cast a spell or open a menu, and it only reacts a few seconds later.
+    hint: You cast a spell or open a menu, and the game only reacts a few seconds later.
     ids: [latency-tester, uosc, scrote, critter-master, frameworks, open-papyrus]
   - title: The frame rate is good, but the game stutters
-    hint: A full VRAM makes the game stutter too.
-    ids: [hitch-hunter, sps, integrity-fix, display-tweaks, oar, animation-queue, inventory-lag, skyui-optimizer, uosc]
+    hint: A full VRAM [makes the game stutter](https://www.nexusmods.com/skyrimspecialedition/mods/194164?tab=description) too.
+    ids: [hitch-hunter, sps, integrity-fix, display-tweaks, animation-queue, inventory-lag, skyui-optimizer, uosc]
   - title: The game crashes or freezes
-    hint: Your crash log helps you find which fix you need. For a freeze, there's Dump Diver.
-    ids: [crash-logger, dump-diver, engine-fixes, crash-compendium, chicken-soup, memory-leak, cell-freeze, freeze-fixes]
+    hint: Your crash log helps you find which fix you need. For a freeze, there are the last two entries of this list.
+    ids: [crash-logger, engine-fixes, crash-compendium, memory-leak, cell-freeze, freeze-fixes]
   - title: Starting, loading or saving takes too long
-    hint: Automatic CRDW, Faster USVFS and Parallel USVFS are for MO2. The last two replace the same files, so you can only have one of them.
-    ids: [load-profiler, antivirus, crdw, automatic-crdw, faster-usvfs, parallel-usvfs, ini-redirector, slack, faster-decompression, faster-cell-lookup, faster-loadscreens, faster-textures, nextgen-disk-cache, faster-startup, asset-prefetcher]
+    hint: Automatic CRDW, Faster USVFS, Parallel USVFS and MO2 Hardlink Builder [are for](https://www.nexusmods.com/skyrimspecialedition/mods/189151?tab=description) MO2. Faster USVFS and Parallel USVFS [replace the same files](https://www.nexusmods.com/site/mods/2690?tab=posts&comment_id=181724517), so you can only have one of them.
+    ids: [load-profiler, antivirus, crdw, automatic-crdw, faster-usvfs, parallel-usvfs, mo2-hardlink, ini-redirector, slack, nextgen-disk-cache, faster-startup, asset-prefetcher]
 
 sections:
   - id: measure
     title: Measure
     summary: Tools that show you what's slow.
     text:
-      - Your screen can't show more frames per second than its refresh rate, for example 60 on a 60 Hz screen. That gives you a target.
-      - It also helps to know what limits you, your CPU or your GPU, because what helps one often does nothing for the other. To find out, turn off VSync and any FPS limit, with SSE Display Tweaks installed, because without this mod, the physics break above 60 FPS. Then look at the GPU usage. If it's close to 100%, your GPU is the limit. If it's far below 100%, your CPU usually is.
-      - To compare, load the same save and stand in the same spot with the same weather. Wait until everything is loaded before you read the numbers, and look at the worst frames as well as the average. The average can be good while the game stutters a lot.
+      - Your screen can't show more frames per second than its refresh rate, for example 60 on a 60 Hz screen. That gives you a target. I see no difference above 90 FPS on my screen, so more would be useless for me. When a mod makes the game faster, you can also limit the FPS to what you had before, and get less heat and less power.
+      - It also helps to know what limits you, your CPU or your GPU, because what helps one often does nothing for the other. To find out, you can turn off VSync and any FPS limit, and look at the GPU usage. If it's close to 100%, [your GPU is the limit](https://www.nexusmods.com/skyrimspecialedition/mods/203289?tab=posts&comment_id=182203926). If it's far below 100%, your CPU usually is. You need SSE Display Tweaks for this, because without it [the physics break](https://www.nexusmods.com/skyrimspecialedition/mods/34705?tab=description) above 60 FPS.
+      - To compare, you can load the same save and stand in the same spot with the same weather. The numbers are only right once the game has loaded everything, and the worst frames count too, not only the average. [The average can be good](https://www.nexusmods.com/skyrimspecialedition/mods/194231?tab=description) while the game stutters a lot.
   - id: system
     title: System
     summary: Your BIOS, Windows, CPU and disk.
     text:
-      - Some of these aren't only for Skyrim, so they can help your other games too.
+      - Some of these aren't only for Skyrim. Your other games can gain from them too.
   - id: engine
     title: Engine
     summary: Plugins that fix, speed up or replace parts of the engine, physics included.
@@ -105,51 +172,106 @@ sections:
     title: Rendering
     summary: Community Shaders or ENB, upscaling, frame generation and shadows.
     text:
-      - Community Shaders and ENB don't work together, and several mods below work with only one of them, so this is the first choice to make. It depends on your GPU and on the look you want. Open Shaders and Bottled Shaders are versions of Community Shaders made by other authors. Each one replaces Community Shaders, so you can only have one of the three.
-      - Upscaling means drawing the game in a lower resolution and then enlarging it. Your GPU works less, and you lose some image quality. The lower the resolution, the more FPS you gain and the more quality you lose, and DLSS and FSR have several modes to choose from.
-      - Frame generation adds calculated frames between the real ones. Movement looks smoother, but the game reacts a little later, because the next real frame has to wait. The more FPS you already have, the less you'll feel this delay, so frame generation is at its best on a 120 Hz screen or faster. FSR frame generation works on NVIDIA, AMD and Intel cards. For the DLSS kind you need an RTX 40 card or newer.
-      - Multi frame generation is the DLSS kind that adds several frames instead of one. NVIDIA made it for the RTX 50, but two mods also unlock it on the RTX 40. Theo's Render Pipeline - DLSS - Frame Gen - Neural Rendering is free and experimental, and its page also names the RTX 20 and 30. The paid version of PureDark's upscaler is on Patreon. Their entries below have the links.
-      - You can only use one upscaler and one frame generation at a time. Community Shaders has its Upscaling add-on. For FSR 4, or for VR without ENB, there's Open Shaders, which replaces Community Shaders. For an RTX 40 or 50 card with ENB, or with neither ENB nor Community Shaders, there's Theo's Render Pipeline. For ENB with another card, there's ENB Frame Generation. With another card and neither of the two, the simplest is to install Community Shaders with its Upscaling add-on.
-      - DLSS 5, also called neural rendering, redraws the lighting and the details of the picture with AI. It changes the look of the game and it costs FPS. The loss depends on your setup. [One setup guide](https://www.nexusmods.com/skyrimspecialedition/mods/192945) warns of at least 50 to 60% of your FPS. One player reports a loss of about 10%, and gains more than that with frame generation. Open Shaders and Theo's Render Pipeline have it, and you can leave it off there.
-      - If the game feels slow to react, you can try the low latency mode of your driver (Ultra for NVIDIA, Anti-Lag for AMD). It can cost a few FPS, so it's only worth it if you feel the difference.
+      - Community Shaders and ENB [don't work together](https://www.nexusmods.com/skyrimspecialedition/mods/86492?tab=description), and several mods below work with only one of them, so this is the first choice to make. It depends on your GPU and on the look you want. Open Shaders and Bottled Shaders are versions of Community Shaders by other authors. Each one replaces Community Shaders, so of these three [you can only have one](https://www.nexusmods.com/skyrimspecialedition/mods/192816?tab=description).
+      - The idea behind upscaling is to draw the game [in a lower resolution](https://developer.nvidia.com/rtx/dlss), then enlarge the picture. Your GPU works less, and you lose some image quality. The lower the resolution, the more FPS you gain and the more quality you lose. DLSS and FSR [both have several modes](https://gpuopen.com/fidelityfx-super-resolution-3/), so you can choose how much quality to give up.
+      - Anti-aliasing smooths the jagged edges. With a good one, like the one in DLSS, a lower resolution can still look good. DLAA is [the anti-aliasing of DLSS](https://developer.nvidia.com/rtx/dlss) without the upscaling. It works at your full resolution, so it's for the image quality.
+      - Frame generation puts calculated frames between the real ones. Movement looks smoother, but [the game reacts a little later](https://gpuopen.com/fsr3-in-games-technical-details/), because the next real frame has to wait. The more FPS you already have, the less you'll feel this delay, so frame generation is at its best on [a screen of 120 Hz or more](https://www.nexusmods.com/skyrimspecialedition/mods/144507?tab=description). [FSR frame generation works on NVIDIA](https://gpuopen.com/news/fsr3-announce/), [AMD and Intel cards](https://www.nexusmods.com/skyrimspecialedition/mods/144507?tab=description). NVIDIA made the DLSS kind for [RTX 40 cards and newer](https://www.nvidia.com/en-us/geforce/news/dlss3-ai-powered-neural-graphics-innovations/), and a mod below also has it [for RTX 20 and 30 cards](https://github.com/theosw/theosrenderpipeline/blob/3473449d6b644a5a526eaf3cca386b75e00901dd/README.md#L270), as an experiment.
+      - Multi frame generation is the DLSS kind with several added frames instead of one. NVIDIA [made it for the RTX 50](https://www.nvidia.com/en-us/geforce/news/dlss4-multi-frame-generation-ai-innovations/), but two mods also unlock it on the RTX 40. Theo's Render Pipeline - DLSS - Frame Gen - Neural Rendering [is free and experimental](https://www.nexusmods.com/skyrimspecialedition/mods/191382?tab=description), and its page [also names the RTX 20](https://www.nexusmods.com/skyrimspecialedition/mods/191382?tab=description) and 30. The other one is the paid version of PureDark's upscaler, on Patreon. The links are in their entries below.
+      - You can only use [one upscaler and one frame generation](https://github.com/theosw/theosrenderpipeline/blob/3473449d6b644a5a526eaf3cca386b75e00901dd/package/STANDARD-README.md#L219) at a time. With Community Shaders, [there's its Upscaling add-on](https://www.nexusmods.com/skyrimspecialedition/mods/156952?tab=description). For FSR 4, [or for VR without](https://www.nexusmods.com/skyrimspecialedition/mods/180419?tab=description) ENB, there's Open Shaders, which replaces Community Shaders. With [an RTX 40 or 50 card](https://github.com/theosw/theosrenderpipeline/blob/3473449d6b644a5a526eaf3cca386b75e00901dd/README.md#L298-L299) and ENB, or neither ENB nor Community Shaders, there's Theo's Render Pipeline. With ENB [and another card](https://www.nexusmods.com/skyrimspecialedition/mods/144507?tab=description), there's ENB Frame Generation. With another card and neither of the two, the simplest is to install Community Shaders with its Upscaling add-on.
+      - "DLSS 5, also called neural rendering, redraws the lighting and the details of the picture with AI. It changes the look of the game and it costs FPS. How many depends on your setup: [one setup guide](https://www.nexusmods.com/skyrimspecialedition/mods/192945) warns of at least 50 to 60% of your FPS, while one player reports a loss of about 10%, and gains more than that with frame generation. Open Shaders and Theo's Render Pipeline have it, and [you can leave it off there](https://www.nexusmods.com/skyrimspecialedition/mods/191382?tab=description)."
+      - If the game feels slow to react, you can try the [low latency mode of your driver](https://www.nvidia.com/en-us/geforce/news/gamescom-2019-game-ready-driver/) (Ultra for NVIDIA, Anti-Lag for AMD). It can cost a few FPS, so if you don't feel a difference, you can turn it off again.
   - id: loading
     title: Loading and saving
-    summary: Shorter startup, loading screens and saves.
+    summary: Shorter startup, loading screens and saves, and no more waiting for chests.
     text: []
   - id: scripts
     title: Scripts
     summary: Papyrus is the script engine of the game. When it has too much to do, scripts run late.
     text:
-      - Open Papyrus replaces the script engine, and it doesn't go with several other script mods, which are in the list of what doesn't go together. Papyrus Tweaks NG isn't in the guide anymore, because its author calls it obsolete. If you have Papyrus Tweaks NG, it keeps working without Open Papyrus.
+      - Open Papyrus replaces the script engine, and it doesn't go with [several other script mods](https://www.nexusmods.com/skyrimspecialedition/mods/202134?tab=description), which are in the list of what doesn't go together. Papyrus Tweaks NG is no longer in these notes, because its author [calls it obsolete](https://www.nexusmods.com/skyrimspecialedition/mods/77779?tab=description) and recommends Open Papyrus.
     table:
       title: Optimized scripts for popular mods
-      text: "Each mod in the first column has more than a million downloads on Nexus. The second column has optimized scripts for each one, and their files have to overwrite those of the mod. Their pages are worth reading, because most of them are made for one version of the mod and need another small mod, like powerofthree's Papyrus Extender or PAPER. Borgut1337 made the ones called Optimised Scripts, and also some for smaller mods, like [Arcanum](https://www.nexusmods.com/skyrimspecialedition/mods/93437) and [Read the Room](https://www.nexusmods.com/skyrimspecialedition/mods/96309)."
+      text: Each mod in the first column has more than a million downloads on Nexus. The second column has optimized scripts for each of these mods, and their files have to overwrite those of the mod. The status circle is about the mod beside it. The pages of the mods in the second column are worth reading, because most of these mods are [made for certain versions](https://www.nexusmods.com/skyrimspecialedition/mods/77161?tab=description) of the popular mod and need another small mod, like powerofthree's Papyrus Extender or PAPER. The ones called Optimised Scripts are by Borgut1337, who also made [some for smaller mods](https://www.nexusmods.com/skyrimspecialedition/mods/93437?tab=description), like [Arcanum](https://www.nexusmods.com/skyrimspecialedition/mods/93437) and [Read the Room](https://www.nexusmods.com/skyrimspecialedition/mods/96309).
       columns: [If you use, You can add, What it does]
       rows:
-        - ["[Apocalypse](https://www.nexusmods.com/skyrimspecialedition/mods/1090)", "[Optimised Scripts for Apocalypse](https://www.nexusmods.com/skyrimspecialedition/mods/77161)", "The author expects a very small gain, for when many scripts run at once."]
-        - ["[Archery Gameplay Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/24296)", "[Optimised Scripts for Archery Gameplay Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/134699)", "Small speedups."]
-        - ["[Bow Rapid Combo V3](https://www.nexusmods.com/skyrimspecialedition/mods/89308)", "[Bow Rapid Combo V3 - Micro Script Optimization](https://www.nexusmods.com/skyrimspecialedition/mods/155002)", "Avoids script errors that pile up when you shoot a lot."]
-        - ["[Campfire](https://www.nexusmods.com/skyrimspecialedition/mods/667)", "[Campfire - Script Optimization](https://www.nexusmods.com/skyrimspecialedition/mods/149913)", "The scripts no longer look for mods that you don't have."]
-        - ["[Combat Gameplay Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/33767)", "[Optimised Scripts for Combat Gameplay Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/143396)", "Small speedups."]
-        - ["[Dragonborn - Shouts Perk Tree](https://www.nexusmods.com/skyrimspecialedition/mods/41950)", "[Infinite Loop Script Fix](https://www.nexusmods.com/skyrimspecialedition/mods/184688)", "With the Paar Thur Nax perk, a script could run forever and slow the game down. Each version of the mod has its file. If you already have the perk, the page has cleaning steps."]
-        - ["[Enhanced Blood Textures](https://www.nexusmods.com/skyrimspecialedition/mods/2357)", "[Optimised Scripts for Enhanced Blood Textures](https://www.nexusmods.com/skyrimspecialedition/mods/76767)", "Small speedups, and a bigger one with the SPID version. Not needed with the Lite version."]
-        - ["[Footprints](https://www.nexusmods.com/skyrimspecialedition/mods/3808)", "[SPID for Footprints](https://www.nexusmods.com/skyrimspecialedition/mods/54924), then [SPID for Footprints fix](https://www.nexusmods.com/skyrimspecialedition/mods/70978)", "Reworked scripts. The fix needs a new game or a cleaned save."]
-        - ["[Frostfall](https://www.nexusmods.com/skyrimspecialedition/mods/671)", "[Frostfall Spell Monitor Optimized](https://www.nexusmods.com/skyrimspecialedition/mods/65700)", "A script ran for each magic effect on you. Now it runs only for fire and frost."]
-        - ["[Gore](https://www.nexusmods.com/skyrimspecialedition/mods/85298)", "[Cita's Random Script Replacer Collection](https://www.nexusmods.com/skyrimspecialedition/mods/156029)", "Avoids script errors. The same page has files for [Lucifer](https://www.nexusmods.com/skyrimspecialedition/mods/44967), [Run For Your Lives](https://www.nexusmods.com/skyrimspecialedition/mods/2272), [Serana Dialogue Add-On](https://www.nexusmods.com/skyrimspecialedition/mods/32161) and [Skyrim's Paraglider](https://www.nexusmods.com/skyrimspecialedition/mods/53256)."]
-        - ["[Holidays](https://www.nexusmods.com/skyrimspecialedition/mods/1533)", "[Fixed Script for Holidays](https://www.nexusmods.com/skyrimspecialedition/mods/88254)", "On Heart's Day, a script could run forever in an inn with fewer than 7 beds."]
-        - ["[Immersive Armors](https://www.nexusmods.com/skyrimspecialedition/mods/3479)", "[Immersive Armors - Script Free and Skypatched](https://www.nexusmods.com/skyrimspecialedition/mods/168741)", "The NPCs get the armors from [SkyPatcher](https://www.nexusmods.com/skyrimspecialedition/mods/106659) instead of a script. There's no MCM menu anymore, and you choose the options during the installation. Its author recommends a new game."]
-        - ["[Interesting NPCs](https://www.nexusmods.com/skyrimspecialedition/mods/29194)", "[Interesting NPCs (3DNPC) Script Fixes](https://www.nexusmods.com/skyrimspecialedition/mods/87245)", "In the author's test, one script of Interesting NPCs made 11% of all script calls, and almost none with the fix. You need [Rogue's Gallery](https://www.nexusmods.com/skyrimspecialedition/mods/99482)."]
-        - ["[OBIS](https://www.nexusmods.com/skyrimspecialedition/mods/4145)", "[Optimised Scripts for OBIS](https://www.nexusmods.com/skyrimspecialedition/mods/123047)", "Small speedups."]
-        - ["[Ordinator](https://www.nexusmods.com/skyrimspecialedition/mods/1137)", "[Optimised Scripts for Ordinator](https://www.nexusmods.com/skyrimspecialedition/mods/77433)", "The author expects a very small gain, for fights with many scripts."]
-        - ["[SPERG](https://www.nexusmods.com/skyrimspecialedition/mods/14180)", "[Optimised Scripts for SPERG](https://www.nexusmods.com/skyrimspecialedition/mods/81597)", "Some scripts of SPERG overloaded the script engine in big modlists. The author expects a big improvement there."]
-        - ["[Strange Runes](https://www.nexusmods.com/skyrimspecialedition/mods/19456)", "[Strange Runes Compatibility - KID](https://www.nexusmods.com/skyrimspecialedition/mods/101654)", "The runes appear faster, according to its author, and it works with more spell mods. You need KID and PapyrusUtil."]
-        - ["[Summermyst](https://www.nexusmods.com/skyrimspecialedition/mods/6285)", "[Optimised Scripts for Summermyst](https://www.nexusmods.com/skyrimspecialedition/mods/78781)", "Small speedups, and a few fixes."]
-        - ["[The Tools of Kagrenac](https://www.nexusmods.com/skyrimspecialedition/mods/14168)", "[Performance and Save Bloat Fix](https://www.nexusmods.com/skyrimspecialedition/mods/186831)", "With the barrier of Wraithguard, hundreds of scripts could pile up during a fight."]
-        - ["[TK Dodge](https://www.nexusmods.com/skyrimspecialedition/mods/15309)", "[TK Dodge RE - Script Free](https://www.nexusmods.com/skyrimspecialedition/mods/56956)", "Replaces the scripts of TK Dodge. It's installed over TK Dodge, of which you only need the Meshes folder, as the page explains. It doesn't go with FNIS."]
-        - ["[USSEP](https://www.nexusmods.com/skyrimspecialedition/mods/266)", "[Optimized USSEP Valdr Quest](https://www.nexusmods.com/skyrimspecialedition/mods/69346)", "Scripts no longer pile up near Valdr. To install or remove this mod in the middle of a playthrough, first go into a house where Valdr isn't."]
-        - ["[Vokrii](https://www.nexusmods.com/skyrimspecialedition/mods/26176)", "[Optimised Scripts for Vokrii](https://www.nexusmods.com/skyrimspecialedition/mods/77356)", "The author expects a very small gain, for fights with many scripts."]
-        - ["[Wet and Cold](https://www.nexusmods.com/skyrimspecialedition/mods/644)", "[Wet and Cold - Script Optimization](https://www.nexusmods.com/skyrimspecialedition/mods/150763)", "The scripts no longer look for mods that you don't have. The author expects a minimal gain."]
-        - ["[XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988)", "[XPMSSE - Fixed Scripts](https://www.nexusmods.com/skyrimspecialedition/mods/44252), then [Nemesis - Papyrus Stack Fix](https://www.nexusmods.com/skyrimspecialedition/mods/60363), then [Optimised Scripts for XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/82774)", "The three go in this order, each one over the others. The last two are for Nemesis users."]
+        - use: "[Apocalypse](https://www.nexusmods.com/skyrimspecialedition/mods/1090)"
+          add: [apocalypse-scripts]
+          text: "The author [expects a very small gain](https://www.nexusmods.com/skyrimspecialedition/mods/77161?tab=description), for when many scripts run at once."
+        - use: "[Archery Gameplay Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/24296)"
+          add: [ago-scripts]
+          text: "[Small speedups](https://www.nexusmods.com/skyrimspecialedition/mods/134699?tab=description)."
+        - use: "[Bow Rapid Combo V3](https://www.nexusmods.com/skyrimspecialedition/mods/89308)"
+          add: [bow-rapid-scripts]
+          text: "Avoids [script errors that pile up](https://www.nexusmods.com/skyrimspecialedition/mods/155002?tab=description) when you shoot a lot. Bow Rapid Combo V3 [doesn't go with](https://www.nexusmods.com/skyrimspecialedition/mods/89308?tab=description) Archery Gameplay Overhaul."
+        - use: "[Campfire](https://www.nexusmods.com/skyrimspecialedition/mods/667)"
+          add: [campfire-scripts]
+          text: "The scripts [no longer look for mods](https://www.nexusmods.com/skyrimspecialedition/mods/149913?tab=description) that you don't have. If you use [Go to Bed](https://www.nexusmods.com/skyrimspecialedition/mods/4224), the page of Campfire - Script Optimization [has a patch for it](https://www.nexusmods.com/skyrimspecialedition/mods/149913?tab=logs). Before version 1.2 of this patch, [several players](https://www.nexusmods.com/skyrimspecialedition/mods/149913?tab=posts&comment_id=154128048) [could no longer sleep](https://www.nexusmods.com/skyrimspecialedition/mods/149913?tab=posts&comment_id=154383792) in their tents."
+        - use: "[Combat Gameplay Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/33767)"
+          add: [cgo-scripts]
+          text: "[Small speedups](https://www.nexusmods.com/skyrimspecialedition/mods/143396?tab=description). Combat Gameplay Overhaul [doesn't go with](https://www.nexusmods.com/skyrimspecialedition/mods/33767?tab=description) FNIS."
+        - use: "[Dragonborn - Shouts Perk Tree](https://www.nexusmods.com/skyrimspecialedition/mods/41950)"
+          add: [dragonborn-shouts-fix]
+          text: "With the Paar Thur Nax perk, a script could [run forever and slow](https://www.nexusmods.com/skyrimspecialedition/mods/184688?tab=description) the game down. Each version of the mod has its file. If you already have the perk, the page [has cleaning steps](https://www.nexusmods.com/skyrimspecialedition/mods/184688?tab=description)."
+        - use: "[Enhanced Blood Textures](https://www.nexusmods.com/skyrimspecialedition/mods/2357)"
+          add: [ebt-scripts]
+          text: "Small speedups, and [a bigger one with](https://www.nexusmods.com/skyrimspecialedition/mods/76767?tab=description) the SPID version. [Not needed with](https://www.nexusmods.com/skyrimspecialedition/mods/76767?tab=description) the Lite version. Two players with the SPID version [no longer saw blood](https://www.nexusmods.com/skyrimspecialedition/mods/76767?tab=posts&comment_id=129140577) on the ground, [although they had installed](https://www.nexusmods.com/skyrimspecialedition/mods/76767?tab=posts&comment_id=140891173) PAPER. For others, PAPER [was missing](https://www.nexusmods.com/skyrimspecialedition/mods/76767?tab=posts&comment_id=122705370), or only one of the two mods was the SPID version."
+        - use: "[Footprints](https://www.nexusmods.com/skyrimspecialedition/mods/3808)"
+          add: [footprints-spid, footprints-spid-fix]
+          text: "Reworked scripts. Some players find that [only the NPCs leave footprints](https://www.nexusmods.com/skyrimspecialedition/mods/70978?tab=posts&comment_id=126237867), and for one of them, [resetting the footprints in the MCM menu](https://www.nexusmods.com/skyrimspecialedition/mods/70978?tab=posts&comment_id=126238872) solved it. Others find that [only their own character](https://www.nexusmods.com/skyrimspecialedition/mods/70978?tab=posts&comment_id=132105581) leaves some. With version 4.0.0 of the fix, [which is experimental](https://www.nexusmods.com/skyrimspecialedition/mods/70978?tab=posts&comment_id=136146114), two players say that [horses leave none](https://www.nexusmods.com/skyrimspecialedition/mods/70978?tab=posts&comment_id=131417279), and one of them says that version 3 works. The fix needs [a new game or a cleaned](https://www.nexusmods.com/skyrimspecialedition/mods/70978?tab=description) save."
+        - use: "[Frostfall](https://www.nexusmods.com/skyrimspecialedition/mods/671)"
+          add: [frostfall-scripts]
+          text: "A script ran for each magic effect on you. Now it runs [only for fire and frost](https://www.nexusmods.com/skyrimspecialedition/mods/65700?tab=description)."
+        - use: "[Gore](https://www.nexusmods.com/skyrimspecialedition/mods/85298)"
+          add: [cita-scripts]
+          text: "[Avoids script errors](https://www.nexusmods.com/skyrimspecialedition/mods/156029?tab=description). The files for Gore [are from August 2025](https://www.nexusmods.com/skyrimspecialedition/mods/156029?tab=description), and one player found that Gore 1.8.25 has [functions that are missing](https://www.nexusmods.com/skyrimspecialedition/mods/156029?tab=posts&comment_id=181374789) in them. [The same page has files](https://www.nexusmods.com/skyrimspecialedition/mods/156029?tab=logs) for [Lucifer](https://www.nexusmods.com/skyrimspecialedition/mods/44967), [Run For Your Lives](https://www.nexusmods.com/skyrimspecialedition/mods/2272), [Serana Dialogue Add-On](https://www.nexusmods.com/skyrimspecialedition/mods/32161) and [Skyrim's Paraglider](https://www.nexusmods.com/skyrimspecialedition/mods/53256)."
+        - use: "[Holidays](https://www.nexusmods.com/skyrimspecialedition/mods/1533)"
+          add: [holidays-script]
+          text: "On Heart's Day, a script could run forever in an inn with [fewer than 7 beds](https://www.nexusmods.com/skyrimspecialedition/mods/88254?tab=description)."
+        - use: "[Immersive Armors](https://www.nexusmods.com/skyrimspecialedition/mods/3479)"
+          add: [immersive-armors-skypatched]
+          text: "The [NPCs get the armors from](https://www.nexusmods.com/skyrimspecialedition/mods/168741?tab=description) [SkyPatcher](https://www.nexusmods.com/skyrimspecialedition/mods/106659) instead of a script. If you also [want the vendors to sell](https://www.nexusmods.com/skyrimspecialedition/mods/168741?tab=description) them, you need [Container Distribution Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120152), which [works from Skyrim 1.6.1130](https://www.nexusmods.com/skyrimspecialedition/mods/120152?tab=description). There's [no MCM menu anymore](https://www.nexusmods.com/skyrimspecialedition/mods/168741?tab=description), and you choose the options during the installation. Its author [recommends a new game](https://www.nexusmods.com/skyrimspecialedition/mods/168741?tab=description)."
+        - use: "[Interesting NPCs](https://www.nexusmods.com/skyrimspecialedition/mods/29194)"
+          add: [interesting-npcs-scripts]
+          text: "In the author's test, one script of Interesting NPCs made 11% [of all script calls](https://www.nexusmods.com/skyrimspecialedition/mods/87245?tab=description), and almost none with the fix. [You need](https://www.nexusmods.com/skyrimspecialedition/mods/87245?tab=description) [Rogue's Gallery](https://www.nexusmods.com/skyrimspecialedition/mods/99482)."
+        - use: "[Missives](https://www.nexusmods.com/skyrimspecialedition/mods/17576)"
+          add: [missives-timer]
+          text: "About 166 timers of the courier quests all [ran at the same moment](https://www.nexusmods.com/skyrimspecialedition/mods/204127?tab=description), every 6 hours of the game. With the fix, [they are spread out](https://www.nexusmods.com/skyrimspecialedition/mods/204127?tab=description). [Missives for the Good Guys](https://www.nexusmods.com/skyrimspecialedition/mods/98373) has this fix [since its version 1.41](https://www.nexusmods.com/skyrimspecialedition/mods/204127?tab=description). If you remove the fix in the middle of a playthrough, courier quests [may no longer fail](https://www.nexusmods.com/skyrimspecialedition/mods/204127?tab=description) when you're late."
+        - use: "[OBIS](https://www.nexusmods.com/skyrimspecialedition/mods/4145)"
+          add: [obis-scripts]
+          text: "[Small speedups](https://www.nexusmods.com/skyrimspecialedition/mods/123047?tab=description)."
+        - use: "[Ordinator](https://www.nexusmods.com/skyrimspecialedition/mods/1137)"
+          add: [ordinator-scripts]
+          text: "The author [expects a very small gain](https://www.nexusmods.com/skyrimspecialedition/mods/77433?tab=description), for fights with many scripts."
+        - use: "[SkyClimb](https://www.nexusmods.com/skyrimspecialedition/mods/97253)"
+          add: [skyclimb-nl]
+          text: "The search for something to climb runs in an SKSE plugin [instead of a script](https://www.nexusmods.com/skyrimspecialedition/mods/197784?tab=description) that never stops. [You also need](https://www.nexusmods.com/skyrimspecialedition/mods/197784?tab=description) [SkyClimb NG](https://www.nexusmods.com/skyrimspecialedition/mods/124203), which [isn't for 1.5.97](https://www.nexusmods.com/skyrimspecialedition/mods/124203?tab=description). The files of SkyClimb NL [have to overwrite the ones](https://www.nexusmods.com/skyrimspecialedition/mods/197784?tab=description) of SkyClimb. Its author [tested version 2.1.0 on 1.7.104](https://www.nexusmods.com/skyrimspecialedition/mods/197784?tab=description), and earlier versions on 1.6.1170."
+        - use: "[SPERG](https://www.nexusmods.com/skyrimspecialedition/mods/14180)"
+          add: [sperg-scripts]
+          text: "Some scripts of SPERG overloaded the script engine in big modlists. The author [expects a big improvement](https://www.nexusmods.com/skyrimspecialedition/mods/81597?tab=description) there."
+        - use: "[Strange Runes](https://www.nexusmods.com/skyrimspecialedition/mods/19456)"
+          add: [strange-runes-kid]
+          text: "The [runes appear faster](https://www.nexusmods.com/skyrimspecialedition/mods/101654?tab=description), according to its author, and it [works with more spell mods](https://www.nexusmods.com/skyrimspecialedition/mods/101654?tab=description). [You need](https://www.nexusmods.com/skyrimspecialedition/mods/101654?tab=description) KID and PapyrusUtil. If you get a message about a JSON file that can't be read, another mod [may have overwritten](https://www.nexusmods.com/skyrimspecialedition/mods/101654?tab=posts&comment_id=156810619) PapyrusUtil with an older version. Campfire and Simply Knock each [come with an older version](https://www.nexusmods.com/skyrimspecialedition/mods/101654?tab=posts&comment_id=156810619)."
+        - use: "[Summermyst](https://www.nexusmods.com/skyrimspecialedition/mods/6285)"
+          add: [summermyst-scripts]
+          text: "[Small speedups, and a few fixes](https://www.nexusmods.com/skyrimspecialedition/mods/78781?tab=description)."
+        - use: "[The Tools of Kagrenac](https://www.nexusmods.com/skyrimspecialedition/mods/14168)"
+          add: [kagrenac-scripts]
+          text: "With the barrier of Wraithguard, [hundreds of scripts could pile](https://www.nexusmods.com/skyrimspecialedition/mods/186831?tab=description) up during a fight."
+        - use: "[TK Dodge](https://www.nexusmods.com/skyrimspecialedition/mods/15309)"
+          add: [tk-dodge-re]
+          text: "Replaces the scripts of TK Dodge. It's installed over TK Dodge, of which you [only need the Meshes folder](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=description), as the page explains. [It doesn't go with](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=description) FNIS. With Nemesis, the files of TK Dodge RE [have to overwrite](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=description) the patch named TKUC in the folder of Nemesis. Some players [can't dodge with a gamepad](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=bugs&issue_id=715799). For one of them, the solution was [EnableSprintKeyDodge set to true](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=posts&comment_id=160246075) in the ini file of TK Dodge RE. Another one could [only dodge forward](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=posts&comment_id=159756499), and True Directional Movement solved it. According to players, the plugin of TK Dodge RE [doesn't load on Skyrim 1.7.104](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=posts&comment_id=181443507). They [share solutions in the comments](https://www.nexusmods.com/skyrimspecialedition/mods/56956?tab=posts&comment_id=177563982)."
+        - use: "[USSEP](https://www.nexusmods.com/skyrimspecialedition/mods/266)"
+          add: [valdr-scripts]
+          text: "A script of USSEP [keeps running after Valdr's quest](https://www.nexusmods.com/skyrimspecialedition/mods/69346?tab=description). With this mod, scripts [no longer pile up near](https://www.nexusmods.com/skyrimspecialedition/mods/69346?tab=description) Valdr. To install or remove this mod in the middle of a playthrough, [first go into a house](https://www.nexusmods.com/skyrimspecialedition/mods/69346?tab=description) where Valdr isn't."
+        - use: "[Vokrii](https://www.nexusmods.com/skyrimspecialedition/mods/26176)"
+          add: [vokrii-scripts]
+          text: "The author [expects a very small gain](https://www.nexusmods.com/skyrimspecialedition/mods/77356?tab=description), for fights with many scripts."
+        - use: "[Wet and Cold](https://www.nexusmods.com/skyrimspecialedition/mods/644)"
+          add: [wet-and-cold-scripts]
+          text: "The scripts [no longer look for mods](https://www.nexusmods.com/skyrimspecialedition/mods/150763?tab=description) that you don't have. The author [expects a minimal gain](https://www.nexusmods.com/skyrimspecialedition/mods/150763?tab=description)."
+        - use: "[XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988)"
+          add: [xpmsse-nemesis-fix, xpmsse-scripts]
+          text: "Both are for Nemesis users, and the files of the second one [go over those of the first](https://www.nexusmods.com/skyrimspecialedition/mods/82774?tab=description). [Two](https://www.nexusmods.com/skyrimspecialedition/mods/60363?tab=bugs&issue_id=995881) [players](https://www.nexusmods.com/skyrimspecialedition/mods/60363?tab=posts&comment_id=129106512) report crashes of the game with the first one, and two others say that Nemesis [itself crashed](https://www.nexusmods.com/skyrimspecialedition/mods/60363?tab=posts&comment_id=104283698) when the first one was turned on. The page of the second one [also asks for](https://www.nexusmods.com/skyrimspecialedition/mods/82774?tab=description) [XPMSSE - Fixed Scripts](https://www.nexusmods.com/skyrimspecialedition/mods/44252). [According to the author](https://www.nexusmods.com/skyrimspecialedition/mods/1988?tab=description) of XPMSSE, XPMSSE - Fixed Scripts makes the saves of SKSE bigger and doesn't work with Proteus. The author of the Optimised Scripts [repaired the problem of the bigger](https://www.nexusmods.com/skyrimspecialedition/mods/82774?tab=posts&comment_id=142998993) saves, and expects the Optimised Scripts to work without XPMSSE - Fixed Scripts too, but [hasn't checked all the code](https://www.nexusmods.com/skyrimspecialedition/mods/82774?tab=posts&comment_id=151240862)."
   - id: content
     title: World, textures and grass
     summary: Mods that give the game less to draw.
@@ -158,139 +280,277 @@ sections:
     title: Stability
     summary: Crashes, freezes, and bugs that waste your CPU and GPU.
     text:
-      - A crash fix only helps if you have the crash it fixes, and your crash log helps you find which one that is. Each SKSE plugin may also need an update when Bethesda updates the game, so the ones you don't need have a cost too.
+      - These mods fix crashes, freezes, or bugs that waste CPU or GPU time, when they aren't already in another section. Fixes for other things, like Player Eyes Blink Fix, aren't here. A few general bug fixes are here too, like USSEP and WACCF. I didn't find a measured gain for them.
+      - "A crash fix only helps if you have the crash it fixes, and your crash log helps you find which one that is. The fixes you don't need have a cost too: each SKSE plugin [may need an update](https://skse.silverlock.org/) when Bethesda updates the game."
+    table:
+      title: Fixes for popular mods
+      text: "Each mod in the first column has more than a million downloads on Nexus. Some of them, like RaceMenu and XPMSSE, are there because other mods need them, so you may have one without having chosen it for itself. The second column has a fix for a crash, a freeze or a loss of FPS that players have with this mod. If you don't have the problem, you don't need the fix. The status circle is about the fix beside it."
+      columns: [If you use, You can add, What it does]
+      rows:
+        - use: "[Capital Windhelm Expansion](https://www.nexusmods.com/skyrimspecialedition/mods/42990)"
+          add: [cwe-fixes]
+          text: "During the day, the loading screen at the eastern gate could stay forever, because one NPC [carries a knife with a faulty mesh](https://www.nexusmods.com/skyrimspecialedition/mods/93778?tab=description). Two players who also have [Interesting NPCs](https://www.nexusmods.com/skyrimspecialedition/mods/29194) [still crashed near the docks](https://www.nexusmods.com/skyrimspecialedition/mods/93778?tab=posts&comment_id=159967456), and one of them says that [it got better](https://www.nexusmods.com/skyrimspecialedition/mods/93778?tab=posts&comment_id=159985921) after removing what Interesting NPCs changes in the paths of the NPCs there. For the other one, [this changed nothing](https://www.nexusmods.com/skyrimspecialedition/mods/93778?tab=posts&comment_id=160024702)."
+        - use: "[Enhanced Lights and FX](https://www.nexusmods.com/skyrimspecialedition/mods/2424), with [SMIM](https://www.nexusmods.com/skyrimspecialedition/mods/659)"
+          add: [elfx-smim]
+          text: "In the author's test in the basement of Jorrvaskr, [60 FPS instead of 30](https://www.nexusmods.com/skyrimspecialedition/mods/5520?tab=description). It's a patch from 2017, and its [plugin goes right after](https://www.nexusmods.com/skyrimspecialedition/mods/5520?tab=description) EnhancedLightsandFX.esp. If EnhancedLightsandFX.esp is missing, [the game crashes](https://www.nexusmods.com/skyrimspecialedition/mods/5520?tab=description)."
+        - use: "[Fluffworks](https://www.nexusmods.com/skyrimspecialedition/mods/56361)"
+          add: [fluffworks-fix]
+          text: "When blood lands on an animal, the game [draws it on every layer](https://www.nexusmods.com/skyrimspecialedition/mods/173665?tab=description) of the fur. One player [went from 60-70 FPS](https://www.nexusmods.com/skyrimspecialedition/mods/173665?tab=description) to 30 or less in such fights. With the fix, the blood is only on the outer layer. The [files of the fix go over](https://www.nexusmods.com/skyrimspecialedition/mods/173665?tab=description) those of Fluffworks."
+        - use: "[Interesting NPCs](https://www.nexusmods.com/skyrimspecialedition/mods/29194)"
+          add: [interesting-npcs-freeze]
+          text: "The game could freeze, or [stay on a loading screen](https://www.nexusmods.com/skyrimspecialedition/mods/131848?tab=description), near Snapleg Cave and the Rift Watchtower. The fix also helped a player whose [game froze at the Sarethi Farm](https://www.nexusmods.com/skyrimspecialedition/mods/131848?tab=posts&comment_id=162669001)."
+        - use: "[Lux](https://www.nexusmods.com/skyrimspecialedition/mods/43158), with a grass mod like [Folkvangr](https://www.nexusmods.com/skyrimspecialedition/mods/44899)"
+          add: [southfringe]
+          text: "The game [could crash or freeze in](https://www.nexusmods.com/skyrimspecialedition/mods/98963?tab=posts&comment_id=151749386) Southfringe Sanctum. [The plugin of the fix goes before](https://www.nexusmods.com/skyrimspecialedition/mods/98963?tab=description) Lux. It [helped many players](https://www.nexusmods.com/skyrimspecialedition/mods/98963?tab=posts&comment_id=173766795), but [a few still have](https://www.nexusmods.com/skyrimspecialedition/mods/98963?tab=posts&comment_id=155895205) a crash or a freeze there. With ENB, the page of Folkvangr [recommends turning off](https://www.nexusmods.com/skyrimspecialedition/mods/44899?tab=description) the Complex Grass of ENB."
+        - use: "Nemesis"
+          add: [nemesis-start]
+          text: "For when Nemesis crashes or hangs [as soon as you click Launch](https://www.nexusmods.com/skyrimspecialedition/mods/130109?tab=description). Nemesis Fix.exe goes in the folder of Nemesis, and you [start it in place of](https://www.nexusmods.com/skyrimspecialedition/mods/130109?tab=description) the usual program. It runs Nemesis [on a single CPU core](https://www.nexusmods.com/skyrimspecialedition/mods/130109?tab=description). Nemesis [can still crash](https://www.nexusmods.com/skyrimspecialedition/mods/130109?tab=description) when you have a lot of animations, according to the page."
+        - use: "[Obscure's College of Winterhold](https://www.nexusmods.com/skyrimspecialedition/mods/20514), with Community Shaders"
+          add: [ocw-meshes]
+          text: "The College has [fewer separate pieces to draw](https://www.nexusmods.com/skyrimspecialedition/mods/139165?tab=description). One player [got at least 20 FPS more](https://www.nexusmods.com/skyrimspecialedition/mods/139165?tab=posts&comment_id=182941674), and another one [no longer loses 10](https://www.nexusmods.com/skyrimspecialedition/mods/139165?tab=posts&comment_id=158575132) when looking at the College. It's [made for the](https://www.nexusmods.com/skyrimspecialedition/mods/139165?tab=description) Light Limit Fix feature of Community Shaders. [Its files go over those](https://www.nexusmods.com/skyrimspecialedition/mods/139165?tab=description) of Obscure's College of Winterhold and [Praedy's College of Winterhold](https://www.nexusmods.com/skyrimspecialedition/mods/46334). If you have [Lux](https://www.nexusmods.com/skyrimspecialedition/mods/43158), the page advises hiding [most of the meshes](https://www.nexusmods.com/skyrimspecialedition/mods/139165?tab=description) of Lux and its patches that overwrite those of the College."
+        - use: "[Project AHO](https://www.nexusmods.com/skyrimspecialedition/mods/15996)"
+          add: [aho-patch]
+          text: "After the quest No Corpse, No Case, the game [could crash in the house of](https://www.nexusmods.com/skyrimspecialedition/mods/36915?tab=description) Shanath Selthri. This patch includes [the one that fixed it](https://www.nexusmods.com/skyrimspecialedition/mods/36915), so [you no longer need that one](https://www.nexusmods.com/skyrimspecialedition/mods/41751?tab=description). It also makes the [flight control machine lighter to draw](https://www.nexusmods.com/skyrimspecialedition/mods/41751?tab=description). One [table is missing from the main file](https://www.nexusmods.com/skyrimspecialedition/mods/41751?tab=posts&comment_id=87626393), and the file Table Mesh Fix of the same page adds it."
+        - use: "RaceMenu 0.4.16 on 1.5.97, [0.4.19.16 or 0.4.20 on 1.6.1170](https://www.nexusmods.com/skyrimspecialedition/mods/173617?tab=description), or 0.4.14 in VR"
+          add: [skee-cosave]
+          text: "The game could [crash while it loads a save](https://www.nexusmods.com/skyrimspecialedition/mods/173617?tab=description), when something is missing in what RaceMenu wrote for a character. The fix skips the faulty part and shows a message. This character can then [lose overlays or changes of body shape](https://www.nexusmods.com/skyrimspecialedition/mods/173617?tab=description), and you may have to apply them again. [Players ask for](https://www.nexusmods.com/skyrimspecialedition/mods/173617?tab=posts&comment_id=181575063) [a version for Skyrim 1.7.104](https://www.nexusmods.com/skyrimspecialedition/mods/173617?tab=posts&comment_id=175961925) and RaceMenu 0.5."
+        - use: "RaceMenu [0.4.16, on Skyrim 1.5.97](https://www.nexusmods.com/skyrimspecialedition/mods/70161?tab=description)"
+          add: [skee-leak]
+          text: "This version of RaceMenu doesn't free the memory of the armors it has shown. The game gets slower, and can [crash when the memory is full](https://www.nexusmods.com/skyrimspecialedition/mods/70161?tab=description). Newer versions of RaceMenu have the fix, but [they don't work on 1.5.97](https://www.nexusmods.com/skyrimspecialedition/mods/70161?tab=description)."
+        - use: "[Simple Children](https://www.nexusmods.com/skyrimspecialedition/mods/22789), with USSEP"
+          add: [simple-children-ussep]
+          text: "The loading screen could stay forever, because Simple Children uses something that USSEP [removed in its version 4.1.8](https://www.nexusmods.com/skyrimspecialedition/mods/39517?tab=description)."
+        - use: "[Simple Children](https://www.nexusmods.com/skyrimspecialedition/mods/22789), with [AI Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/21654)"
+          add: [simple-children-ai]
+          text: "This fixes the [same loading screen when you also](https://www.nexusmods.com/skyrimspecialedition/mods/65145?tab=description) have AI Overhaul. It replaces FacegenForKids.esp of Simple Children, and [the Simple Children patch of AI Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/42470) [then has to be removed](https://www.nexusmods.com/skyrimspecialedition/mods/65145?tab=description)."
+        - use: "Wonders of Weather"
+          add: [dragon-mounds]
+          text: "The game could crash when [rain falls on a dragon mound](https://www.nexusmods.com/skyrimspecialedition/mods/43188?tab=description). [The fix needs](https://www.nexusmods.com/skyrimspecialedition/mods/43188?tab=description) USSEP. If you have [Wyrmstooth](https://www.nexusmods.com/skyrimspecialedition/mods/45565), you also need the optional file of the page, or [three of its mounds](https://www.nexusmods.com/skyrimspecialedition/mods/43188?tab=description) don't display correctly."
+        - use: "[Wyrmstooth](https://www.nexusmods.com/skyrimspecialedition/mods/45565), with snow shaders like [Simplicity of Snow](https://www.nexusmods.com/skyrimspecialedition/mods/56235)"
+          add: [wyrmstooth-crash]
+          text: "The game could crash at Dead Ship Point, and also [while it prepares the grass cache](https://www.nexusmods.com/skyrimspecialedition/mods/127830?tab=description)."
+        - use: "[XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988), with the Divine Crusader armor of the Creation Club"
+          add: [crusader-sword]
+          text: "With swords on the back, the game could crash when you [put away or change the sword](https://www.nexusmods.com/skyrimspecialedition/mods/15089?tab=description) of this set."
+        - use: "[XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988), in VR"
+          add: [xpmsse-vr]
+          text: "With the first-person skeleton of XPMSSE, Skyrim VR could [crash, for example when you use magic](https://www.nexusmods.com/skyrimspecialedition/mods/34301?tab=description) or a bow. The files of the fix go [over those of XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/34301?tab=description)."
   - id: ai
     title: Modding with an AI assistant
     summary: Mods that let an assistant read your setup, or change it.
     text:
-      - With these mods, an assistant like Claude, ChatGPT or Gemini can look at your real modlist or your game, so you don't have to describe them. Most of them need an assistant that runs on your computer and supports MCP, which is a way for assistants to use other programs. Each page says which ones work.
-      - An assistant can be wrong, and most of these mods let it change things. You can tell it to ask you before each change. What the assistant reads is sent to the company that runs it, unless its AI model runs on your own computer. The next section is about using the assistant with this guide.
+      - With these mods, an assistant like Claude, ChatGPT or Gemini can look at your real modlist or your game, so you [don't have to describe them](https://www.nexusmods.com/skyrimspecialedition/mods/197975?tab=description). Most of them need an assistant that [runs on your computer and supports](https://www.nexusmods.com/skyrimspecialedition/mods/194799?tab=description) MCP, which is a way for assistants to use other programs. Each page says which ones work.
+      - An [assistant can be wrong](https://www.nexusmods.com/skyrimspecialedition/mods/176043?tab=posts&comment_id=167556827), and most of these mods let it change things. You can tell it to ask you before each change. What it reads [is sent to the company](https://www.nexusmods.com/skyrimspecialedition/mods/195413?tab=description) that runs it, unless its AI model runs on your own computer. The next section is about using the assistant with these notes.
+
+# Advice that is true of every mod. The entries never repeat it.
+advice_title: General advice
+advice:
+  - name: One mod at a time
+    text: A mod that helps on one setup can do nothing on another, or cost FPS. If you add it alone and compare your FPS in the same spot before and after, you know what it does on yours. Some mods create a cache, so only the second identical test gives a meaningful measure. With several mods at once, you can't tell which one helped and which one caused a problem.
+  - name: Before you install or update a mod
+    text: You can read its newest comments and its bug list on Nexus first. If a new version has a problem, other players may already have reported it there. Each mod you add can also bring bugs, especially after an update of that mod or of the game.
+  - name: Mods that have to work together
+    text: Whether two mods work together can depend on their versions. You can check on the page of each one which version of the other it needs, and check again when you update only one of them.
+  - name: Your saves
+    text: "If you copy the relevant files and your saves before you add, update or remove a mod, you can go back. Before you remove a mod of these notes, you can look at the Removal slice of its status circle: it says if removing the mod can damage your saves, or that I didn't find out."
 
 conflicts_title: What doesn't go together
 conflicts:
   - mods: Open Papyrus + Seamless Saving
-    effect: "**Your saves will be missing data.**"
+    effect: "**Your [saves will be missing data](https://www.nexusmods.com/skyrimspecialedition/mods/202134?tab=description).**"
   - mods: Open Papyrus + Papyrus Tweaks NG, Recursion Monitor, Script Latency Fix NG or GC Bug Fix
-    effect: Open Papyrus replaces them, so they have to be removed.
+    effect: Open Papyrus replaces them, [so they have to be removed](https://www.nexusmods.com/skyrimspecialedition/mods/202134?tab=description).
   - mods: Open Papyrus + SKSE Papyrus profilers
-    effect: The profilers won't see anything. Open Papyrus Profiler is made for Open Papyrus.
-  - mods: Community Shaders + ENB
-    effect: The game crashes. ENB Anti-Aliasing and ENB Frame Generation do nothing without ENB.
-  - mods: Open Shaders + Bottled Shaders or Community Shaders
-    effect: You can only have one of the three. Open Shaders and Bottled Shaders already include the add-ons of Community Shaders, so these add-ons have to be removed.
+    effect: "[The profilers won't see anything](https://www.nexusmods.com/skyrimspecialedition/mods/202134?tab=description). For Open Papyrus, there's Open Papyrus Profiler."
+  - mods: "Two of these: ENB, Community Shaders, Open Shaders, Bottled Shaders"
+    merges: [Community Shaders + ENB, Open Shaders + Bottled Shaders or Community Shaders]
+    effect: "You can only have one of the four. With ENB and Community Shaders, [the game crashes](https://www.nexusmods.com/skyrimspecialedition/mods/86492?tab=description). According to one player, Open Shaders [turns itself off](https://www.nexusmods.com/skyrimspecialedition/mods/180419?tab=posts&comment_id=181955799) when it finds ENB, and no version of Community Shaders works with ENB. Open Shaders and Bottled Shaders [replace Community Shaders](https://www.nexusmods.com/skyrimspecialedition/mods/192816?tab=description) and already contain its add-ons, so the [separate ones have to be removed](https://www.nexusmods.com/skyrimspecialedition/mods/180419?tab=description). ENB Anti-Aliasing and ENB Frame Generation [do nothing without](https://www.nexusmods.com/skyrimspecialedition/mods/144507?tab=description) ENB."
   - mods: Theo's Render Pipeline + another upscaler or frame generation
-    effect: The other one has to be off. The upscaling of Community Shaders is the only exception. It stays on, and the frame generation and the Reflex of Community Shaders have to be off.
+    effect: "[The other one has to be off](https://www.nexusmods.com/skyrimspecialedition/mods/192113?tab=description). The only exception is the upscaling of Community Shaders, which stays on. [The frame generation and the Reflex](https://www.nexusmods.com/skyrimspecialedition/mods/192113?tab=description) of Community Shaders have to be off."
   - mods: Community Shaders + PureDark's upscaler, EVLaS, AELAS, Trainwreck or "Shader Tools"
-    effect: Incompatible. Under "Shader Tools", the page of Community Shaders names "Parallax Fix" and "ShaderTools Updated", without links. SSE Parallax Shader Fix and [its updated version](https://www.nexusmods.com/skyrimspecialedition/mods/66284) are mods of this kind.
-  - mods: Community Shaders + Faster Lighting
-    effect: Since its version 2.1, Community Shaders turns itself off when Faster Lighting is installed. Faster Lighting is for players who don't use Community Shaders.
+    effect: Incompatible. [Under "Shader Tools"](https://www.nexusmods.com/skyrimspecialedition/mods/86492?tab=description), the page of Community Shaders names "Parallax Fix" and "ShaderTools Updated", without links. SSE Parallax Shader Fix and [its updated version](https://www.nexusmods.com/skyrimspecialedition/mods/66284) are mods of this kind.
   - mods: SPS texture streaming + Texture Downscaler
-    effect: They do the same work. SPS shrinks the distant textures only, and only when your VRAM is full, so you lose less detail. If that isn't enough, there's Texture Downscaler, with the texture streaming of SPS turned off.
+    effect: "[They do the same work](https://www.nexusmods.com/skyrimspecialedition/mods/194164?tab=description). SPS only shrinks the distant textures, and [only when your VRAM is full](https://www.nexusmods.com/skyrimspecialedition/mods/194164?tab=description), so you lose less detail. If that isn't enough, there's Texture Downscaler, with the texture streaming of SPS turned off."
   - mods: NextGen Disk Cache + Disk Cache Enabler
-    effect: Both use your RAM as a cache. Disk Cache Enabler keeps the files that the game has already read. NextGen Disk Cache also loads files in advance when the game starts, before the game asks for them, so NextGen Disk Cache does more if your game is on an SSD. The author of NextGen Disk Cache asks you to remove Disk Cache Enabler. On a hard disk, NextGen Disk Cache does nothing, and Disk Cache Enabler can help.
+    effect: "[Both use your RAM](https://www.nexusmods.com/skyrimspecialedition/mods/100975?tab=posts&comment_id=134977280) as a cache. Disk Cache Enabler keeps the files that the game has already read. NextGen Disk Cache also loads files when the game starts, [before the game asks for them](https://www.nexusmods.com/skyrimspecialedition/mods/185563?tab=description), but [not on a hard disk](https://www.nexusmods.com/skyrimspecialedition/mods/185563?tab=description). [Its author asks you to remove](https://www.nexusmods.com/skyrimspecialedition/mods/185563?tab=description) Disk Cache Enabler. One player explains that Disk Cache Enabler [helps more on a hard disk](https://www.nexusmods.com/skyrimspecialedition/mods/100975?tab=posts&comment_id=161985283) than on an SSD."
   - mods: Dynamic Settings + SSE FPS Stabilizer
-    effect: Both change the same settings. You set Dynamic Settings in the game and see the result at once. SSE FPS Stabilizer is for players who know the ini settings and want to choose themselves which ones change at each of its ten levels.
+    effect: Both [change the same settings](https://www.nexusmods.com/skyrimspecialedition/mods/185412?tab=description). With Dynamic Settings, you change them in the game and [see most results at once](https://www.nexusmods.com/skyrimspecialedition/mods/185412?tab=description). According to the author of Dynamic Settings, having both [might not be a good idea](https://www.nexusmods.com/skyrimspecialedition/mods/185412?tab=description). SSE FPS Stabilizer is for players who know the ini settings and want to choose themselves which ones change at [each of its ten levels](https://www.nexusmods.com/skyrimspecialedition/mods/38438?tab=description).
   - mods: UOSC + Vanilla Script (micro)Optimizations, Vanilla Scripting Enhancements or CritterSpawn Congestion Fix
-    effect: UOSC already has the others in it, so you can remove them.
+    effect: The others are already in UOSC, [so you can remove them](https://www.nexusmods.com/skyrimspecialedition/mods/122999?tab=description).
   - mods: UOSC + SCROTE
-    effect: Fine, as long as SimplyOptimizedScripts.esl loads after UOSC.esl.
+    effect: Fine, [as long as SimplyOptimizedScripts.esl loads after](https://www.nexusmods.com/skyrimspecialedition/mods/122999?tab=description) UOSC.esl.
   - mods: Critter Master + UOSC
-    effect: Fine, as long as the critter scripts of Critter Master overwrite those of UOSC.
+    effect: Fine, [as long as the critter scripts](https://www.nexusmods.com/skyrimspecialedition/mods/141745?tab=description) of Critter Master overwrite those of UOSC.
   - mods: Critter Master + CritterSpawn Congestion Fix
-    effect: According to its author, Critter Master gives less work to the part of the game that runs scripts. If another of your mods changes how critters behave, CritterSpawn Congestion Fix is the safer choice. If you have UOSC, CritterSpawn Congestion Fix is already in it.
+    effect: According to its author, Critter Master [gives less work](https://www.nexusmods.com/skyrimspecialedition/mods/141745?tab=description) to the part of the game that runs scripts. If another of your mods changes how critters behave, CritterSpawn Congestion Fix [is the safer choice](https://www.nexusmods.com/skyrimspecialedition/mods/141745?tab=description). If you have UOSC, CritterSpawn Congestion Fix [is already in it](https://www.nexusmods.com/skyrimspecialedition/mods/122999?tab=description).
   - mods: Water Collision Crash Fix NG + BGSWaterCollision - CrashFix
-    effect: They're for the same crash, so you can choose one of the two. Water Collision Crash Fix NG is open source and fixes the cause of the crash. If you already have the other one and the crash is gone, you can keep it.
+    effect: Both are [for the same crash](https://www.nexusmods.com/skyrimspecialedition/mods/190886?tab=description), and [they aren't compatible](https://www.nexusmods.com/skyrimspecialedition/mods/190886?tab=description), so you can only have one of the two. Water Collision Crash Fix NG is open source and [fixes the cause of the crash](https://www.nexusmods.com/skyrimspecialedition/mods/190886?tab=description). If you already have the other one and the crash is gone, you can keep it.
   - mods: Faster USVFS + Parallel USVFS
-    effect: They replace the same files of MO2, so you can only have one. Parallel USVFS is made from Faster USVFS and adds more speedups for very big modlists.
-  - mods: Faster Archives + Faster File Copy
-    effect: Faster Archives turns Faster File Copy off. Faster File Copy is for a slow CPU with plenty of RAM, and doesn't change your archives. Faster Archives changes them, and with a copy of them somewhere else you can go back.
+    effect: They [replace the same files](https://www.nexusmods.com/site/mods/2690?tab=posts&comment_id=181724517) of MO2, so you can only have one. Parallel USVFS [is made from](https://www.nexusmods.com/site/mods/2690?tab=posts&comment_id=181245027) Faster USVFS and adds more speedups for very big modlists.
   - mods: ENB Frame Generation + SSE ReShade Helper
-    effect: Incompatible.
+    effect: "[Incompatible](https://www.nexusmods.com/skyrimspecialedition/mods/144507?tab=description)."
   - mods: ENB Frame Generation + SSE Display Tweaks
-    effect: It works, but the page of ENB Frame Generation says that Display Tweaks is "not recommended".
-  - mods: SSE FPS Stabilizer + SSE Display Tweaks
-    effect: The page of SSE FPS Stabilizer says that some people had problems with both, and that others had none. If you have problems with both, you can remove SSE FPS Stabilizer.
-  - mods: Special K + ENB
-    effect: Incompatible.
+    effect: It works, but the page of ENB Frame Generation says that Display Tweaks is ["not recommended"](https://www.nexusmods.com/skyrimspecialedition/mods/144507?tab=description).
   - mods: eFPS + mods that move or remove buildings
-    effect: You need a patch.
+    effect: "[You need a patch](https://www.nexusmods.com/skyrimspecialedition/mods/54907?tab=description)."
   - mods: eFPS + H.O.A.
-    effect: The game crashes.
+    effect: "[The game crashes](https://www.nexusmods.com/skyrimspecialedition/mods/149004?tab=description)."
   - mods: Crowd Engine + Multithreaded Physics NG
-    effect: They're made to work together, but the only test by the author of Crowd Engine with both ended in a crash. If you add them one after the other, you see which one causes a problem.
+    effect: They're [made to work together](https://www.nexusmods.com/skyrimspecialedition/mods/202730?tab=description), and the physics needed half as much time in the only test by the author of Crowd Engine with both. That test [ended in a crash](https://www.nexusmods.com/skyrimspecialedition/mods/202730?tab=description) after 4 minutes. The author finds it fine to try, but doesn't recommend it yet for battles of many hundreds.
   - mods: Inventory Lag Fix + Menus Lag Fix
-    effect: They fix the same freezes, so you can choose one of the two. Menus Lag Fix is for VR, or for a magic menu that is slow because you know a lot of spells. Inventory Lag Fix also shows the details of each item faster, and its author measured the gain and checked that the menus still show the same information.
+    effect: Both fix the same freezes, so you can [choose one of the two](https://www.nexusmods.com/skyrimspecialedition/mods/202276?tab=description). Menus Lag Fix [works in VR too](https://www.nexusmods.com/skyrimspecialedition/mods/202276?tab=logs), and also speeds up a magic menu that is slow because you know a lot of spells. Inventory Lag Fix also shows the [details of each item faster](https://www.nexusmods.com/skyrimspecialedition/mods/199697?tab=description), and its author measured the gain and checked that the menus [still show the same information](https://www.nexusmods.com/skyrimspecialedition/mods/199697?tab=description).
   - mods: Crash Logger SSE AE VR + Trainwreck
-    effect: The page of Crash Logger SSE AE VR says that you can only have one crash logger active at a time. Community Shaders lists Trainwreck as incompatible.
-  - mods: Open Animation Replacer + Dynamic Animation Replacer
-    effect: Incompatible, according to the page of Open Animation Replacer. The mods made for Dynamic Animation Replacer also work with Open Animation Replacer.
+    effect: The page of Crash Logger SSE AE VR says that you can [only have one crash logger active](https://www.nexusmods.com/skyrimspecialedition/mods/59818?tab=description) at a time. Community Shaders lists Trainwreck [as incompatible](https://www.nexusmods.com/skyrimspecialedition/mods/86492?tab=description).
+  - mods: SPO + Lux
+    effect: "The game [can crash in a few places](https://www.nexusmods.com/skyrimspecialedition/mods/43158?tab=description), mostly with JK's patches: the Winking Skeever, the Bee and Barb, Haelga's Bunkhouse, Candlehearth Hall and the halls of the College of Winterhold. According to the page of Lux, deleting what SPO changes in these places solves it."
+  - mods: PureDark's upscaler with DLAA + the Edge AA of ENB
+    effect: "The Edge AA of ENB [has to be off](https://www.nexusmods.com/skyrimspecialedition/mods/80343?tab=description)."
+  - mods: Frame generation of Community Shaders + ReShade
+    effect: "After a few minutes, the frame generation stops and [the FPS stay low until you restart the game](https://www.nexusmods.com/skyrimspecialedition/mods/192945?tab=description), according to a setup guide."
   - mods: SexLab P+ + SLAS
-    effect: SexLab P+ has its own animation search, so SLAS has to be removed.
+    effect: SexLab P+ [has its own animation search](https://slp-community.github.io/SexLab-Wiki/faq), so SLAS has to be removed.
   - mods: Animation Limit Crash Fix + Engine Fixes
-    effect: Animation Limit Crash Fix needs bAnimationLoadSignedCrash set to false in EngineFixes.toml.
+    effect: Animation Limit Crash Fix needs bAnimationLoadSignedCrash [set to false](https://www.nexusmods.com/skyrimspecialedition/mods/31146?tab=description) in EngineFixes.toml.
 
-assistant_title: Use this guide with an AI assistant
+assistant_title: Use these notes with an AI assistant
 assistant:
   - name: What it can do for you
-    text: "An assistant like ChatGPT, Claude or Gemini can compare your list of mods with this guide. It can tell you which entries match your stated problem, and which of your mods the guide lists as incompatible. It can also be wrong, so what it says is worth a check before you change your game."
-  - name: Give it the guide
-    text: "Without the guide, an assistant may not know the newest mods. [llms-full.txt](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms-full.txt) is the whole guide in one text file, and it's also in the download. You can attach the file to your message. The address of the file can work too, but some assistants only get a summary of the page that way. If the file is too long for your assistant, there's [llms.txt](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms.txt), which is a summary with a link to each page."
+    text: An assistant like ChatGPT, Claude or Gemini can compare your list of mods with these notes. It can tell you which entries match your problem, and which of your mods are listed here as incompatible. It can also be wrong, so what it says is worth a check before you change your game.
+  - name: Give it the notes
+    text: Without the notes, an assistant may not know the newest mods. [llms-full.txt](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms-full.txt) has all the notes in one text file, and it's also in the download. You can attach it to your message. Giving the address of the file can work too, but some assistants [only get a summary](https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior) of the page that way. If the file is too long for your assistant, there's [llms.txt](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms.txt), a summary with a link to each page.
   - name: Give it your list of mods
-    text: "An assistant on a website can't see your game. Mod Organizer 2 can write your list to a file. To do that, right-click a mod, choose All Mods, then Export to csv, and select only the active mods. If you use another mod manager, a text file with the names of your mods is enough. With the file, it helps to give your game version, graphics card and processor, whether you use Community Shaders, ENB or neither, and what's wrong."
+    text: An assistant on a website can't see your game, but Mod Organizer 2 can write your list of mods to a file. To do that, right-click a mod, choose All Mods, [then Export to csv](https://github.com/ModOrganizer2/modorganizer/blob/4ba22f0d8b6f9e08e44008b8395cd774551b4ebe/src/modlistcontextmenu.cpp#L101), and select [only the active mods](https://github.com/ModOrganizer2/modorganizer/blob/4ba22f0d8b6f9e08e44008b8395cd774551b4ebe/src/modlistviewactions.cpp#L353). With another mod manager, a text file with the names of your mods is enough. It also helps to give your game version, graphics card and processor, whether you use Community Shaders, ENB or neither, and what's wrong.
   - name: Its answer
-    text: "If you ask it to quote the guide, you can see what comes from the guide and what doesn't. The guide is only about performance, crashes and freezes. For anything else, you can ask it for a link. To catch the assistant's mistakes, you can read the page of each mod, and make one change at a time."
+    text: If you ask it to quote the notes, you can see what comes from them and what doesn't. The notes are about speed, waiting times, crashes and freezes. For anything else, you can ask it for a link. To catch the assistant's mistakes, you can read the page of each mod, and make one change at a time.
   - name: Assistants that run on your computer
-    text: "With some mods, like MCP - MO2 or houseCARL, the assistant reads your modlist by itself, so you don't have to export anything. They're in the section Modding with an AI assistant, with what each one can change."
+    text: With some mods, like MCP - MO2 or houseCARL, the assistant [reads your modlist by itself](https://www.nexusmods.com/skyrimspecialedition/mods/197975?tab=description), and you have nothing to export. They're in the section Modding with an AI assistant, with what each one can change.
 assistant_example_title: An example you can adapt
-assistant_example: "Read the attached guide, llms-full.txt, and my list of mods. My game is Skyrim AE 1.6.1170 with ENB. I have an RTX 4070 and a Ryzen 5 5600. In towns I drop to 40 FPS, and my GPU usage is about 60% without any FPS limit. Which of my mods don't go together? Which mods of the guide match my problem, and in which order should I try them? Quote the guide for each answer, and tell me when something doesn't come from it."
+assistant_example: "Read the attached notes, llms-full.txt, and my list of mods. My game is Skyrim AE 1.6.1170 with ENB. I have an RTX 4070 and a Ryzen 5 5600. In towns I drop to 40 FPS, and my GPU usage is about 60% without any FPS limit. Which of my mods don't go together? Which mods of the notes match my problem, and in which order should I try them? Quote the notes for each answer, and tell me when something doesn't come from them."
 
 files_title: The files in the download
 files:
   - name: How to use them
-    text: "To use them, install the download of this guide with your mod manager, like a mod. It goes after the mods that these files belong to, and its files have to overwrite theirs. They are complete files: the default settings of each mod, with only the values below changed. If you already have your own settings in one of them, you can delete that file from the download you installed."
+    text: "To use them, install the download of these notes with your mod manager, like a mod. It goes after the mods that these files belong to, and its files have to overwrite theirs. Each file is complete. SSEFpsStabilizer.ini is my file from 2021, as an example, and the others hold the default settings of the mod, with only the values below changed. If you already have your own settings in one of them, you can delete that file from the download you installed."
   - name: EngineFixes.toml
-    text: "The default settings of Engine Fixes 7.0.20, with four values changed (not for VR). The 7.0.21 beta for the game version 1.7.99 has one more setting, bStuckMouseButtons, which stays on when the file doesn't have it. With the file in the download, Engine Fixes deletes the SKSE files of saves that no longer exist (bCleanSKSECoSaves), makes quicksaves behave like normal saves (bRegularQuicksaves), makes waiting with T much faster (fSleepWaitTimeModifier), and shows a message when you quit if there was an error in the paths that NPCs follow (bPrecomputedPathHasErrors). Animation Limit Crash Fix needs bAnimationLoadSignedCrash set to false."
+    text: The default settings of Engine Fixes 7.0.20, with four values changed (not for VR). With the file in the download, Engine Fixes [deletes the SKSE files of saves](https://github.com/aers/EngineFixesSkyrim64/blob/b289e3deae71ce3915bb19c5faeeda8bf6c6a25c/src/clean_cosaves.cpp#L47-L70) that no longer exist (bCleanSKSECoSaves), makes quicksaves [behave like normal saves](https://github.com/aers/EngineFixesSkyrim64/blob/b289e3deae71ce3915bb19c5faeeda8bf6c6a25c/Skyrim/Data/SKSE/Plugins/EngineFixes.toml#L57) (bRegularQuicksaves), makes [waiting with T much faster](https://github.com/aers/EngineFixesSkyrim64/blob/b289e3deae71ce3915bb19c5faeeda8bf6c6a25c/Skyrim/Data/SKSE/Plugins/EngineFixes.toml#L62) (fSleepWaitTimeModifier), and shows a message when you quit [if there was an error](https://github.com/aers/EngineFixesSkyrim64/blob/b289e3deae71ce3915bb19c5faeeda8bf6c6a25c/Skyrim/Data/SKSE/Plugins/EngineFixes.toml#L78) in the paths that NPCs follow (bPrecomputedPathHasErrors). Animation Limit Crash Fix needs [bAnimationLoadSignedCrash set to false](https://www.nexusmods.com/skyrimspecialedition/mods/31146?tab=description). The 7.0.21 beta for the game version 1.7.99 has one more setting, bStuckMouseButtons, which [stays on when the file doesn't](https://github.com/aers/EngineFixesSkyrim64/blob/b289e3deae71ce3915bb19c5faeeda8bf6c6a25c/src/settings.h#L47) have it.
   - name: po3_Tweaks.ini
-    text: "The default settings of powerofthree's Tweaks 1.18.0, with three experimental options turned on. Two make random numbers faster for scripts (bFastRandomInt and bFastRandomFloat), and the third cleans up effects left behind on NPCs (bCleanOrphanedActiveEffects). The settings changed their names in version 1.17.0, so an older version ignores the ones in this file. If you have one, you can turn on the same three options in your own file."
+    text: The default settings of powerofthree's Tweaks 1.18.0, with [three experimental options](https://www.nexusmods.com/skyrimspecialedition/mods/51073?tab=description) turned on. Two [make random numbers faster](https://www.nexusmods.com/skyrimspecialedition/mods/51073?tab=description) for scripts (bFastRandomInt and bFastRandomFloat), and the third [cleans up effects left behind](https://www.nexusmods.com/skyrimspecialedition/mods/51073?tab=description) on NPCs (bCleanOrphanedActiveEffects). The settings got [new names in version 1.17.0](https://www.nexusmods.com/skyrimspecialedition/mods/51073?tab=logs), so an older version ignores the ones in this file. If you have one, you can turn on the same three options in your own file.
   - name: SSEDisplayTweaks.ini
-    text: "The default settings of SSE Display Tweaks, with five values changed for G-Sync and FreeSync screens: a borderless window (Fullscreen and Borderless), no VSync (EnableVSync and EnableTearing), and a limit of 140 FPS for a 144 Hz screen (FramerateLimit). For another screen, you can set FramerateLimit a few FPS below its refresh rate. If your screen has neither G-Sync nor FreeSync, you can delete this file. If you use an ENB, the game may freeze when it starts, unless ForceVSync is false in enblocal.ini."
+    text: "The default settings of SSE Display Tweaks, with five values changed for G-Sync and FreeSync screens: a borderless window (Fullscreen and Borderless), no VSync (EnableVSync and EnableTearing), and a limit of 140 FPS for a 144 Hz screen (FramerateLimit). For another screen, you can set FramerateLimit a few FPS below its refresh rate. If your screen has neither G-Sync nor FreeSync, you can delete this file. With an ENB, EnableTearing needs [ForceVSync=false in enblocal.ini](https://www.nexusmods.com/skyrimspecialedition/mods/34705?tab=description)."
+  - name: SSEFpsStabilizer.ini
+    text: My file from 2021 for SSE FPS Stabilizer, as an example of its ten levels. The target is 59 FPS (TargetFps), and the levels change how far away you still see land, trees, objects, items and NPCs. The right values depend on your computer and on the FPS you want. Without SSE FPS Stabilizer, this file does nothing.
   - name: llms-full.txt
-    text: The whole guide as text, to give to an AI assistant. The game doesn't use it.
-  - name: SSE FPS Stabilizer ini file
-    text: An example from 2021, as a separate download. The right values depend on your computer and on the FPS you want.
+    text: All the notes as text, for an AI assistant. The game doesn't use it.
 
 modders_title: For modders
 modders:
-  - Big textures fill the VRAM of your players. Cathedral Assets Optimizer helps with their resolution and their compression, and [this CAO 64 guide](https://www.nexusmods.com/skyrimspecialedition/mods/50494) also explains how to pack archives without compression to save some CPU.
-  - Occlusion planes in your interiors and exteriors give the game less to draw, like those of SPO and eFPS.
-  - Things hidden below -30,000 on the Z axis cause problems in the engine. [These scripts](https://www.nexusmods.com/skyrimspecialedition/mods/66652) correct a mod that hides things that low.
-  - SPID, KID, Base Object Swapper and SKSE plugins can do many things without Papyrus scripts. SKSE plugins are written in C++. Skyrim Platform lets you write in TypeScript instead, and [Papyrus-2-Typescript](https://www.nexusmods.com/skyrimspecialedition/mods/56916) helps you convert your scripts.
-  - If you need Papyrus, the optimized scripts of this guide are good examples, and there are notes for mod authors on the [Open Papyrus](https://www.nexusmods.com/skyrimspecialedition/mods/202134) page.
-  - If your SKSE plugin has to work on another version of the game, an AI assistant can help with [SPUE](https://www.nexusmods.com/skyrimspecialedition/mods/199798) or [EVERY RUNTIME](https://www.nexusmods.com/skyrimspecialedition/mods/202809). Both give it the instructions for this work. SPUE updates a plugin to the current version of AE, and EVERY RUNTIME is made for Claude.
+  - "[Big textures fill the VRAM](https://www.nexusmods.com/skyrimspecialedition/mods/23316?tab=description) of your players. Cathedral Assets Optimizer helps with their resolution and their compression, and [this CAO 64 guide](https://www.nexusmods.com/skyrimspecialedition/mods/50494) also explains how to pack archives without compression to save some CPU."
+  - With occlusion planes in your interiors and exteriors, like those of SPO and eFPS, [the game has less to draw](https://www.nexusmods.com/skyrimspecialedition/mods/54907?tab=description).
+  - Things hidden below -30,000 on the Z axis [cause problems in the engine](https://www.nexusmods.com/skyrimspecialedition/mods/66652?tab=description). If a mod does that, [these scripts](https://www.nexusmods.com/skyrimspecialedition/mods/66652) correct it.
+  - SPID, KID, Base Object Swapper and SKSE plugins can do many things without Papyrus scripts. SKSE plugins are written in C++. If you prefer TypeScript, there's Skyrim Platform, and [Papyrus-2-Typescript](https://www.nexusmods.com/skyrimspecialedition/mods/56916) converts [the function headers](https://www.nexusmods.com/skyrimspecialedition/mods/56916?tab=description) of Papyrus scripts, so that you can call them from TypeScript.
+  - If you need Papyrus, the optimized scripts in these notes are good examples, and the [Open Papyrus](https://www.nexusmods.com/skyrimspecialedition/mods/202134) page [has notes for mod authors](https://www.nexusmods.com/skyrimspecialedition/mods/202134?tab=description).
+  - "If your SKSE plugin has to work on another version of the game, [Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/32444) gives it [the addresses of the game's functions](https://www.nexusmods.com/skyrimspecialedition/mods/32444?tab=description) in each version that it covers. An AI assistant can help with this work. [SPUE](https://www.nexusmods.com/skyrimspecialedition/mods/199798) and [EVERY RUNTIME](https://www.nexusmods.com/skyrimspecialedition/mods/202809) give it the instructions, and both use Address Library. SPUE updates a plugin [to the version of the game that you have installed](https://www.nexusmods.com/skyrimspecialedition/mods/199798?tab=description), and can patch a DLL whose source code is missing. EVERY RUNTIME [is made for Claude](https://www.nexusmods.com/skyrimspecialedition/mods/202809?tab=description), and makes [one DLL for each of the common versions](https://www.nexusmods.com/skyrimspecialedition/mods/202809?tab=description), from 1.5.97 to 1.7."
 
-retired_title: No longer in the guide
+considered_title: Considered but not included
+considered_note: These mods were considered for inclusion, but weren't included. The reasons are from December 2026. Mods change, so I can include one of them later.
+considered:
+  - name: Auto BSA
+    reason: "it packs loose files into archives, so the game starts faster: [3 min 49 s instead of 5 min](https://www.nexusmods.com/skyrimspecialedition/mods/184884?tab=description) on one modlist, according to its author. These notes have Cached Recursive Directory Walk for loose files, because it doesn't touch your mods, and one start went [from 3 min 38 s to 36 s](https://www.nexusmods.com/skyrimspecialedition/mods/186434?tab=description) with it, on another PC. The files of Auto BSA are still [marked as experimental](https://www.nexusmods.com/skyrimspecialedition/mods/184884?tab=files), and its page warns that [it may not handle every case yet](https://www.nexusmods.com/skyrimspecialedition/mods/184884?tab=description)."
+  - name: SwiftSaveMenus
+    reason: "it shows the list of your saves faster. [Its measurements](https://github.com/andypenno/SwiftSaveMenus/blob/d82dfd5e11cc0a3372966ef00049242ade975164/docs/save-pipeline.md#L29-L38) were made on a Steam Deck, and I didn't find one on Windows. Except [with MO2 on Windows](https://github.com/andypenno/SwiftSaveMenus/blob/d82dfd5e11cc0a3372966ef00049242ade975164/src/Cosaves/StartupPruning.cpp#L144-L148), it also [deletes the SKSE file](https://www.nexusmods.com/skyrimspecialedition/mods/200029?tab=description) of a save that it no longer finds, unless you turn that off with EnableCosavePruning in its ini file. If you had only moved or renamed the save, its SKSE file is then lost. With BackupPrunedCosaves=1, SwiftSaveMenus [moves these files to another folder](https://www.nexusmods.com/skyrimspecialedition/mods/200029?tab=description) instead of deleting them."
+  - name: Svelte - VRAM Saver
+    reason: "it makes textures smaller while the game loads them, and two players report more FPS. One of them finds that [the distant landscape looks ugly](https://www.nexusmods.com/skyrimspecialedition/mods/184228?tab=posts&comment_id=172267877) with it, and the other one had [a small freeze every 5 seconds](https://www.nexusmods.com/skyrimspecialedition/mods/184228?tab=posts&comment_id=172333725). A third player got [a blurry map](https://www.nexusmods.com/skyrimspecialedition/mods/184228?tab=posts&comment_id=171908417), and its author gave [a fix for some maps](https://www.nexusmods.com/skyrimspecialedition/mods/184228?tab=posts&comment_id=171937244). Texture Downscaler, which is in these notes, comes [from the idea of Svelte](https://www.nexusmods.com/skyrimspecialedition/mods/187049?tab=description). I chose it because it has [four presets](https://www.nexusmods.com/skyrimspecialedition/mods/187049?tab=description), and because you can give each texture folder its own limit, in the game too if you have SKSE Menu Framework."
+  - name: Door Preloader
+    reason: "it loads the models behind a door while you walk to it. For doors, I chose LoadingFlow, because it removes the loading screen and [shortens the waits before and after the load](https://www.nexusmods.com/skyrimspecialedition/mods/197822?tab=description). It also loads the models behind the nearby doors ahead of time, and [this is on by default](https://github.com/RandyLuaW/LoadingFlow/blob/1ec0758aa7e9e08006e072a699dc29a73f614a98/src/main.cpp#L110). Its author measured that part: [the load takes as long as without it](https://www.nexusmods.com/skyrimspecialedition/mods/197822?tab=description). I didn't find a measurement of Door Preloader. One player says that [the game now loads in a fraction of a second](https://www.nexusmods.com/skyrimspecialedition/mods/198717?tab=posts&comment_id=182158002), and another one uses [both mods together](https://www.nexusmods.com/skyrimspecialedition/mods/198717?tab=posts&comment_id=182127126). Its author has [only tested it on 1.7.104](https://www.nexusmods.com/skyrimspecialedition/mods/198717?tab=description), and says that it [may add stutters](https://www.nexusmods.com/skyrimspecialedition/mods/198717?tab=description) in some areas."
+  - name: Open World
+    reason: "you see the place behind a door or a city gate, and you walk into it [without a loading screen](https://www.nexusmods.com/skyrimspecialedition/mods/199801?tab=description). I chose LoadingFlow, because it [keeps the two places separate](https://www.nexusmods.com/skyrimspecialedition/mods/197822?tab=description), so the game doesn't draw both at once. Open World draws both, and when that costs too many FPS, its page advises you to [draw fewer places](https://www.nexusmods.com/skyrimspecialedition/mods/199801?tab=description). It changes a lot from one week to the next: its author keeps a public list of its problems, with [rare crashes and freezes](https://github.com/OneManMonkeySquad/SeamlessSkyrim/blob/a59476c1e01c168e16702e5c7d469420a252e698/docs/KNOWN-ISSUES.md#L81-L105) that aren't all explained yet, and with version 0.21.0 one player, who has mods that extend Whiterun, [can't go back into the city](https://www.nexusmods.com/skyrimspecialedition/mods/199801?tab=bugs&issue_id=1205192). With Community Shaders, Open Shaders or Bottled Shaders, it replaces some of their files, and only works with [the versions named on its page](https://www.nexusmods.com/skyrimspecialedition/mods/199801?tab=description). The author of LoadingFlow thinks that Open World and LoadingFlow are [most likely incompatible](https://www.nexusmods.com/skyrimspecialedition/mods/197822?tab=posts&comment_id=180747006)."
+  - name: Threshold
+    reason: "it's an addition to LoadingFlow, [by the same author](https://www.nexusmods.com/skyrimspecialedition/mods/203405?tab=description): you also see the place behind an open door before you walk into it. One player finds it [faster and more stable](https://www.nexusmods.com/skyrimspecialedition/mods/203405?tab=posts&comment_id=182326830) than Open World, but with version 1.0.3 of Threshold, the distant landscape is missing or blurry after this player leaves a building. The author answered that [a new version may solve it](https://www.nexusmods.com/skyrimspecialedition/mods/203405?tab=posts&comment_id=182551947). I chose LoadingFlow alone, because it already removes the loading screen, and because Threshold [costs some FPS near open doors](https://www.nexusmods.com/skyrimspecialedition/mods/203405?tab=description), according to its page. Its author has checked it in the game [on 1.5.97 only](https://www.nexusmods.com/skyrimspecialedition/mods/203405?tab=description), and advises you to [back up your saves](https://www.nexusmods.com/skyrimspecialedition/mods/203405?tab=description) before you install it. One player [ran it on 1.6.1170](https://www.nexusmods.com/skyrimspecialedition/mods/203405?tab=bugs&issue_id=1196171)."
+  - name: Keizaal Fast Cell Transition
+    reason: "it shortens the black screens around loading, [for 1.6.1170 only](https://www.nexusmods.com/skyrimspecialedition/mods/196720?tab=description). I chose Remove Loading Fade to Black, because it covers more of them: [fast travel, loading a save and sleeping](https://www.nexusmods.com/skyrimspecialedition/mods/23743?tab=description) too. It's an ini file, so it doesn't depend on the version of the game. Keizaal Fast Cell Transition also shortens [a wait of half a second after the load](https://www.nexusmods.com/skyrimspecialedition/mods/196720?tab=description). LoadingFlow, which is in these notes, shortens [that wait](https://www.nexusmods.com/skyrimspecialedition/mods/197822?tab=description) too."
+  - name: hkyss - OAR Scan Cache
+    reason: "with many animation mods, it makes the game start faster: [25 seconds less](https://www.nexusmods.com/skyrimspecialedition/mods/197595?tab=posts&comment_id=180843543) for a player with about 45,000 animations. It's made for version 2 of Open Animation Replacer. Version 3 reads the animations [much faster by itself](https://www.nexusmods.com/skyrimspecialedition/mods/92109?tab=logs), and OAR Scan Cache [does nothing with it](https://github.com/hkyss/mods-source/blob/832f23717e644341c7804017b57103dcde9409a9/skyrim-se/hkyss%20-%20OAR%20Scan%20Cache/src/main.cpp#L453-L460)."
+  - name: hkyss - ENB INI Cache
+    reason: "the game starts [5 to 7 seconds faster](https://www.nexusmods.com/skyrimspecialedition/mods/197597?tab=posts&comment_id=179140284) for its author, with an ENB and MO2. [Another player](https://www.nexusmods.com/skyrimspecialedition/mods/197597?tab=posts&comment_id=179128770) saw no difference, and with Vortex its author expects [almost no gain](https://www.nexusmods.com/skyrimspecialedition/mods/197597?tab=posts&comment_id=179140449). I chose PrivateProfileRedirector, because it keeps the ini files in memory [for the whole game](https://www.nexusmods.com/skyrimspecialedition/mods/18860?tab=description), and not only for ENB. With an ENB, its players don't all see the same thing: one game started [5 seconds sooner](https://www.nexusmods.com/skyrimspecialedition/mods/18860?tab=posts&comment_id=147773762), another one took [almost the same time](https://www.nexusmods.com/skyrimspecialedition/mods/18860?tab=posts&comment_id=144290295), and a third one took [more than a minute longer](https://www.nexusmods.com/skyrimspecialedition/mods/18860?tab=posts&comment_id=152489511). I didn't find a measurement of the two mods together."
+  - name: HorizonStream
+    reason: "it's [for 1.5.97 only](https://www.nexusmods.com/skyrimspecialedition/mods/201648?tab=description), and its page says that [the default settings can make things worse](https://www.nexusmods.com/skyrimspecialedition/mods/201648?tab=description). It's for players who want to test each setting on their own PC. It started [from the idea of Disk Cache Enabler](https://www.nexusmods.com/skyrimspecialedition/mods/201648?tab=description), and for that I chose NextGen Disk Cache, because it has [ready-made profiles](https://www.nexusmods.com/skyrimspecialedition/mods/185563?tab=description)."
+  - name: MCM Unlocked
+    reason: "it lets you have [more than 128 mod menus](https://www.nexusmods.com/skyrimspecialedition/mods/180186?tab=description). They also appear sooner in a new game, but that isn't its main purpose. If you remove it, [the list of mod menus stays empty](https://www.nexusmods.com/skyrimspecialedition/mods/180186?tab=description) in your save. Some players report settings that [they can't change](https://www.nexusmods.com/skyrimspecialedition/mods/180186?tab=posts&comment_id=177867387), or that [turn themselves off](https://www.nexusmods.com/skyrimspecialedition/mods/180186?tab=posts&comment_id=175625352). For one of these players, [an update of SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/180186?tab=posts&comment_id=181781385) solved the first problem."
+  - name: dunDustmansCairnEndController MicroOptimization
+    reason: "it makes [one script lighter](https://www.nexusmods.com/skyrimspecialedition/mods/182117?tab=description), for the last room of Dustman's Cairn, so it helps for a few minutes of a playthrough."
+  - name: Civil War Questline Fixed AF
+    reason: "it's about the bugs of the civil war quests, not about time. Its page says that [you can't see the effect](https://www.nexusmods.com/skyrimspecialedition/mods/199639?tab=description) of its three script improvements while you play."
+  - name: Aetherium Hub
+    reason: "it gathers [the settings of your mods](https://www.nexusmods.com/skyrimspecialedition/mods/206039?tab=description) in one place. FPS, loading and waiting aren't its main purpose."
+  - name: Skyrim MO2 Toolkit
+    reason: "it saves [50 to 130 GB of disk space](https://www.nexusmods.com/skyrimspecialedition/mods/184806?tab=description), and its page says that MO2 also starts faster. I didn't find a measured gain of time. It's a beta, [made for Wabbajack modlists](https://www.nexusmods.com/skyrimspecialedition/mods/184806?tab=description), and with a list of your own, one of its steps has to be left out."
+  - name: NavMesh Auditor
+    reason: "it's [for mod authors](https://www.nexusmods.com/skyrimspecialedition/mods/182609?tab=description). It finds errors in the paths that NPCs follow."
+  - name: Parser for NIF and DDS files dependencies
+    reason: "its page says that [regular users don't need it](https://www.nexusmods.com/skyrimspecialedition/mods/162530?tab=description)."
+  - name: Ordinator React Script Patch
+    reason: "it rewrites [one script of Ordinator](https://www.nexusmods.com/skyrimspecialedition/mods/106343?tab=description). I chose Optimised Scripts for Ordinator, because it covers many scripts of Ordinator, and [since its version 1.2.0](https://www.nexusmods.com/skyrimspecialedition/mods/77433?tab=description) it also makes the script of a Restoration perk lighter."
+  - name: Follower Death and Injury Chance - Tweaked Script
+    reason: "its author expects [almost no gain](https://www.nexusmods.com/skyrimspecialedition/mods/119317?tab=description)."
+  - name: RaceMenu OverlayFix
+    reason: "it fixes [several crashes of RaceMenu](https://www.nexusmods.com/skyrimspecialedition/mods/138586?tab=description), and for one player on 1.5.97 [it's a mod that you must have](https://www.nexusmods.com/skyrimspecialedition/mods/138586?tab=posts&comment_id=180362817). Other players report crashes with it: one player's game [crashes every time](https://www.nexusmods.com/skyrimspecialedition/mods/138586?tab=posts&comment_id=177857454), and this player later wrote about [a failure of Address Library](https://www.nexusmods.com/skyrimspecialedition/mods/138586?tab=posts&comment_id=180367971). Another one crashed [with a test version](https://www.nexusmods.com/skyrimspecialedition/mods/138586?tab=posts&comment_id=180527172). Its author [asks for their logs](https://www.nexusmods.com/skyrimspecialedition/mods/138586?tab=posts&comment_id=178793223), and wrote in September 2026 that the mod [doesn't support](https://www.nexusmods.com/skyrimspecialedition/mods/138586?tab=posts&comment_id=176313324) Skyrim 1.7.104 or the new version of RaceMenu yet. I chose the two fixes for RaceMenu of the list \"Fixes for popular mods\", because each one corrects a single problem, and I didn't find a report of a crash that they cause."
+  - name: RaceMenu Performance and Bug Fixes
+    reason: "it makes RaceMenu faster [when you have many presets and overlays](https://www.nexusmods.com/skyrimspecialedition/mods/205264?tab=description), and fixes some of its crashes and freezes, according to its author. It came out at the end of December 2026, so few players have written about it yet."
+  - name: WHEELER - Refined
+    reason: "it's a new version of Wheeler that [fixes several of its problems](https://www.nexusmods.com/skyrimspecialedition/mods/167380?tab=description). With its version 1.3.4, one player still reports a crash [when a gamepad button is changed](https://www.nexusmods.com/skyrimspecialedition/mods/167380?tab=posts&comment_id=178170669) in the settings, and another one [with the favorites menu](https://www.nexusmods.com/skyrimspecialedition/mods/167380?tab=posts&comment_id=178557393). For the crash with the favorites menu, the author's answer is to [turn off the edit mode options](https://www.nexusmods.com/skyrimspecialedition/mods/167380?tab=posts&comment_id=178560567) for Quick Favourites, under Wheeler Controls."
+  - name: Cities of the North Optimized Meshes
+    reason: "some of its models for Dawnstar have [up to 90% fewer triangles](https://www.nexusmods.com/skyrimspecialedition/mods/85242?tab=description), and those for Morthal and Winterhold change less. I didn't find a measurement in FPS."
+
+explanation:
+  title: Why Asciim0v's mods are no longer in these notes
+  before:
+    - After a deep review, I removed [Asciim0v](https://www.nexusmods.com/users/86202768)'s mods from my notes.
+    - "One of the main challenges of Asciim0v's subjects is that they're touching fundamental parts of the game, for players who have all sorts of setups. The study of the bugfixes and the cases which allowed us to uncover them is enlightening:"
+  examples:
+    - a bug in [Faster Decompression](https://www.nexusmods.com/skyrimspecialedition/mods/174643) required Windows 7 or 8 and many SKSE plugins to appear,
+    - a bug in [Faster Objects](https://www.nexusmods.com/skyrimspecialedition/mods/196070) would have required an automated recording test in-game before and after the change to see the difference (an excellent practice, but not yet automated by all devs),
+    - a bug in [Faster Shadows](https://www.nexusmods.com/skyrimspecialedition/mods/200708) required Skyrim 1.7.104, outdoors, the camera still, no Community Shaders, ENB or Skyrim Upscaler, and a frame rate limited by the processor to appear,
+    - a bug in [Faster Decompression](https://www.nexusmods.com/skyrimspecialedition/mods/174643) appeared on processors without AVX2,
+    - etc.
+  after:
+    - None of these bugs could have been caught by "usual" testing, either manual or automated. There are other bugs, of course, but this is enough to decide that the current development process of Asciim0v isn't enough to provide mods with enough quality for all users at the same time. I would advise releases on Discord first to enthusiasts, and two lines for each mod, stable and bleeding-edge. Probably have new features to be enabled in a conf file, so that players can easily disable them again. But lots of devs would disagree with me on the best way to do this, I'm sure.
+    - Compounding this, except for [Faster Textures](https://www.nexusmods.com/skyrimspecialedition/mods/198583), none of his mods included in my notes had its code published at the same version as the released mod. The code is always released later than the mod. This prevents other users from checking the quality of his recent implementation and fixes, and other devs from quickly proposing fixes to integrate. This is the real bottleneck, because every bug must be reported to him, then analyzed and solved by him.
+    - I remain convinced that the subjects chosen by Asciim0v are worthwhile, that his development harness can be improved, and that by enabling team work his chosen subjects may find solutions to be integrated by every modlist.
+    - But in the meantime, I won't include his mods in my notes anymore until they have passed the test of time.
+
+retired_title: No longer in these notes
 retired:
+  - name: The 12 mods of [Asciim0v](https://www.nexusmods.com/users/86202768)
+    reason: "I won't include them anymore until they have passed the test of time. I explain it after this list."
   - name: Papyrus Tweaks NG and Recursion Monitor
-    reason: obsolete according to their own pages, and Open Papyrus replaces them. Thanks to their authors for all these years!
+    reason: "obsolete, according to the pages of [the first one](https://www.nexusmods.com/skyrimspecialedition/mods/77779?tab=description) and of [the second one](https://www.nexusmods.com/skyrimspecialedition/mods/76867?tab=description), and Open Papyrus replaces them. Thanks to their authors for all these years!"
   - name: NVIDIA Reflex Support, Shadow Boost and the original Survival Mode Improved
     reason: hidden on Nexus.
   - name: Sky Sync, as a separate download
-    reason: now part of Community Shaders.
+    reason: "now [part of Community Shaders](https://www.nexusmods.com/skyrimspecialedition/mods/86492?tab=description)."
+  - name: EVLaS
+    reason: it's about better shadows, not about saving time.
+  - name: Open Animation Replacer
+    reason: "it was here because it loads animations in advance, so that your characters don't stand in a T-pose while the game reads a file. But it only does this for [the animations that it adds itself](https://github.com/ersh1/OpenAnimationReplacer/blob/f4e7688b065175aff70aa523073857911e15aca3/src/ReplacerMods.cpp#L1566-L1575), from the mods made for it. The standard animations of the game load as usual, and so do those of a mod that simply replaces their files. The loading starts [in the main menu](https://www.nexusmods.com/skyrimspecialedition/mods/92109?tab=description), for [a man and a woman](https://github.com/ersh1/OpenAnimationReplacer/blob/f4e7688b065175aff70aa523073857911e15aca3/src/OpenAnimationReplacer.cpp#L1358-L1360). The animations of a creature are only loaded [when the first one of its kind appears](https://github.com/ersh1/OpenAnimationReplacer/blob/f4e7688b065175aff70aa523073857911e15aca3/src/Hooks.cpp#L292-L316). So Open Animation Replacer avoids a wait that its own animations would cause, and it doesn't make the rest of the game faster. If you use mods made for it, you still need it."
+  - name: Special K
+    reason: in Skyrim, I have found no case where it was better than other mods.
   - name: Hearthfires Houses Building Fix
     reason: a good fix, but it has nothing to do with crashes or performance.
   - name: iLoadMode in skee64.ini
     reason: RaceMenu no longer has this setting.
   - name: The frame drops knowledge base of XRAYY
-    reason: it explains what draw calls are, and the guide now has mods that reduce them.
+    reason: it explains what draw calls are, and these notes now have mods that reduce them.
   - name: FSR for Skyrim Now and Sharpening Oversampling Shader
-    reason: they make a lower resolution look sharper, and the upscaling mods of the guide do that too.
+    reason: they make a lower resolution look sharper, and the upscaling mods in these notes do that too.
   - name: openvr_fsr
-    reason: the project is archived.
+    reason: "[the project is archived](https://github.com/fholger/openvr_fsr)."
   - name: BSA Optimization Project
-    reason: it was made for the 2011 Skyrim.
+    reason: it isn't usable for Skyrim SE. It replaces the archives of the 2011 Skyrim, and those of SE have another format.
   - name: AMD PB2
-    reason: earlier versions of the guide confused it with Resizable BAR. It raises the CPU frequency. AMD's name for Resizable BAR is Smart Access Memory.
+    reason: earlier versions of these notes confused it with Resizable BAR. It raises the CPU frequency. AMD's name for Resizable BAR is Smart Access Memory.
   - name: Simply Optimized Textures
-    reason: it covers a part of the original textures, and Cleaned Skyrim SE Textures does the same for all of them. The files of Simply Optimized Textures are from 2016.
+    reason: "it covers only a part of the original textures, and Cleaned Skyrim SE Textures covers [almost all of them](https://www.nexusmods.com/skyrimspecialedition/mods/38775?tab=description). [Its files are from 2016](https://www.nexusmods.com/skyrimspecialedition/mods/3858?tab=files)."
+  - name: Unofficial Performance Optimized Textures
+    reason: obsolete. For low-end PCs, Texture Downscaler makes textures smaller.
   - name: Optimized SSE Textures
-    reason: it halves the size of the original textures, so you lose detail. If you need that, Texture Downscaler does it for the textures of your mods too, and you don't have to replace the archives of the game by hand.
+    reason: it halves the size of the original textures, so you lose detail. If you need that, Texture Downscaler does it for the textures of your mods too.

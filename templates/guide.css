@@ -2,7 +2,7 @@
   size: 297mm 210mm;
   margin: 13mm 14mm 14mm;
   background: #faf8f3;
-  @bottom-left { content: "Free FPS | Performance guide for Skyrim SE, AE and VR"; font: 7.5pt "Segoe UI"; color: #6a7078; }
+  @bottom-left { content: "Free FPS {{ version }} | Performance notes for Skyrim SE, AE and VR"; font: 7.5pt "Segoe UI"; color: #6a7078; }
   @bottom-right { content: counter(page); font: 7.5pt "Segoe UI"; color: #6a7078; }
 }
 @page cover { margin: 0; background: #14232f; @bottom-left { content: none; } @bottom-right { content: none; } }
@@ -14,6 +14,9 @@ h2 { font-size: 23pt; color: #1c2026; margin-bottom: 4.5mm; }
 h3 { font-size: 11pt; line-height: 1.25; color: #17586f; margin: 0 0 1.5mm; }
 p { margin: 0 0 2mm; }
 a { color: inherit; text-decoration: none; }
+/* A link in a text has its own color, so a reader sees where a source is. The first column of a table holds names. */
+p a, li a, figcaption a, td:not(:first-child) a { color: #17586f; }
+.summary li a, .banner p a, .flow .strong a { color: inherit; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 .kicker { font-size: 7.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #17758f; margin: 0 0 1mm; }
 
@@ -22,16 +25,43 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .band { position: absolute; inset: auto 0 0; height: 57mm; padding: 9mm 14mm; background: #14232f; border-top: 1.2mm solid #57c9a4; color: #fff; }
 .band .kicker { color: #6fe0bb; }
 .band h1 { font-size: 42pt; }
-.band .subtitle { font-size: 13pt; margin: 2mm 0 6mm; }
-.band .meta { display: flex; justify-content: space-between; font-size: 8.5pt; color: #c3ccd6; }
+.band .subtitle { font-size: 13pt; margin: 2mm 0 1.5mm; }
+.band .note { font-size: 11pt; margin: 0 0 3.5mm; }
+.band .meta { font-size: 8.5pt; color: #c3ccd6; }
 
 .sheet { break-before: page; }
 .follow { margin-top: 5mm; }
+#advice { break-inside: avoid; margin-top: 4mm; }
+#advice h2 { margin-bottom: 2mm; }
+#advice .cards { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 4mm; }
+#advice .card { margin-bottom: 0; }
+#my-setup .card { padding: 1.7mm 3mm; margin-bottom: 2mm; }
+#my-setup .card p { font-size: 7.7pt; line-height: 1.27; margin-top: .8mm; }
+#about-ai { display: flex; flex-direction: column; justify-content: center; height: 178mm; padding: 0 30mm; }
+#about-ai h2 { font-size: 32pt; margin-bottom: 9mm; }
+#about-ai p { font-size: 17pt; line-height: 1.45; margin-bottom: 6mm; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+/* The list of retired mods is longer than the advice beside it. Wider, it stays on one page. */
+.two:has(#retired) { grid-template-columns: 1fr 1.65fr; gap: 7mm; }
+#retired td { padding-block: .45mm; }
+#retired td:first-child { width: 33%; }
+#no-guide { padding: 6mm 30mm 0; font-size: 12.5pt; line-height: 1.5; }
+#no-guide h2 { font-size: 30pt; margin-bottom: 7mm; }
+#no-guide p { margin-bottom: 4mm; }
+#explanation { font-size: 10.5pt; line-height: 1.5; }
+#explanation p, #explanation ul { max-width: 215mm; margin-bottom: 3mm; }
+#explanation li { list-style: disc; margin-left: 6mm; margin-bottom: 1mm; }
+#about { font-size: 10pt; }
+#gains .two { gap: 6mm; }
+#gains .panel { padding-block: 2mm; margin-bottom: 0; }
+#gains .bar { margin-bottom: .6mm; }
+#gains figcaption { margin-top: 1.2mm; line-height: 1.35; }
 .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
 .panel, .card { background: #fff; border: .3mm solid #ddd8cb; border-radius: 2mm; }
 .panel { margin: 0 0 3mm; padding: 3.2mm 5mm; }
 figcaption { font-size: 7.6pt; color: #6a7078; margin-top: 2mm; }
+.figures { margin: 0; font-size: 7.4pt; line-height: 1.22; }
+.panel h4 { margin: 2mm 0 1mm; font-size: 8.2pt; }
 .bar { display: grid; grid-template-columns: 46mm 1fr; align-items: center; margin-bottom: 1.1mm; font-size: 8.2pt; }
 .bar small { display: block; color: #6a7078; font-size: 7.2pt; line-height: 1.2; }
 .bar .name { line-height: 1.25; padding-right: 3mm; }
@@ -41,7 +71,7 @@ figcaption { font-size: 7.6pt; color: #6a7078; margin-top: 2mm; }
 .track i.before { background: #b8bfc4; }
 .track em { position: absolute; top: 0; margin-left: 1.5mm; font-style: normal; font-size: 7.8pt; line-height: 4.6mm; white-space: nowrap; color: #23272e; }
 
-.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7mm; margin-bottom: 4.5mm; }
+.flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7mm; margin-bottom: 4.5mm; }
 .flow li { position: relative; padding: 1.8mm; border: .4mm solid #17758f; border-radius: 2mm; background: #fff; text-align: center; font-size: 8pt; }
 .flow b { display: block; font-size: 9pt; }
 .flow .strong { background: #17586f; color: #fff; }
@@ -66,10 +96,12 @@ tr:nth-child(even) td { background: #f3f1ea; }
 .dark td:first-child { width: 50%; font-weight: 600; }
 .listing { margin-top: 5mm; }
 .listing h3 { font-size: 14pt; }
-.listing td { padding-block: 1mm; }
+.listing td, #considered td { padding-block: 1mm; }
 .listing h3, .listing p { break-after: avoid; }
 .listing td:first-child { width: 20%; }
 .listing td:nth-child(2) { width: 32%; color: #17586f; }
+.addon { display: flex; align-items: flex-start; }
+.addon + .addon { margin-top: 1mm; }
 .dark .danger td { background: #fbe6e2; color: #7f1d14; }
 
 .banner { height: 29mm; border-radius: 2mm; padding: 4.5mm 7mm; margin-bottom: 4mm; break-inside: avoid; break-after: avoid; color: #fff; background-image: linear-gradient(90deg, rgba(10, 20, 34, .93) 0, rgba(10, 20, 34, .7) 45%, rgba(10, 20, 34, .05) 85%), url("cover.jpg"); background-size: cover; }
@@ -78,26 +110,78 @@ tr:nth-child(even) td { background: #f3f1ea; }
 .banner p:last-child { font-size: 10pt; color: #dce4ea; }
 .lead { font-size: 9pt; margin-bottom: 4mm; break-inside: avoid; break-after: avoid; padding-left: 4mm; border-left: .8mm solid #57c9a4; }
 .lead.wide { columns: 2; column-gap: 9mm; }
-.lead p { break-inside: avoid; }
+.lead p { orphans: 2; widows: 2; }
 .cards { columns: 3; column-gap: 4mm; }
+/* The introduction of this section leaves too little room under it for a whole card. */
+#section-rendering .cards { break-before: page; }
 .after { margin-top: 2.5mm; }
 .card { break-inside: avoid; padding: 2.2mm 3.6mm; margin: 0 0 2.6mm; }
 .paths .card { margin: 0 0 2.4mm; }
 .paths .card:last-child { margin: 0; }
 .cards .card h3 { font-size: 10pt; color: #17586f; margin-bottom: .6mm; }
-.cards .card p a { color: #17586f; }
-.cards .card .fact a { color: inherit; }
 .card p { margin: 1.2mm 0 0; font-size: 8.4pt; line-height: 1.36; }
 .tag { display: inline-block; font-size: 6.6pt; font-weight: 700; padding: .2mm 1.5mm; border-radius: 3mm; white-space: nowrap; }
 .cards .card .tags { margin: 0; line-height: 1.6; }
-.undo { background: #dff1e6; color: #1c5a35; }
-.baked, .files { background: #fbecc9; color: #714600; }
-.unknown, .needed { background: #e9e6de; color: #4a463c; }
-.saves, .crash, .feature { background: #f8dcd7; color: #8a2218; }
+.saves, .files { background: #f8dcd7; color: #8a2218; }
+/* The green is light and the red is dark, so they also differ in brightness for a reader who confuses the hues. The two
+   answers without a judgement differ the same way: a gray slice for "not found", a white one for "doesn't apply". */
+.circle { overflow: visible; width: 4.6mm; height: 4.6mm; flex: none; vertical-align: -1.1mm; margin-right: 1.3mm; }
+/* The link around a status circle is one box, because Chrome writes one link area per box and each area becomes a note. */
+.answers { display: inline-flex; flex: none; vertical-align: -1.1mm; }
+.circle path { stroke: #fff; stroke-width: .6; }
+.circle .rim { fill: none; stroke: #8f8a7d; stroke-width: .5; }
+.circle .dot { fill: #b3261e; stroke: #fff; stroke-width: 1.2; }
+.circle .ring { fill: none; stroke: #bd8a00; stroke-width: 2; }
+.good { fill: #7cc79a; background: #7cc79a; }
+.warn, .changed { fill: #d97706; background: #d97706; }
+.bad { fill: #b3261e; background: #b3261e; }
+.unknown { fill: #a8a396; background: #a8a396; }
+.circle .none { fill: #fff; stroke: #8f8a7d; stroke-width: .3; }
+.key { display: inline-block; flex: none; width: 3.2mm; height: 3.2mm; border-radius: .6mm; }
+.key.none { background: #fff; box-shadow: inset 0 0 0 .3mm #8f8a7d; }
+.purpose { font-size: 10.5pt; margin-bottom: 4mm; }
+.slices { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 54mm; grid-template-areas: "source stability" "tests effects" "plugins removal"; }
+.slice h3 { font-size: 12pt; color: #1c2026; }
+.slice p { display: flex; gap: 2mm; margin: 0 0 1mm; font-size: 8.8pt; line-height: 1.3; }
+.slice .key { margin-top: .5mm; }
+.at-stability { grid-area: stability; }
+.at-effects { grid-area: effects; }
+.at-removal { grid-area: removal; }
+.at-plugins { grid-area: plugins; }
+.at-tests { grid-area: tests; }
+.at-source { grid-area: source; }
+.large { position: absolute; left: 50%; top: 2mm; transform: translateX(-50%); }
+.large .circle { width: 46mm; height: 46mm; margin: 0; }
+.marks { position: absolute; left: 50%; top: 58mm; width: 52mm; transform: translateX(-50%); display: grid; gap: 4mm; }
+.marks > div { display: grid; grid-template-columns: 9mm 1fr; column-gap: 2mm; }
+.marks .circle { grid-row: 1 / 3; align-self: center; width: 9mm; height: 9mm; margin: 0; }
+.marks h3 { margin: 0; font-size: 10pt; color: #1c2026; }
+.marks p { margin: 0; font-size: 8.8pt; line-height: 1.3; white-space: nowrap; }
+#circle > h3 { margin-top: 3mm; font-size: 12pt; color: #1c2026; }
+.examples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.examples > div { display: flex; gap: 2mm; }
+.examples .circle { width: 10mm; height: 10mm; }
+.examples p { margin: 0; font-size: 8.8pt; line-height: 1.4; }
+#summary h2 { font-size: 17pt; margin-bottom: 2mm; }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5mm; align-items: start; }
+.summary h3 { height: 5.6mm; margin: 0 0 .6mm; padding-top: 1.4mm; font-size: 8.4pt; line-height: 1.2; border-bottom: .3mm solid #17758f; }
+.summary li { display: flex; align-items: center; height: 3.65mm; font-size: 7.4pt; line-height: 1.25; }
+/* A row is 3.65mm high and the printed page ends at the left edge of the list: the ring, 18 units of 0.2mm, fits in both. */
+.summary .circle { width: 3.2mm; height: 3.2mm; margin: 0 1.3mm 0 .3mm; }
+.summary .ring { r: 8.2px; stroke-width: 1.6; }
+.summary .dot { r: 3.5px; stroke-width: 1.6; }
+.summary a { line-height: 3.65mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.summary .mine { flex: none; width: 2.4mm; height: 2.4mm; margin-left: 1mm; }
+.summary .share { flex: none; width: 7mm; margin-left: auto; padding-left: 1mm; font-size: 6.8pt; text-align: right; }
+.summary .scale { position: relative; flex: none; width: 11mm; height: 3.4mm; margin-left: 1.2mm; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: .6mm 4mm; margin: 2mm 0 0; font-size: 7.4pt; line-height: 1.3; }
+.legend span { display: flex; align-items: center; gap: 1mm; }
+.legend .mine { width: 2.8mm; height: 2.8mm; }
 .mine { width: 3.8mm; height: 3.8mm; fill: #17758f; vertical-align: -.8mm; }
 .mine .me { fill: #fff; }
 .card h3 .mine { float: right; margin-left: 1.5mm; }
 .labels td { padding-block: 1.35mm; }
+.labels td:first-child { white-space: nowrap; }
 .month { padding: 0; font-weight: 400; color: #5a564c; }
 /* Without contain, Chrome leaves whole columns empty when it shares the cards between them. */
 .card .gauge { contain: strict; position: relative; height: 3.4mm; margin: .4mm 0 0; font-size: 6.6pt; line-height: 3.4mm; color: #5a564c; white-space: nowrap; }
@@ -105,29 +189,49 @@ tr:nth-child(even) td { background: #f3f1ea; }
 .gauge .share { left: 0; font-weight: 700; color: #23272e; }
 .gauge .kind { left: 17mm; }
 .gauge .scale { left: 36mm; right: 6mm; height: 100%; }
-.gauge i { position: absolute; }
-.gauge .line { top: 1.55mm; height: .3mm; background: #8a8578; }
-.gauge .median { top: .9mm; width: .25mm; height: 1.6mm; margin-left: -.125mm; background: #5a564c; }
-.gauge .notch { top: .3mm; width: .9mm; height: 2.8mm; margin-left: -.45mm; border-radius: .3mm; background: #17758f; }
+.scale i { position: absolute; }
+.scale .line { top: 1.55mm; height: .3mm; background: #8a8578; }
+.scale .median { top: .9mm; width: .25mm; height: 1.6mm; margin-left: -.125mm; background: #5a564c; }
+.scale .notch { top: .3mm; width: .9mm; height: 2.8mm; margin-left: -.45mm; border-radius: .3mm; background: #17758f; }
 .gauge em { position: absolute; top: 0; font-style: normal; }
 .gauge .low { margin-right: 1.3mm; }
 .gauge .high { margin-left: 1.3mm; }
 .card .fact { display: grid; grid-template-columns: 14mm 1fr; font-size: 7.8pt; padding: 1.1mm 2mm; border-radius: 1mm; background: #f3f1ea; }
 .card .gain { background: #e2f3f0; color: #0f4a53; font-weight: 600; }
 .fact b { font-weight: 700; }
+/* The text of a gain is almost as dark a green as a link, so a line under the link tells them apart. */
+.gain a { text-decoration: underline; text-decoration-thickness: .2mm; text-underline-offset: .6mm; }
 #assistant { break-before: page; }
 .example { break-inside: avoid; margin: 3.4mm 0 0; padding: 3mm 3.6mm; }
 .example p { margin: 0; }
-.example a { color: #17586f; }
 .notes li { background: #fff; border: .3mm solid #ddd8cb; border-radius: 2mm; padding: 3mm 3.6mm; margin-bottom: 3mm; }
-.notes a { color: #17586f; }
 
 .mark { display: inline-block; font: 700 6.6pt/1.5 "Segoe UI", sans-serif; padding: 0 1.5mm; border-radius: 1mm; background: #1c6b45; color: #fff; vertical-align: .3mm; }
 .card:has(.mark) { border-left: 1.2mm solid #1c6b45; }
-#changes h2 { margin-bottom: 3mm; }
-#changes h3 small { font-size: 8.2pt; font-weight: 400; color: #59606a; margin-left: 1.5mm; }
-.general { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-bottom: 3mm; }
+#changes h2 { margin-bottom: 2mm; }
+#changes .about-mark { margin-bottom: 1mm; font-size: 8.2pt; color: #59606a; }
+.change { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; padding: 1.5mm 0; border-top: .3mm solid #ddd8cb; }
+.change:last-child { padding-bottom: 0; }
+.general { grid-column: span 2; }
+.general ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; }
 .general li { padding-left: 3mm; border-left: .8mm solid #57c9a4; }
-.changes { columns: 3; column-gap: 6mm; margin-bottom: 2.5mm; }
-.changes p { break-inside: avoid; margin: 0 0 .8mm; font-size: 7.9pt; line-height: 1.25; }
-.changes a { color: #17586f; }
+.mods p { margin: 0 0 1mm; font-size: 8.4pt; line-height: 1.3; }
+.change:last-child .mods p:last-child { margin-bottom: 0; }
+/* The new incompatibilities stand under the new mods, beside the added parts. */
+.change:has(.pairs) { row-gap: 2mm; grid-template-rows: auto 1fr; }
+.change:has(.pairs) .general { grid-row: span 2; }
+.pairs .about-mark { column-span: all; }
+/* The lists of the new and of the updated mods are long, so they take two columns. */
+.wide .general { grid-column: span 1; }
+.wide .general ul { grid-template-columns: 1fr; }
+.wide .mods { grid-column: span 2; columns: 2; column-gap: 6mm; }
+.wide .mods p { break-inside: avoid; }
+/* The topics and the help each start a column, so the groups of a column stay together. */
+.contents { columns: 3; column-gap: 9mm; }
+.contents > div { break-inside: avoid; margin-bottom: 5mm; }
+.contents > :nth-child(3), .contents > :nth-child(4) { break-before: column; }
+.contents h3 { padding-bottom: 1mm; border-bottom: .4mm solid #17758f; }
+.contents .row { display: grid; grid-template-columns: 1fr 8mm; padding: 1.8mm 0; border-bottom: .25mm solid #ddd8cb; }
+.contents b { font-size: 10pt; line-height: 1.3; color: #1c2026; }
+.contents small { font-size: 8.4pt; line-height: 1.35; color: #59606a; }
+.contents .number { font-size: 10pt; line-height: 1.3; font-weight: 700; text-align: right; color: #17586f; }

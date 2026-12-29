@@ -1,6 +1,6 @@
 <a id="{{ entry.id }}"></a>
 ### [{{ entry.name }}]({{ entry.url }})
-{% for id, text in entry | labels(tags) %}{{ "" if loop.first else " · " }}*{{ text }}*{% endfor %}{% if entry.endorsed is defined %} · *{{ entry | endorsements(kinds) }}*{% endif %}{% if entry.mine %} · *{{ setup.label }}*{% endif %}
+{% for title, word in entry | circle_words(circle.slices) %}{{ "" if loop.first else " · " }}*{{ title }}: {{ word }}*{% endfor %}{% for id, text in entry | labels(labels) %} · *{{ text }}*{% endfor %}{% if entry.endorsed is defined %} · *{{ entry | endorsements(kinds) }}*{% endif %}{% if entry.mine %} · *{{ setup.label }}*{% endif %}
 
 
 {{ entry.text }}

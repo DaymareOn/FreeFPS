@@ -1,69 +1,34 @@
-# The entries that are active in the author's own game. Their cards show the icon that guide.yaml explains under "setup".
-date: 2026-12-28
-active:
-  - skse
-  - address-library
-  - engine-fixes
-  - display-tweaks
-  - po3-tweaks
-  - oar
-  - animation-queue
-  - hitch-hunter
-  - integrity-fix
-  - goats-helper
-  - multithreaded-physics
-  - inventory-lag
-  - faster-objects
-  - sps
-  - cpu-optimizations
-  - survival-skse
-  - fsmp
-  - enb
-  - faster-lighting
-  - faster-shadows
-  - dynamic-settings
-  - nextgen-disk-cache
-  - ini-redirector
-  - crdw
-  - automatic-crdw
-  - pandora
-  - parallel-usvfs
-  - faster-decompression
-  - faster-cell-lookup
-  - loadaccel
-  - faster-loadscreens
-  - faster-textures
-  - faster-file-copy
-  - start-on-save
-  - get-on-with-it
-  - quickloot
-  - open-papyrus
-  - uosc
-  - scrote
-  - critter-master
-  - efps
-  - efps-patches
-  - quest-occlusion
-  - lightened
-  - water-mesh
-  - slawf
-  - texture-downscaler
-  - cleaned-textures
-  - dyndolod
-  - grass-landscape
-  - crash-logger
-  - ussep
-  - usmp
-  - bug-fixes
-  - actor-limit
-  - pointer-handle
-  - scrambled-bugs
-  - crash-compendium
-  - chicken-soup
-  - cell-freeze
-  - remove-items
-  - havok-solver
-  - shadow-scene
-  - leveled-list
-  - mesh-fixes
-  - papyrusutil
+# The mods that are active in the author's own game, for the page "My own setup".
+# Each group is a combination: its entries, and how they go together. An entry is in one group only.
+# The text of a group says only what the entries don't: a choice, an order, a setting. It never repeats what a mod does,
+# never names an entry that isn't active, and a group with nothing to add joins another one.
+# The cards of these entries show the icon that guide.yaml explains under "setup".
+date: 2027-01-01
+title: My own setup
+intro:
+  - These are the mods from my notes that are active in my own game on {date}, and how I combine them. My game is version 1.6.1170, with Mod Organizer 2, an ENB and about 3,500 mods. With other mods or another computer, you may need other choices.
+groups:
+  - title: Starting the game
+    ids: [parallel-usvfs, loadaccel, faster-startup, async-shader, crdw, ini-redirector]
+    text: "With Parallel USVFS, my save was loaded in 1 min 56 s instead of 4 min 17 s. Because I have it, I don't use the cache of Cached Recursive Directory Walk: I use its ACCELERATE mode, [which keeps no list of files](https://www.nexusmods.com/skyrimspecialedition/mods/186434?tab=description). LoadAccel, Async Shader Startup and Faster Save and Startup Loading [work together](https://www.nexusmods.com/skyrimspecialedition/mods/202145?tab=description)."
+  - title: Scripts and saves
+    ids: [open-papyrus, uosc, scrote, critter-master, survival-skse, slack]
+    text: "When several mods change the same script, the game uses the one of Critter Master, [as its page asks](https://www.nexusmods.com/skyrimspecialedition/mods/141745?tab=description), then the one of SCROTE. My USMP is version 2.6.4b, which still [has a copy of UOSC in it](https://www.nexusmods.com/skyrimspecialedition/mods/49616?tab=description), older than the UOSC that I have. In my load order, UOSC comes after USMP, so the game uses the newer scripts."
+  - title: Less to draw
+    ids: [sps, efps, efps-patches, quest-occlusion, lightened, dyndolod, grass-landscape, slawf, water-mesh, cleaned-textures, mesh-fixes]
+    text: "I use SPS and eFPS together, with the patches of eFPS for the mods that change towns. In SPS, I turned on FarShadowCache and MainViewCulling, which are off by default. Its texture streaming is on too."
+  - title: Picture and smoothness
+    ids: [enb, display-tweaks, dynamic-settings]
+    text: "I use Dynamic Settings for its sliders. It can also lower the settings when the FPS drops, and that part is off in my game."
+  - title: Physics and crowds
+    ids: [fsmp, gpu-smp, multithreaded-physics, cpu-optimizations, goats-helper, hitch-hunter, integrity-fix]
+    text: "My FSMP is the version 4.2.0 beta 3, because GPU SMP Physics NG [needs the beta](https://www.nexusmods.com/skyrimspecialedition/mods/199175?tab=description). FSMP and Multithreaded Physics NG [go together](https://www.nexusmods.com/skyrimspecialedition/mods/200921?tab=description), because each one works on a different physics engine. I set the Workers of Multithreaded Physics NG to 4 instead of 2, which [can give a little more](https://www.nexusmods.com/skyrimspecialedition/mods/200921?tab=description) on a processor with many cores. Disabled Reference Integrity Fix was [inspired by](https://www.nexusmods.com/skyrimspecialedition/mods/175062?tab=description) Z-Floor-Patcher, which [is based on](https://github.com/Wolfman5750/Z-Floor-Patcher) [an xEdit script](https://www.nexusmods.com/skyrimspecialedition/mods/66652). I loved that script, and I'm glad that somebody automated it."
+  - title: Doors, chests and menus
+    ids: [loadingflow, get-on-with-it, quickloot, inventory-lag]
+    text: "I also have Door Preloader, which loads what's behind a door while I walk to it. With LoadingFlow and Door Preloader together, some doors become seamless."
+  - title: Animations
+    ids: [animation-queue, pandora]
+    text: "I also have Open Animation Replacer. It loads a lot of animations at once, so [it needs Animation Queue Fix](https://www.nexusmods.com/skyrimspecialedition/mods/92109?tab=description), which makes them load much faster."
+  - title: The base and the fixes
+    ids: [skse, address-library, papyrusutil, engine-fixes, po3-tweaks, ussep, usmp, bug-fixes, scrambled-bugs, actor-limit, crash-logger, crash-compendium, havok-solver, shadow-scene, leveled-list, cell-freeze, remove-items]
+    text: "SCROTE is [already in USMP](https://www.nexusmods.com/skyrimspecialedition/mods/97155?tab=description), but its author adds new scripts to SCROTE itself, so I have both. I have Crash Fix Compendium and Havok Solver Crash Fix together, like [the author of Crash Fix Compendium](https://www.nexusmods.com/skyrimspecialedition/mods/198155?tab=posts&comment_id=179775384)."

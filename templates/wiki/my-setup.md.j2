@@ -1,0 +1,14 @@
+{% for line in my_setup.intro %}
+{{ line }}
+
+{% endfor %}
+{% for group in my_setup.groups %}
+## {{ group.title }}
+
+{% for id in group.ids %}
+- [{{ entries[id].name }}]({{ entry_page[id] }}#{{ id }})
+{% endfor %}
+
+{{ group.text }}
+
+{% endfor %}

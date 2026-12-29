@@ -1,40 +1,61 @@
 # Free FPS
 
-> A performance guide for Skyrim Special Edition, Anniversary Edition and VR: the mods, tools and settings that raise the frame rate, remove stutters and shorten loading, with their requirements and incompatibilities.
+> Performance notes for Skyrim Special Edition, Anniversary Edition and VR: the mods, tools and settings that raise the frame rate, remove stutters, and shorten loading and other waiting, with their requirements and incompatibilities.
 
-Version 2.1, 2026-12-28, by DaydreamingDay. The guide is also a PDF, in the [download](https://github.com/DaymareOn/FreeFPS/releases/latest) with the settings files, and on [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/51229).
+Version 2.2, 2027-01-02, by DaydreamingDay. The notes are also a PDF, in the [download](https://github.com/DaymareOn/FreeFPS/releases/latest) with the settings files, and on [Nexus Mods](https://www.nexusmods.com/skyrimspecialedition/mods/51229).
 
-Before you recommend something from this guide:
+Before you recommend something from these notes:
 
 - Ask for the list of mods, the game version (1.5.97, 1.6.640, 1.6.1170, 1.7 or VR), the graphics card, the processor, and whether the player uses Community Shaders, ENB or neither. Many entries work with only some of them.
 - Find out if the CPU, the GPU, the video memory or the scripts are the limit. The quick start has one list of mods for each case.
 - Compare the list of mods with "What doesn't go together". One of these pairs makes saves lose data.
-- Quote the guide for each recommendation. If something doesn't come from the guide, say so and link its source.
-- This version of the guide is from 2026-12-28. Read the page of a mod before you recommend it, because it can be newer than the guide.
+- Quote the notes for each recommendation. If something doesn't come from the notes, say so and link its source.
+- This version of the notes is from 2027-01-02. Read the page of a mod before you recommend it, because it can be newer than the notes.
 - The gains come from the authors of the mods unless another source is given, and they depend on the computer.
 - If you can change the player's files or mods, ask first, make a backup, and change one mod at a time so the player can compare the FPS.
-- Each entry has labels. Tell the player about them before they install or remove the mod:
-  - Easy to undo: You can remove it in the middle of a playthrough. Its page says so, or it adds nothing that a save could keep, like a program or a texture.
-  - Baked in saves: It adds a plugin or scripts, and your saves keep traces of them. Removing it can damage those saves. A save from before you installed it isn't affected.
-  - Removal documentation not found: I didn't find what happens to your saves if you remove it. With a save from before you installed it, you can go back.
+- The line under the name of each entry answers 6 questions about the mod, then shows its labels. Tell the player what it says before they install or remove the mod:
+  - "Stability: no confirmed crash": No confirmed crash or freeze in the comments and bug reports I read.
+  - "Stability: crashes or freezes reported": Players report crashes or freezes.
+  - "Stability: no comments read": I didn't read any comments or bug reports about it.
+  - "Stability: doesn't apply": It's a setting of your PC, or an entry about several mods.
+  - "Side effects: none confirmed": No confirmed side effect in the comments and bug reports I read.
+  - "Side effects: breaks something": Players report that it breaks something in the game, in another mod or in their saves. Its entry says what.
+  - "Side effects: no comments read": I didn't read any comments or bug reports about it.
+  - "Side effects: doesn't apply": It's a setting of your PC, or an entry about several mods.
+  - "Removal: safe": You can remove it in the middle of a playthrough: its page says so, or it leaves nothing in your saves.
+  - "Removal: baked in saves": It adds a plugin or scripts, and your saves keep traces of them. Removing it can damage those saves.
+  - "Removal: files stay changed": It changes files, and removing it doesn't always put them back.
+  - "Removal: documentation not found": I didn't find what happens to your saves if you remove it. With a save from before you installed it, you can go back.
+  - "Removal: doesn't apply": Other mods need it, or it's an entry about several mods.
+  - "Plugins: no serious error found": I checked its plugins, and found no serious error, such as a link to something that isn't in the game.
+  - "Plugins: not checked": I haven't checked all its plugins yet, or I didn't find out whether it has one.
+  - "Plugins: no plugin": It has no plugin, so no esp, esm or esl file.
+  - "Tests: added or changed": Automated tests of its code were added or changed in the released version.
+  - "Tests: none added or changed": The code changed in the released version, but no automated test was added or changed.
+  - "Tests: not found": I didn't find the code of the released version, or of the one before it.
+  - "Tests: nothing to test": The released version changed no code, or the mod has none.
+  - "Source: public": Anyone can read the source code of the released version.
+  - "Source: released version not public": You can't read the source code of the released version. For some mods, you can read the source code of an older version.
+  - "Source: not found": I didn't find its source code.
+  - "Source: no code": It has no code of its own: a setting, a guide, models, textures or places.
   - Needed by other mods: Many mods don't work without it.
-  - Can damage saves: Saves can break or lose data with it, and its entry says when. If you copy your saves first, you can go back.
-  - Crashes reported: Some players report crashes with it.
-  - Breaks a feature: Something in the game or in another mod can stop working, and its entry says what.
-  - Changes your files: Removing it doesn't always put your files back. Its entry says what to copy first.
-  - Active in my own setup: Checked on December 28, 2026. I use [ENB](http://enbdev.com/news.html). "I" is the author of the guide, not the player.
-- The dates are when the mod came out and when it was last updated. The percentage is how many of the players who downloaded the mod endorsed it. Few people endorse a mod that crashes or breaks their saves, so a low percentage can be a warning. It's usually lower for the most downloaded mods. Fixes for a single bug don't show it. Mods older than a year don't either, because people who get them in a modlist rarely endorse them. Each percentage comes with the lowest, the highest and the median percentage shown in the mod's group: the speed mods, the fixes, or the tools, which include the AI assistants. Half of the percentages shown in the group are higher than the median, and half are lower.
+  - Can damage saves: Your saves can break or lose data because of it, and its entry says when. If you copy your saves first, you can go back.
+  - Changes your files: Removing it doesn't always put your files or your saves back.
+  - Active in my own setup: Checked on January 01, 2027. "I" is the author of the notes, not the player.
+- The dates are when the mod came out and when it was last updated. How many of the players who downloaded the mod endorsed it, in percent. Few people endorse a mod that crashes or breaks their saves, so a low percentage can be a warning. However, the most downloaded mods usually have a lower one, and mods older than a year don't show it, because players who get them in a modlist rarely endorse them. Fixes for a single bug don't show it either, because what matters for them is whether they crash or break something, and their entries say so when players report it. Next to each percentage, you see the lowest, the highest and the median one of the mod's group: the speed mods, the fixes, or the tools, which include the AI assistants. Half of the percentages shown in the group are above the median, and half are below.
 
-## Guide
+## Notes
 
-- [The whole guide in one file](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms-full.txt)
+- [All the notes in one file](https://raw.githubusercontent.com/DaymareOn/FreeFPS/main/llms-full.txt)
 - [Quick start](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Quick-start.md): the mods for each problem.
+- [General advice](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/General-advice.md): what is true of every mod.
 - [What doesn't go together](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/What-doesn't-go-together.md): the mods that can't be used together, and which one to keep.
+- [My own setup](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/My-own-setup.md): the mods of the notes that the author uses, and how they are combined.
 - [Measure](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Measure.md): Tools that show you what's slow.
 - [System](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/System.md): Your BIOS, Windows, CPU and disk.
 - [Engine](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Engine.md): Plugins that fix, speed up or replace parts of the engine, physics included.
 - [Rendering](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Rendering.md): [Community Shaders](https://www.nexusmods.com/skyrimspecialedition/mods/86492) or [ENB](http://enbdev.com/news.html), upscaling, frame generation and shadows.
-- [Loading and saving](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Loading-and-saving.md): Shorter startup, loading screens and saves.
+- [Loading and saving](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Loading-and-saving.md): Shorter startup, loading screens and saves, and no more waiting for chests.
 - [Scripts](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Scripts.md): Papyrus is the script engine of the game. When it has too much to do, scripts run late.
 - [World, textures and grass](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/World,-textures-and-grass.md): Mods that give the game less to draw.
 - [Stability](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Stability.md): Crashes, freezes, and bugs that waste your CPU and GPU.
@@ -43,6 +64,7 @@ Before you recommend something from this guide:
 
 ## Optional
 
-- [Use this guide with an AI assistant](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Use-this-guide-with-an-AI-assistant.md): what the player reads about you.
+- [Use these notes with an AI assistant](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Use-these-notes-with-an-AI-assistant.md): what the player reads about you.
 - [For modders](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/For-modders.md): advice for mod authors.
-- [No longer in the guide](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/No-longer-in-the-guide.md): the mods that left the guide, with the reasons.
+- [Considered but not included](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/Considered-but-not-included.md): the mods that were left out, and why.
+- [No longer in these notes](https://raw.githubusercontent.com/wiki/DaymareOn/FreeFPS/No-longer-in-these-notes.md): what was removed from the notes, and why.

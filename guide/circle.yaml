@@ -1,0 +1,139 @@
+# The answers of the circle that no tag of mods.yaml gives, by entry id. docs/PUBLISHING.md says how to find each one.
+# good, bad, unknown and none are the states that guide.yaml explains under "circle".
+# source, tests and plugins speak of the version that was current on this date, and hold every entry once.
+date: 2026-12-30
+
+# Whether comments or bug reports were read. An entry that is not listed here had some.
+reports:
+  none:
+    [
+      xmp, rebar, drivers, antivirus, nis, frameworks,
+    ]
+  unknown:
+    [
+      atlas, primocache, skse, cbpc, enb, optiscaler, rhi, lossless, sexlab-p,
+      kagrenac-scripts,
+    ]
+
+# Whether anyone can read the source code of the released version.
+source:
+  good:
+    [
+      lag-goggles, open-papyrus-profiler, papyrus-profiler, profiling-parser, latency-tester, atlas, priority, nextgen-disk-cache, skse,
+      engine-fixes, po3-tweaks, animation-queue, integrity-fix, goats-helper, crowd-engine, multithreaded-physics, inventory-lag,
+      menus-lag, skyui-optimizer, speedyui, sps, cpu-optimizations, survival-skse, fsmp, gpu-smp, cbpc, community-shaders, open-shaders,
+      bottled-shaders, cs-upscaling, cs-grass, trp, trp-universal, puredark, optiscaler, rhi, fps-stabilizer, bethini, slack,
+      seamless-saving, ini-redirector, crdw, automatic-crdw, pandora, faster-usvfs, loadaccel, faster-startup, asset-prefetcher,
+      start-on-save, quickloot, open-papyrus, uosc, scrote, critter-master, fallrimtools, resaver-plus-plus, sexlab-p,
+      z-fixes, texture-downscaler, cao, ngio, crash-logger, ussep, usmp, memory-leak, scrambled-bugs, crash-compendium, cell-freeze,
+      remove-items, pathing-freeze, block-condition, shadow-scene, portal-strict, lod-refresh, leveled-list, papyrusutil, mcp-mo2,
+      housecarl, mo2-agent, mo2-bridge, mo2-llm, concord, skylink, ai-toolkit, devbench, mo2-hardlink, skee-headpart, async-shader,
+      art-object-leak, hold-government, loadingflow,
+      ago-scripts, campfire-scripts, cgo-scripts, dragonborn-shouts-fix, footprints-spid, frostfall-scripts,
+      interesting-npcs-scripts, missives-timer, obis-scripts, skyclimb-nl, sperg-scripts, strange-runes-kid,
+      kagrenac-scripts, valdr-scripts, wet-and-cold-scripts, xpmsse-nemesis-fix, xpmsse-scripts,
+      nemesis-start, skee-cosave, skee-leak,
+    ]
+  bad:
+    [
+      sherlock, display-tweaks-osd, disk-cache-enabler, primocache, sse-fixes, display-tweaks, enb, enb-framegen, enb-aa, lossless,
+      dynamic-settings, bug-fixes, actor-limit, water-collision, collision-sentinel,
+      footprints-spid-fix, summermyst-scripts, tk-dodge-re,
+    ]
+  none:
+    [
+      xmp, rebar, drivers, affinity, antivirus, address-library, xrayy-vulkan, nis, get-on-with-it, no-fade, frameworks, spo, efps,
+      efps-patches, quest-occlusion, hoa, lightened, meshes-project, blary-books, heavy-mods, water-mesh, navigator, slawf,
+      cleaned-textures, paramount, city-lod, grass-booster, grass-landscape, grass-places, no-grassias, waccf, mesh-fixes, ctd-places,
+      immersive-armors-skypatched,
+      cwe-fixes, elfx-smim, fluffworks-fix, interesting-npcs-freeze, southfringe, ocw-meshes, aho-patch,
+      simple-children-ussep, simple-children-ai, dragon-mounds, wyrmstooth-crash, crusader-sword, xpmsse-vr,
+    ]
+  unknown:
+    [
+      performance-monitor, nif-bench, vram-analyzer, load-profiler, animation-limit, hitch-hunter, parallel-usvfs, vramr,
+      dyndolod, freeze-fixes, havok-solver, fastest-menus,
+      apocalypse-scripts, bow-rapid-scripts, ebt-scripts, cita-scripts, holidays-script, ordinator-scripts,
+      vokrii-scripts,
+    ]
+
+# Whether automated tests were added or changed in the released version.
+tests:
+  good:
+    [
+      atlas, nextgen-disk-cache, multithreaded-physics, cpu-optimizations, fsmp, gpu-smp, open-shaders, trp, trp-universal, rhi,
+      pandora, faster-usvfs, faster-startup, asset-prefetcher, open-papyrus, resaver-plus-plus, crash-compendium, housecarl, mo2-agent,
+      mo2-bridge, mo2-llm, concord, ai-toolkit, devbench, skee-headpart, async-shader, art-object-leak,
+      skyclimb-nl,
+    ]
+  bad:
+    [
+      mo2-hardlink, hold-government, loadingflow, open-papyrus-profiler, priority, skse, engine-fixes, po3-tweaks, animation-queue, integrity-fix, goats-helper, inventory-lag,
+      skyui-optimizer, sps, survival-skse, community-shaders, cs-upscaling, cs-grass, puredark, optiscaler, slack, seamless-saving,
+      ini-redirector, crdw, loadaccel, start-on-save, quickloot, fallrimtools, texture-downscaler, ngio, crash-logger,
+      memory-leak, scrambled-bugs, cell-freeze, pathing-freeze, block-condition, shadow-scene, portal-strict, lod-refresh, leveled-list,
+      papyrusutil, skylink,
+      ago-scripts, campfire-scripts, cgo-scripts, dragonborn-shouts-fix, footprints-spid, frostfall-scripts,
+      interesting-npcs-scripts, missives-timer, obis-scripts, sperg-scripts, strange-runes-kid, kagrenac-scripts,
+      valdr-scripts, wet-and-cold-scripts, xpmsse-nemesis-fix, xpmsse-scripts,
+      nemesis-start, skee-cosave, skee-leak,
+    ]
+  none:
+    [
+      papyrus-profiler, profiling-parser, xmp, rebar, drivers, affinity, antivirus, address-library, speedyui, xrayy-vulkan, nis,
+      get-on-with-it, no-fade, frameworks, spo, efps, efps-patches, quest-occlusion, hoa, lightened, meshes-project, blary-books,
+      heavy-mods, water-mesh, navigator, slawf, cleaned-textures, paramount, city-lod, grass-booster, grass-landscape, grass-places,
+      no-grassias, remove-items, waccf, mesh-fixes, ctd-places,
+      immersive-armors-skypatched,
+      cwe-fixes, elfx-smim, fluffworks-fix, interesting-npcs-freeze, southfringe, ocw-meshes, aho-patch,
+      simple-children-ussep, simple-children-ai, dragon-mounds, wyrmstooth-crash, crusader-sword, xpmsse-vr,
+    ]
+  unknown:
+    [
+      performance-monitor, display-tweaks-osd, lag-goggles, nif-bench, vram-analyzer, load-profiler, latency-tester, disk-cache-enabler,
+      primocache, sse-fixes, display-tweaks, animation-limit, hitch-hunter, crowd-engine, menus-lag, cbpc, bottled-shaders, enb,
+      enb-framegen, enb-aa, lossless, fps-stabilizer, dynamic-settings, bethini, automatic-crdw, parallel-usvfs, uosc, scrote,
+      critter-master, sexlab-p, z-fixes, vramr, cao, dyndolod, ussep, usmp, bug-fixes, actor-limit, freeze-fixes, havok-solver,
+      water-collision, collision-sentinel, mcp-mo2, sherlock, fastest-menus,
+      apocalypse-scripts, bow-rapid-scripts, ebt-scripts, footprints-spid-fix, cita-scripts, holidays-script,
+      ordinator-scripts, summermyst-scripts, tk-dodge-re, vokrii-scripts,
+    ]
+
+# Whether the plugins of the current files have a serious error, by tools/plugins.py. The entry names the error of a bad one.
+plugins:
+  good:
+    [
+      papyrus-profiler, latency-tester, fsmp, quickloot, uosc, critter-master, efps, open-shaders, skylink,
+      footprints-spid,
+      interesting-npcs-freeze, southfringe, simple-children-ussep,
+    ]
+  bad: []
+  none:
+    [
+      performance-monitor, display-tweaks-osd, lag-goggles, vram-analyzer, load-profiler, open-papyrus-profiler, profiling-parser,
+      xmp, rebar, drivers, atlas, priority, affinity, antivirus, nextgen-disk-cache, disk-cache-enabler, primocache, skse,
+      address-library, engine-fixes, sse-fixes, display-tweaks, po3-tweaks, animation-queue, animation-limit, hitch-hunter,
+      goats-helper, inventory-lag, menus-lag, skyui-optimizer, speedyui, sps, cpu-optimizations, gpu-smp, xrayy-vulkan, enb,
+      enb-framegen, enb-aa, puredark, optiscaler, rhi, lossless, nis, fps-stabilizer, dynamic-settings, bethini, slack,
+      seamless-saving, ini-redirector, crdw, faster-usvfs, parallel-usvfs, loadaccel, faster-startup, asset-prefetcher,
+      start-on-save, get-on-with-it, no-fade, frameworks, fallrimtools, blary-books, water-mesh, z-fixes, texture-downscaler, vramr,
+      cleaned-textures, dyndolod, memory-leak, bug-fixes, actor-limit, cell-freeze, pathing-freeze, block-condition, havok-solver,
+      shadow-scene, portal-strict, water-collision, collision-sentinel, mesh-fixes, mcp-mo2, housecarl, mo2-agent, ai-toolkit,
+      multithreaded-physics, community-shaders, cs-upscaling, cs-grass, mo2-bridge, concord, devbench,
+      sherlock, skee-headpart, fastest-menus, mo2-hardlink, async-shader, hold-government, art-object-leak, loadingflow,
+      apocalypse-scripts, ago-scripts, bow-rapid-scripts, campfire-scripts, cgo-scripts, dragonborn-shouts-fix,
+      ebt-scripts, frostfall-scripts, cita-scripts, holidays-script, missives-timer, obis-scripts,
+      ordinator-scripts, skyclimb-nl, sperg-scripts, summermyst-scripts, kagrenac-scripts, tk-dodge-re,
+      valdr-scripts, vokrii-scripts, wet-and-cold-scripts, xpmsse-nemesis-fix, xpmsse-scripts,
+      fluffworks-fix, nemesis-start, skee-cosave, skee-leak, crusader-sword, xpmsse-vr,
+    ]
+  unknown:
+    [
+      nif-bench, integrity-fix, crowd-engine, survival-skse, cbpc, bottled-shaders, trp, trp-universal, automatic-crdw, pandora, open-papyrus, scrote,
+      resaver-plus-plus, sexlab-p, spo, efps-patches, quest-occlusion, hoa, lightened, meshes-project, heavy-mods, navigator, slawf,
+      cao, paramount, city-lod, grass-booster, ngio, grass-landscape, grass-places, no-grassias, crash-logger, ussep, usmp,
+      scrambled-bugs, crash-compendium, freeze-fixes, remove-items, lod-refresh, leveled-list, waccf, ctd-places, papyrusutil,
+      mo2-llm,
+      footprints-spid-fix, immersive-armors-skypatched, interesting-npcs-scripts, strange-runes-kid,
+      cwe-fixes, elfx-smim, ocw-meshes, aho-patch, simple-children-ai, dragon-mounds, wyrmstooth-crash,
+    ]

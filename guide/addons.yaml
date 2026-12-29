@@ -1,0 +1,47 @@
+# The mods in the second column of the tables of guide.yaml. Each one improves or fixes another mod, so it has a circle and no card.
+# The tags follow the rules of mods.yaml, and circle.yaml holds the other answers.
+addons:
+  - {id: apocalypse-scripts, name: "Optimised Scripts for Apocalypse", mod: 77161, tags: [baked]}
+  - {id: ago-scripts, name: "Optimised Scripts for Archery Gameplay Overhaul", mod: 134699, tags: [baked]}
+  - {id: bow-rapid-scripts, name: "Bow Rapid Combo V3 - Micro Script Optimization", mod: 155002, tags: [baked]}
+  - {id: campfire-scripts, name: "Campfire - Script Optimization", mod: 149913, tags: [baked]}
+  - {id: cgo-scripts, name: "Optimised Scripts for Combat Gameplay Overhaul", mod: 143396, tags: [baked]}
+  - {id: dragonborn-shouts-fix, name: "Infinite Loop Script Fix", mod: 184688, tags: [baked]}
+  - {id: ebt-scripts, name: "Optimised Scripts for Enhanced Blood Textures", mod: 76767, tags: [undo, feature]}
+  - {id: footprints-spid, name: "SPID for Footprints", mod: 54924, tags: [baked, feature]}
+  - {id: footprints-spid-fix, name: "SPID for Footprints fix", mod: 70978, tags: [baked, feature]}
+  - {id: frostfall-scripts, name: "Frostfall Spell Monitor Optimized", mod: 65700, tags: [baked]}
+  - {id: cita-scripts, name: "Cita's Random Script Replacer Collection", mod: 156029, tags: [baked]}
+  - {id: holidays-script, name: "Fixed Script for Holidays", mod: 88254, tags: [baked]}
+  - {id: immersive-armors-skypatched, name: "Immersive Armors - Script Free and Skypatched", mod: 168741, tags: [baked]}
+  - {id: interesting-npcs-scripts, name: "Interesting NPCs (3DNPC) Script Fixes", mod: 87245, tags: [baked]}
+  - {id: missives-timer, name: "Missives - Courier Timer Fix", mod: 204127, tags: [baked]}
+  - {id: obis-scripts, name: "Optimised Scripts for OBIS", mod: 123047, tags: [baked]}
+  - {id: ordinator-scripts, name: "Optimised Scripts for Ordinator", mod: 77433, tags: [baked]}
+  - {id: skyclimb-nl, name: "SkyClimb NL", mod: 197784, tags: [baked]}
+  - {id: sperg-scripts, name: "Optimised Scripts for SPERG", mod: 81597, tags: [baked]}
+  - {id: strange-runes-kid, name: "Strange Runes Compatibility - KID", mod: 101654, tags: [baked]}
+  - {id: summermyst-scripts, name: "Optimised Scripts for Summermyst", mod: 78781, tags: [baked]}
+  - {id: kagrenac-scripts, name: "Performance and Save Bloat Fix", mod: 186831, tags: [baked]}
+  - {id: tk-dodge-re, name: "TK Dodge RE - Script Free", mod: 56956, tags: [undo, feature]}
+  - {id: valdr-scripts, name: "Optimized USSEP Valdr Quest", mod: 69346, tags: [undo]}
+  - {id: vokrii-scripts, name: "Optimised Scripts for Vokrii", mod: 77356, tags: [baked]}
+  - {id: wet-and-cold-scripts, name: "Wet and Cold - Script Optimization", mod: 150763, tags: [baked]}
+  - {id: xpmsse-nemesis-fix, name: "Nemesis - Papyrus Stack Fix", mod: 60363, tags: [baked, crash]}
+  - {id: xpmsse-scripts, name: "Optimised Scripts for XPMSSE", mod: 82774, tags: [baked]}
+  - {id: cwe-fixes, name: "Capital Windhelm Expansion Bug fixes", mod: 93778, tags: [baked]}
+  - {id: elfx-smim, name: "ELFX SMIM fps patch", mod: 5520, tags: [baked]}
+  - {id: fluffworks-fix, name: "Fluffworks - Fix Patches", mod: 173665, tags: [undo]}
+  - {id: interesting-npcs-freeze, name: "Interesting NPCs Infinite Loading Screen Freeze Fix", mod: 131848, tags: [undo]}
+  - {id: southfringe, name: "Southfringe Sanctum Crash Fix", mod: 98963, tags: [baked]}
+  - {id: nemesis-start, name: "Nemesis Crash fixer", mod: 130109, tags: [undo]}
+  - {id: ocw-meshes, name: "OCW Meshes Optimized and Merged for Community Shaders", mod: 139165, tags: [undo]}
+  - {id: aho-patch, name: "Unofficial Project AHO - Bugfix and Improvement Patch", mod: 41751, tags: [baked]}
+  - {id: skee-cosave, name: "Racemenu(SKEE) cosave Load Crash Fix", mod: 173617, tags: [undo]}
+  - {id: skee-leak, name: "RaceMenu 0.4.16 Memory Leak Hotfix (SE)", mod: 70161, tags: [undo]}
+  - {id: simple-children-ussep, name: "Infinite Loading Screen FIX", mod: 39517, tags: [baked]}
+  - {id: simple-children-ai, name: "Simple Children and AI Overhaul Esp Replacer", mod: 65145, tags: [baked]}
+  - {id: dragon-mounds, name: "WoW Dragon Mounds CTD Fix", mod: 43188, tags: [baked]}
+  - {id: wyrmstooth-crash, name: "Wyrmstooth CTD Fix", mod: 127830, tags: [baked]}
+  - {id: crusader-sword, name: "Divine Crusader Creation Club Sword Fix", mod: 15089, tags: [undo]}
+  - {id: xpmsse-vr, name: "XP32 First Person Skeleton CTD Bugfix for VR", mod: 34301, tags: [undo]}

@@ -1,8 +1,47 @@
 {% macro mine() %}
 <svg class="mine" viewBox="0 0 16 16" role="img" aria-label="{{ setup.label }}"><circle cx="8" cy="8" r="8"/><circle class="me" cx="8" cy="5.8" r="2.7"/><path class="me" d="M3.2 13a4.9 4.4 0 0 1 9.6 0z"/></svg>
 {% endmacro %}
+{# The six slices, clockwise from the top. Each one is a sixth of a circle with a radius of 7.5. #}
+{% set slice_paths = {"stability": "M8 8L8 .5A7.5 7.5 0 0 1 14.5 4.25z", "effects": "M8 8L14.5 4.25A7.5 7.5 0 0 1 14.5 11.75z", "removal": "M8 8L14.5 11.75A7.5 7.5 0 0 1 8 15.5z", "plugins": "M8 8L8 15.5A7.5 7.5 0 0 1 1.5 11.75z", "tests": "M8 8L1.5 11.75A7.5 7.5 0 0 1 1.5 4.25z", "source": "M8 8L1.5 4.25A7.5 7.5 0 0 1 8 .5z"} %}
+{# A gold ring surrounds the circle of a mod that other mods need. It goes over the edge of the drawing, so the slices keep their size. #}
+{% macro ring() %}<circle class="ring" cx="8" cy="8" r="8.8"/>{% endmacro %}
+{# A red dot in the center marks a mod that can damage saves. Its white edge separates it from a red slice. #}
+{% macro dot() %}<circle class="dot" cx="8" cy="8" r="2.6"/>{% endmacro %}
+{% macro draw_circle(states, description, needed, saves) %}
+<svg class="circle" viewBox="0 0 16 16" role="img" aria-label="{{ description }}">{% for name in circle.slices %}<path class="{{ states[name] }}" d="{{ slice_paths[name] }}"/>{% endfor %}<circle class="rim" cx="8" cy="8" r="7.5"/>{% if saves %}{{ dot() }}{% endif %}{% if needed %}{{ ring() }}{% endif %}</svg>
+{% endmacro %}
+{% macro needed_key() %}
+<svg class="circle" viewBox="0 0 16 16" aria-hidden="true">{{ ring() }}</svg>
+{% endmacro %}
+{% macro saves_key() %}
+<svg class="circle" viewBox="0 0 16 16" aria-hidden="true"><circle class="rim" cx="8" cy="8" r="7.5"/>{{ dot() }}</svg>
+{% endmacro %}
+{% macro entry_circle(entry) %}
+{% set needed = "needed" in entry.tags %}{% set saves = "saves" in entry.tags %}{% set answers = (entry | circle_words(circle.slices) | map("join", ": ") | list) + ([labels.needed.label] if needed else []) + ([labels.saves.label] if saves else []) %}<a class="answers" href="{{ note_scheme }}{{ ([entry.name] + answers) | join("\n") | urlencode }}">{{ draw_circle(entry.circle, answers | join(". "), needed, saves) }}</a>
+{% endmacro %}
+{% macro scale(entry) %}
+<i class="line" style="left:{{ 100 * entry.range.low / share_scale }}%;width:{{ 100 * (entry.range.high - entry.range.low) / share_scale }}%"></i><i class="median" style="left:{{ 100 * entry.range.median / share_scale }}%"></i><i class="notch" style="left:{{ 100 * entry.endorsed / share_scale }}%"></i>
+{% endmacro %}
 {% macro gauge(entry) %}
-<p class="gauge"><span class="share">{{ entry.endorsed | percent }} endorsed</span><span class="kind">{{ kinds[entry.kind] | capitalize }}</span><span class="scale"><i class="line" style="left:{{ 100 * entry.range.low / share_scale }}%;width:{{ 100 * (entry.range.high - entry.range.low) / share_scale }}%"></i><i class="median" style="left:{{ 100 * entry.range.median / share_scale }}%"></i><i class="notch" style="left:{{ 100 * entry.endorsed / share_scale }}%"></i><em class="low" style="right:{{ 100 - 100 * entry.range.low / share_scale }}%">{{ entry.range.low | percent }}</em><em class="high" style="left:{{ 100 * entry.range.high / share_scale }}%">{{ entry.range.high | percent }}</em></span></p>
+<p class="gauge"><span class="share">{{ entry.endorsed | percent }} endorsed</span><span class="kind">{{ kinds[entry.kind] | capitalize }}</span><span class="scale">{{ scale(entry) }}<em class="low" style="right:{{ 100 - 100 * entry.range.low / share_scale }}%">{{ entry.range.low | percent }}</em><em class="high" style="left:{{ 100 * entry.range.high / share_scale }}%">{{ entry.range.high | percent }}</em></span></p>
+{% endmacro %}
+{# Two bars for each mod, without it and with it. The factor 78 leaves room for the labels on the right. #}
+{% macro pairs(rows, longest) %}
+{% for row in rows %}
+<div class="bar pair"><span class="name"><a href="{{ entries[row.id].url }}">{{ entries[row.id].name }}</a>{% if "where" in row %}<small>{{ row.where | html }}</small>{% endif %}</span><span class="track"><i class="before" style="width:{{ 78 * row.before / longest }}%"></i><em style="left:{{ 78 * row.before / longest }}%">{{ row.before_label }} without</em></span><span class="track"><i style="width:{{ 78 * row.after / longest }}%"></i><em style="left:{{ 78 * row.after / longest }}%">{{ row.after_label }} with it</em></span></div>
+{% endfor %}
+{% endmacro %}
+{% macro more_figures(ids) %}
+<h4>{{ more_title }}</h4>
+<ul class="figures">
+{% for id in ids %}<li><a href="{{ entries[id].url }}">{{ (entries[id].short | default([entries[id].name]))[0] }}</a>: {{ entries[id].gain | html }}</li>
+{% endfor %}
+</ul>
+{% endmacro %}
+{# The titles of the parts that the page of contents lists, by the id of the part. #}
+{% set titles = {"about-ai": ai_title, "no-guide": no_guide.title, "changes": "What's new in " ~ version, "advice": advice_title, "about": "About these notes", "circle": circle.title, "summary": summary_title, "quick-start": "What's bothering you?", "gains": gains_title, "conflicts": conflicts_title, "my-setup": my_setup.title, "assistant": assistant_title, "files": files_title, "modders": modders_title, "retired": retired_title, "considered": considered_title, "explanation": explanation.title} %}
+{% macro contents_row(id, title, text) %}
+<a class="row" href="#{{ id }}"><b>{{ title }}</b><span class="number">{{ page_numbers[id] | default("") }}</span>{% if text %}<small>{{ text | plain }}</small>{% endif %}</a>
 {% endmacro %}
 <!DOCTYPE html>
 <html lang="en">
@@ -15,16 +54,108 @@
 <header class="cover">
 <img src="cover.jpg" alt="{{ cover_alt }}">
 <div class="band">
-<p class="kicker">Performance guide</p>
+<p class="kicker">Performance notes</p>
 <h1><a href="{{ nexus_page }}">{{ title }}</a></h1>
 <p class="subtitle">{{ subtitle }}</p>
-<p class="meta"><span>By DaydreamingDay | Version {{ version }} | {{ date.strftime("%B %d, %Y") }}</span><span>{{ tagline }}</span></p>
+<p class="note">{{ cover_note | html }}</p>
+<p class="meta">By DaydreamingDay | Version {{ version }} | {{ date.strftime("%B %d, %Y") }}</p>
 </div>
 </header>
 
 <main>
-<section class="sheet">
-<h2>About this guide</h2>
+<section class="sheet" id="about-ai">
+<h2>{{ ai_title }}</h2>
+{% for line in ai_note %}<p>{{ line | html }}</p>
+{% endfor %}
+</section>
+
+<section class="sheet" id="contents">
+<h2>{{ contents_title }}</h2>
+<div class="contents">
+{% for part in contents %}
+<div>
+<h3>{{ part.title }}</h3>
+{% for id, text in part.texts.items() %}
+{{ contents_row(id, titles[id], text) }}
+{% else %}
+{% for section in sections %}
+{{ contents_row("section-" ~ section.id, section.title, section.summary) }}
+{% endfor %}
+{% endfor %}
+</div>
+{% endfor %}
+</div>
+</section>
+
+<section class="sheet" id="no-guide">
+<h2>{{ no_guide.title }}</h2>
+{% for line in no_guide.text %}<p>{{ line | html }}</p>
+{% endfor %}
+</section>
+
+<section class="sheet" id="changes">
+<p class="kicker">If you have read version {{ changes.since }}</p>
+<h2>{{ titles.changes }}</h2>
+{% set marks = rated | map(attribute="mark", default="") | list %}
+{% macro new_mods(title, mods) %}
+{% set new = mods | selectattr("mark", "defined") | selectattr("mark", "equalto", "New") | list %}
+{% if new %}<p><b>{{ title }}:</b> {% for mod in new %}<a href="#{{ mod.id }}">{{ mod.name }}</a>{{ "" if loop.last else ", " }}{% endfor %}</p>{% endif %}
+{% endmacro %}
+{% macro general(heading, lines) %}
+<div class="general"><h3>{{ heading }}</h3>
+{% if lines %}<ul>{% for line in lines %}<li>{{ line | html }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endmacro %}
+{% if changes.general.added or changes.conflicts or "New" in marks %}
+<div class="change wide">
+{{ general("Added", changes.general.added) }}
+<div class="mods">
+{% if "New" in marks %}
+<p class="about-mark"><span class="mark">New</span> {{ changes.new_text }}</p>
+{% for section in sections %}
+{{ new_mods(section.title, section.entries) }}
+{% if section.table is defined %}{{ new_mods(section.table.title, section.table.rows | sum(attribute="add", start=[])) }}{% endif %}
+{% endfor %}
+{% endif %}
+</div>
+{% if changes.conflicts %}
+<div class="pairs mods">
+<p class="about-mark">New incompatibilities</p>
+{% for conflict in changes.conflicts %}
+<p><b>{{ conflict.mods | html }}:</b> {{ conflict.effect | html }}</p>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+{% endif %}
+{% if changes.general.updated or changes.updated %}
+<div class="change wide">
+{{ general("Updated", changes.general.updated) }}
+<div class="mods">
+{% if changes.updated %}
+<p class="about-mark"><span class="mark">Updated</span> {{ changes.updated_text }}</p>
+{% for id, text in changes.updated.items() %}
+<p><b><a href="#{{ id }}">{{ entries[id].name }}</a>:</b> {{ text | html }}</p>
+{% endfor %}
+{% endif %}
+</div>
+</div>
+{% endif %}
+{% if changes.general.removed or changes.removed %}
+<div class="change">
+{{ general("Removed", changes.general.removed) }}
+<div class="mods">
+{% if changes.removed %}
+<p class="about-mark"><span class="mark">Removed</span> {{ changes.removed_text }}</p>
+<p>{% for name in changes.removed %}<b>{{ name | html }}</b>{{ "" if loop.last else ", " }}{% endfor %}</p>
+{% endif %}
+</div>
+</div>
+{% endif %}
+</section>
+
+<section class="sheet" id="about">
+<h2>{{ titles.about }}</h2>
 <div class="two">
 <div>
 <h3>Before you start</h3>
@@ -32,66 +163,69 @@
 {% endfor %}
 <h3>What the labels mean</h3>
 <table class="labels">
-{% for id, tag in tags.items() %}
-<tr><td><span class="tag {{ id }}">{{ tag.label }}</span></td><td>{{ tag.meaning | html }}</td></tr>
+{% for id, tag in labels.items() %}
+<tr><td>{% if id == "needed" %}{{ needed_key() }} {{ tag.label }}{% else %}{% if id == "saves" %}{{ saves_key() }} {% endif %}<span class="tag {{ id }}">{{ tag.label }}</span>{% endif %}</td><td>{{ tag.meaning | html }}</td></tr>
 {% endfor %}
 <tr><td>{{ mine() }} {{ setup.label }}</td><td>{{ setup.note | html }}</td></tr>
 </table>
 <p class="after">{{ dates_note | html }}</p>
 </div>
 <div>
-<figure class="panel">
-<h3>{{ fps_title }}</h3>
-{% for row in fps %}
-<div class="bar"><span class="name"><a href="{{ entries[row.id].url }}">{{ entries[row.id].name }}</a><small>{{ row.where }}</small></span><span class="track"><i style="left:{{ 100 * row.low / fps_max }}%;width:{{ 100 * (row.high - row.low) / fps_max }}%"></i><em style="left:{{ 100 * row.high / fps_max }}%">{{ row.label }}</em></span></div>
-{% endfor %}
-<figcaption>{{ fps_note | html }}</figcaption>
-</figure>
-<figure class="panel">
-<h3>{{ start_title }}</h3>
-{% for row in start %}
-<div class="bar pair"><span class="name"><a href="{{ entries[row.id].url }}">{{ entries[row.id].name }}</a></span><span class="track"><i class="before" style="width:{{ 78 * row.before / start_max }}%"></i><em style="left:{{ 78 * row.before / start_max }}%">{{ row.before_label }} without</em></span><span class="track"><i style="width:{{ 78 * row.after / start_max }}%"></i><em style="left:{{ 78 * row.after / start_max }}%">{{ row.after_label }} with it</em></span></div>
-{% endfor %}
-<figcaption>{{ start_note | html }}</figcaption>
-</figure>
-<h3>The percentage</h3>
+<h3>The endorsement percentage</h3>
 <p>{{ tags_note | html }}</p>
 <p>{{ gauge_note | html }}</p>
 </div>
 </div>
 </section>
 
-<section class="sheet" id="changes">
-<p class="kicker">If you have read version {{ changes.since }}</p>
-<h2>What's new in {{ version }}</h2>
-<ul class="general">{% for line in changes.general %}<li>{{ line | html }}</li>{% endfor %}</ul>
-<h3><span class="mark">New</span> New mods <small>{{ changes.new_text }}</small></h3>
-<div class="changes">
-{% for section in sections if section.entries | selectattr("mark", "defined") | selectattr("mark", "equalto", "New") | list %}
-<p><b>{{ section.title }}:</b> {% for entry in section.entries if entry.mark | default("") == "New" %}<a href="#{{ entry.id }}">{{ entry.name }}</a>{{ "" if loop.last else ", " }}{% endfor %}</p>
+<section class="sheet" id="circle">
+<h2>{{ circle.title }}</h2>
+<p class="purpose">{{ circle.intro }}</p>
+<div class="slices">
+{% for name, part in circle.slices.items() %}
+<div class="slice at-{{ name }}"><h3>{{ part.title }}</h3>
+{% for state, text in part.states.items() if state in rated | shown_states(name) %}
+<p><i class="key {{ state }}"></i>{{ text.meaning }}.</p>
 {% endfor %}
 </div>
-{% if changes.conflicts %}
-<h3>New incompatibilities</h3>
-<div class="changes">
-{% for conflict in changes.conflicts %}
-<p><b>{{ conflict.mods | html }}:</b> {{ conflict.effect | html }}</p>
+{% endfor %}
+<div class="large">{{ entry_circle(entries[circle.examples[0]]) }}</div>
+<div class="marks">
+{% for id, drawing in [("needed", needed_key()), ("saves", saves_key())] %}
+<div>{{ drawing }}<h3>{{ circle.marks[id].title }}</h3><p>{{ circle.marks[id].meaning }}.</p></div>
 {% endfor %}
 </div>
-{% endif %}
-{% if changes.updated %}
-<h3><span class="mark">Updated</span> Mods with new advice <small>{{ changes.updated_text }}</small></h3>
-<div class="changes">
-{% for id, text in changes.updated.items() %}
-<p><b><a href="#{{ id }}">{{ entries[id].name }}</a>:</b> {{ text | html }}</p>
+</div>
+<h3>{{ circle.examples_title }}</h3>
+<div class="examples">
+{% for id in circle.examples %}
+<div>{{ entry_circle(entries[id]) }}<p><b><a href="#{{ id }}">{{ entries[id].name }}</a></b>{% for title, word in entries[id] | circle_words(circle.slices) %}<br>{{ title }}: {{ word }}{% endfor %}</p></div>
 {% endfor %}
 </div>
-{% endif %}
+</section>
+
+<section class="sheet" id="summary">
+<h2>{{ summary_title }}</h2>
+<div class="summary">
+{% for column in sections | columns(4) %}
+<div>
+{% for block in column %}
+<h3>{{ block.title }}</h3>
+<ul>
+{% for entry in block.entries %}
+<li>{{ entry_circle(entry) }}<a href="#{{ entry.id }}">{{ entry.short[0] if entry.short is defined and entry.name | length > 38 else entry.name }}</a>{% if entry.mine %}{{ mine() }}{% endif %}{% if entry.endorsed is defined %}<b class="share">{{ entry.endorsed | percent }}</b><span class="scale">{{ scale(entry) }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endfor %}
+</div>
+{% endfor %}
+</div>
+<p class="legend"><span>{{ summary_key }} {{ circle.slices.values() | map(attribute="title") | join(", ") }}.</span>{% for state, text in circle.colors.items() if state in entries.values() | shown_states %}<span><i class="key {{ state }}"></i>{{ text }}</span>{% endfor %}<span>{{ needed_key() }}{{ labels.needed.label }}</span><span>{{ saves_key() }}{{ labels.saves.label }}</span><span>{{ mine() }} {{ setup.label }}</span><span>{{ summary_share }}</span></p>
 </section>
 
 <section class="sheet" id="quick-start">
 <p class="kicker">Quick start</p>
-<h2>What's bothering you?</h2>
+<h2>{{ titles["quick-start"] }}</h2>
 <h3>{{ method_title }}</h3>
 <ol class="flow">
 {% for step in method %}
@@ -113,6 +247,34 @@
 </div>
 </section>
 
+<section class="sheet" id="gains">
+<h2>{{ titles.gains }}</h2>
+<p>{{ gains_note | html }}</p>
+<div class="two">
+<figure class="panel">
+<h3>{{ fps_title }}</h3>
+{{ pairs(fps, fps_max) }}
+<figcaption>{{ fps_note | html }}</figcaption>
+{{ more_figures(fps_more) }}
+</figure>
+<figure class="panel">
+<h3>{{ start_title }}</h3>
+{{ pairs(start, start_max) }}
+<figcaption>{{ start_note | html }}</figcaption>
+{{ more_figures(start_more) }}
+</figure>
+</div>
+</section>
+
+<section class="follow" id="advice">
+<h2>{{ advice_title }}</h2>
+<div class="cards">
+{% for item in advice %}
+<article class="card"><h3>{{ item.name | html }}</h3><p>{{ item.text | html }}</p></article>
+{% endfor %}
+</div>
+</section>
+
 <section class="sheet" id="conflicts">
 <p class="kicker">Useful before you install anything</p>
 <h2>{{ conflicts_title }}</h2>
@@ -130,6 +292,19 @@
 </div>
 </section>
 
+<section class="sheet" id="my-setup">
+<h2>{{ my_setup.title }}</h2>
+{% for line in my_setup.intro %}<p>{{ line | html }}</p>
+{% endfor %}
+<div class="cards">
+{% for group in my_setup.groups %}
+<article class="card"><h3>{{ group.title }}</h3>
+<p class="mods">{% for id in group.ids %}<a href="#{{ id }}">{{ (entries[id].short | default([entries[id].name]))[0] }}</a>{{ "" if loop.last else ", " }}{% endfor %}</p>
+<p>{{ group.text | html }}</p></article>
+{% endfor %}
+</div>
+</section>
+
 {% for section in sections %}
 <section class="{{ "sheet" if loop.first else "follow" }}" id="section-{{ section.id }}">
 <div class="banner" style="background-position:50% {{ banners[section.id] }}%"><p class="kicker">Section {{ loop.index }}</p><h2>{{ section.title }}</h2><p>{{ section.summary | html }}</p></div>
@@ -142,8 +317,8 @@
 <div class="cards">
 {% for entry in section.entries %}
 <article class="card" id="{{ entry.id }}">
-<h3>{% if entry.mark is defined %}<span class="mark">{{ entry.mark }}</span> {% endif %}{% if entry.mine %}{{ mine() }}{% endif %}<a href="{{ entry.url }}">{{ entry.name }}</a></h3>
-<p class="tags">{% for id, text in entry | labels(tags) %}<span class="tag {{ id }}">{{ text }}</span> {% endfor %}</p>
+<h3>{{ entry_circle(entry) }}{% if entry.mark is defined %}<span class="mark">{{ entry.mark }}</span> {% endif %}{% if entry.mine %}{{ mine() }}{% endif %}<a href="{{ entry.url }}">{{ entry.name }}</a></h3>
+<p class="tags">{% for id, text in entry | labels(labels) if id != "needed" %}<span class="tag {{ id }}">{{ text }}</span> {% endfor %}</p>
 {% if entry.endorsed is defined %}{{ gauge(entry) }}{% endif %}
 <p>{{ entry.text | html }}</p>
 {% for label, value in entry | facts %}
@@ -160,7 +335,7 @@
 <thead><tr>{% for column in section.table.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
 <tbody>
 {% for row in section.table.rows %}
-<tr>{% for cell in row %}<td>{{ cell | html }}</td>{% endfor %}</tr>
+<tr><td>{{ row.use | html }}</td><td>{% for addon in row.add %}<div class="addon" id="{{ addon.id }}">{{ entry_circle(addon) }}<span>{% if addon.mark is defined %}<span class="mark">{{ addon.mark }}</span> {% endif %}{% if not loop.first %}then {% endif %}<a href="{{ addon.url }}">{{ addon.name }}</a></span></div>{% endfor %}</td><td>{{ row.text | html }}</td></tr>
 {% endfor %}
 </tbody>
 </table>
@@ -203,6 +378,25 @@
 </table>
 </div>
 </div>
+</section>
+
+<section class="sheet" id="considered">
+<h2>{{ considered_title }}</h2>
+<p class="lead">{{ considered_note | html }}</p>
+<table>
+{% for item in considered %}
+<tr><td><b>{{ item.name | html }}</b></td><td>{{ item.reason | html }}</td></tr>
+{% endfor %}
+</table>
+</section>
+
+<section class="sheet" id="explanation">
+<h2>{{ explanation.title }}</h2>
+{% for line in explanation.before %}<p>{{ line | html }}</p>
+{% endfor %}
+<ul>{% for line in explanation.examples %}<li>{{ line | html }}</li>{% endfor %}</ul>
+{% for line in explanation.after %}<p>{{ line | html }}</p>
+{% endfor %}
 </section>
 </main>
 </body>

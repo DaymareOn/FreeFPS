@@ -2,6 +2,20 @@
 
 **Version {{ version }}**, by DaydreamingDay. The PDF and the settings files are in the [download]({{ repository }}/releases/latest), also on [Nexus Mods]({{ nexus_page }}).
 
+## {{ ai_title }}
+
+{% for line in ai_note %}
+{{ line }}
+
+{% endfor %}
+## {{ no_guide.title }}
+
+{% for line in no_guide.text %}
+{{ line }}
+
+{% endfor %}
+## About these notes
+
 {% for line in intro %}
 {{ line }}
 
@@ -9,8 +23,10 @@
 ## Start here
 
 - [Quick start]({{ page("Quick start") }}): the mods for each problem.
+- [{{ advice_title }}]({{ page(advice_title) }}): what is true of every mod.
 - [{{ conflicts_title }}]({{ page(conflicts_title) }}): the pairs of mods that crash the game, damage saves or do the same work twice.
-- [{{ assistant_title }}]({{ page(assistant_title) }}): how it can compare your list of mods with this guide.
+- [{{ my_setup.title }}]({{ page(my_setup.title) }}): the mods that the author uses, and how they are combined.
+- [{{ assistant_title }}]({{ page(assistant_title) }}): how it can compare your list of mods with these notes.
 
 ## All the mods and settings
 
@@ -18,9 +34,15 @@
 - [{{ section.title }}]({{ page(section.title) }}): {{ section.summary }}
 {% endfor %}
 
-## What the labels mean
+## What the line under each name means
 
-{% for tag in tags.values() %}
+{% for name, part in circle.slices.items() %}
+- *{{ part.title }}*
+{% for state, text in part.states.items() if state in rated | shown_states(name) %}
+  - *{{ text.word }}*: {{ text.meaning }}.
+{% endfor %}
+{% endfor %}
+{% for tag in labels.values() %}
 - *{{ tag.label }}*: {{ tag.meaning }}
 {% endfor %}
 - *{{ setup.label }}*: {{ setup.note }}

@@ -15,6 +15,6 @@
 | {{ section.table.columns | join(" | ") }} |
 |{{ "---|" * section.table.columns | length }}
 {% for row in section.table.rows %}
-| {{ row | join(" | ") }} |
+| {{ row.use }} | {% for addon in row.add %}{{ "" if loop.first else "<br>then " }}[{{ addon.name }}]({{ addon.url }})<br>{% for title, word in addon | circle_words(circle.slices) %}{{ "" if loop.first else " · " }}*{{ title }}: {{ word }}*{% endfor %}{% endfor %} | {{ row.text }} |
 {% endfor %}
 {% endif %}

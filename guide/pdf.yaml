@@ -1,26 +1,65 @@
 # Texts and figures that only the PDF needs. The figures repeat the gains of mods.yaml.
 subtitle: Make Skyrim SE, AE and VR faster
-tagline: Find your problem, then the mods and settings that help
+cover_note: I'm a player and a mod maintainer, and I write this for me and other players who might benefit from it, in my free time.
 cover_alt: A rider with a horned helmet gallops down a steep snowy slope, watched by two goats, with a dragon above the valley
 gauge_note: "The line goes from the lowest to the highest percentage shown in the mod's group: speed mods, fixes, or tools (with the AI assistants). The thick mark is the mod. The thin mark is the median: half of the group's percentages are higher, half are lower. All cards use the same scale."
+# The page of contents: a line for each part of the PDF, by its id. An empty list of texts stands for the sections of mods, which have their own.
+contents_title: Contents
+contents:
+  - title: Introduction
+    texts:
+      about-ai: How AI is used in these notes.
+      no-guide: Why I don't call this a guide anymore.
+      changes: What changed since the last version.
+      about: What these notes are for, and the labels.
+      circle: How to read the status circle next to each mod.
+  - title: Choosing your mods
+    texts:
+      summary: Every mod with its status circle.
+      quick-start: Mods that can help with your problem.
+      gains: FPS gained and loading time saved, by mod.
+      advice: Advice for all mods.
+      conflicts: Mods that have problems together.
+      my-setup: The mods that I use, and how I combine them.
+  - title: Mods, tools and settings by topic
+    texts: {}
+  - title: More help for players and modders
+    texts:
+      assistant: How an AI assistant can read these notes.
+      files: What each setting file changes.
+      modders: Notes for mod authors.
+  - title: Mods that aren't in these notes
+    texts:
+      retired: What I removed, and why.
+      considered: Mods that I left out, and why.
+      explanation: ""
+summary_key: "Clockwise from the top:"
+summary_share: "%: endorsed, for mods under a year. Thick mark: the mod. Line and thin mark: range and median of its group."
 method_title: How to test
 method:
   - {title: Load the same save, text: "Stand in the same spot, with the same weather."}
   - {title: Look at your GPU usage, text: "With SSE Display Tweaks installed, turn off VSync and any FPS limit."}
   - {title: Find what limits you, text: "If the GPU usage is close to 100%, your GPU is the limit. If it's far below 100%, your CPU usually is.", strong: true}
   - {title: Add one mod, text: "With several at once, you can't tell which one helped."}
-  - {title: Compare your FPS, text: "Now you know what the mod does on your computer."}
-fps_title: FPS gained, by mod
-fps_note: Measured by the author of each mod, in a different scene each time, so the bars can't be compared exactly.
-fps_max: 35
+  - {title: Run the same test twice, text: "Some mods create a cache, so only the second identical test gives a meaningful measure."}
+  - {title: Compare your FPS, text: "Now you know what the mod does on your setup."}
+gains_title: Measured gains
+gains_note: These are the gains in FPS, and in the time to start the game or load a save. A few other figures are in the texts of the entries and in the list "Fixes for popular mods". A mod without a figure here can still help.
+fps_title: FPS without and with each mod
+fps_note: The longer the bar, the more FPS. When the measure is a range, such as 81 to 87 FPS, the bar ends in the middle of it. Each author measured their own mod, in a different scene, so you can't compare one mod with another exactly.
+# before and after are FPS: the middle when the label is a range.
+fps_max: 165
 fps:
-  - {id: goats-helper, low: 0, high: 30, label: "about 30%", where: Whiterun market}
-  - {id: multithreaded-physics, low: 0, high: 30, label: "about 30%", where: 120 falling bodies}
-  - {id: faster-lighting, low: 6, high: 17, label: "6 to 17%", where: "outdoors, if your GPU is the limit"}
-  - {id: cpu-optimizations, low: 3.5, high: 13.7, label: "3.5 to 13.7%", where: on average}
-  - {id: faster-shadows, low: 5, high: 10, label: "5 to 10%", where: "outdoors, Ultra shadows"}
+  - {id: goats-helper, before: 92, after: 120, before_label: about 92 FPS, after_label: about 120 FPS, where: "Whiterun market, with many more overlay slots than usual"}
+  - {id: multithreaded-physics, before: 84, after: 109, before_label: 81 to 87 FPS, after_label: 105 to 113 FPS, where: "120 falling bodies, game with SSE Display Tweaks"}
+  - {id: multithreaded-physics, before: 43.5, after: 107.5, before_label: 42 to 45 FPS, after_label: 91 to 124 FPS, where: "120 falling bodies, game without SSE Display Tweaks"}
+# The other entries whose own gain is about FPS: the page shows that gain.
+more_title: Other figures
+fps_more: [cpu-optimizations, enb-framegen, cs-upscaling, hitch-hunter, gpu-smp, efps, heavy-mods, z-fixes, water-mesh, art-object-leak]
 start_title: Time to start the game
-start_note: Cached Recursive Directory Walk was measured by its author, with 409,811 loose files. I measured the two others on my game, PrivateProfileRedirector in 2021 with 664 mods, and Parallel USVFS in 2026 with 3,454 mods. The times of Parallel USVFS include loading the save.
+start_note: Cached Recursive Directory Walk was measured by its author, with 409,811 loose files. On my game, I measured PrivateProfileRedirector in 2021 with 664 mods, and Parallel USVFS in 2026 with 3,454 mods. The times of Parallel USVFS include loading the save.
+# The other entries whose own gain is about starting the game or loading a save.
+start_more: [mo2-hardlink, faster-usvfs, loadaccel, async-shader, faster-startup, asset-prefetcher, slack, antivirus]
 start_max: 290
 start:
   - {id: crdw, before: 218, after: 36, before_label: 3 min 38 s, after_label: 36 s}

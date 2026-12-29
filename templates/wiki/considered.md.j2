@@ -1,0 +1,5 @@
+{{ considered_note }}
+
+{% for item in considered %}
+- **{{ item.name }}**: {{ item.reason }}
+{% endfor %}
